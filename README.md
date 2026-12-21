@@ -4,6 +4,15 @@ Inspect a running Android app from your browser. Lens serves its dashboard
 from the **debug app itself**. You don't need a desktop companion or a
 separate web server.
 
+**New to Lens?** Open the [developer guide](./docs/index.html) from your
+checkout. In the [interactive diagram](./docs/index.html#inside), switch Lens
+on or off and try changing a theme, editing a ViewModel field or removing a
+cached image. The diagram uses sample data and never connects to a device.
+Then trace a stale value with real Lens screenshots. Hover to magnify them or
+open **Product tour** and use the arrow keys. The guide includes a sample app
+walkthrough, Gradle steps and a coding agent prompt. It works offline without
+a build step.
+
 ![Lens dashboard showing Android tools and the demo's Sample Counter](./docs/images/dashboard.png)
 
 - Explore UI, Compose state, logs and crashes while the app is running.

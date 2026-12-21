@@ -1,0 +1,805 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#080c0f">
+    <meta name="description" content="Lens is a debug-only Android library that serves a browser dashboard from your app. Learn how to inspect saved data, trace UI state and test API failures.">
+    <title>Lens for Android | Developer guide</title>
+    <link rel="icon" href="images/lens.svg">
+    <link rel="stylesheet" href="site.css">
+    <script defer src="site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to guide</a>
+<header>
+    <div class="wrap bar">
+        <a class="brand" href="#start"><img src="images/lens.svg" width="38" height="38" alt="">Lens</a>
+        <nav class="shortcuts" aria-label="Main">
+            <a href="#inside">How it works</a>
+            <a href="#setup">Setup</a>
+            <a href="#examples">Guides</a>
+            <a href="#tools">Reference</a>
+        </nav>
+        <a class="github" href="https://github.com/PhonePe/lens">
+            GitHub
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+        </a>
+        <button type="button" class="copy-prompt" data-copy-prompt>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 5 7 7-7 7m9-1h8"/></svg>
+            <span aria-live="polite">Copy agent prompt</span>
+        </button>
+        <button type="button" id="menu" aria-controls="chapters" aria-expanded="false" aria-label="Guide contents">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg>
+        </button>
+    </div>
+</header>
+
+<main id="main">
+    <section id="start" aria-labelledby="title">
+        <div class="wrap hero">
+            <div class="intro">
+                <p class="eyebrow">
+                    <svg viewBox="0 0 28 20" aria-hidden="true"><path d="m7 6-3-5m17 5 3-5"/><path fill="currentColor" stroke="none" d="M.5 18a13.5 13.5 0 0 1 27 0Z"/><g fill="#090e11" stroke="none"><circle cx="8" cy="12.6" r="1.35"/><circle cx="20" cy="12.6" r="1.35"/></g></svg>
+                    Android debug library
+                </p>
+                <h1 id="title">Debug your app <em>in your browser.</em></h1>
+                <p class="lead">Lens serves a live dashboard from your Android debug build. Connect over USB or Wi-Fi to inspect state, query databases and simulate API failures.</p>
+                <div class="actions">
+                    <a class="primary" href="#setup">
+                        <span>Add Lens<span class="long-label"> to your app</span></span>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
+                    </a>
+                    <button type="button" id="present" aria-haspopup="dialog">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="m9 21 3-4 3 4M10 7l5 3-5 3z"/></svg>
+                        Product tour
+                    </button>
+                </div>
+                <a class="demo-link" href="#demo">Try the sample app <span aria-hidden="true">&darr;</span></a>
+            </div>
+
+            <div class="inspection">
+                <svg class="device" viewBox="0 0 660 554" role="img" aria-labelledby="device-title">
+                    <title id="device-title">Example contact: the screen and ViewModel show Ada, but the database holds Ada Lovelace.</title>
+                    <defs>
+                        <linearGradient id="metal">
+                            <stop stop-color="#7769a9"/><stop offset=".06" stop-color="#1d1f32"/><stop offset=".37" stop-color="#454665"/>
+                            <stop offset=".44" stop-color="#aba9c3"/><stop offset=".48" stop-color="#353545"/><stop offset=".88" stop-color="#121327"/><stop offset="1" stop-color="#8a81ab"/>
+                        </linearGradient>
+                        <linearGradient id="board" x2=".6" y2="1">
+                            <stop stop-color="#101321"/><stop offset=".65" stop-color="#1a1937"/><stop offset="1" stop-color="#494177"/>
+                        </linearGradient>
+                        <linearGradient id="glass" x1=".7" y1=".2" x2=".25" y2="1">
+                            <stop stop-color="#173448"/><stop offset=".68" stop-color="#113550"/><stop offset="1" stop-color="#29627a"/>
+                        </linearGradient>
+                        <linearGradient id="oled" x1=".9" y1="0" x2=".05" y2="1">
+                            <stop stop-color="#336960"/><stop offset=".34" stop-color="#153b39"/><stop offset=".75" stop-color="#0b2227"/><stop offset="1" stop-color="#183a39"/>
+                        </linearGradient>
+                        <linearGradient id="rim" x1="0" y1="0" x2=".65" y2="1">
+                            <stop stop-color="#f6fffc"/><stop offset=".22" stop-color="#40cba7"/><stop offset=".55" stop-color="#a8ffef"/><stop offset=".8" stop-color="#22a88d"/><stop offset="1" stop-color="#83ffec"/>
+                        </linearGradient>
+                        <linearGradient id="laser" x2="0" y2="1">
+                            <stop stop-color="#4affe0" stop-opacity="0"/><stop offset="1" stop-color="#4affe0" stop-opacity=".5"/>
+                        </linearGradient>
+                        <pattern id="grid" width="14" height="14" patternUnits="userSpaceOnUse">
+                            <path d="M0 14V0h14" fill="none" stroke="currentColor" stroke-opacity=".18"/>
+                        </pattern>
+                        <rect id="outline" width="220" height="420" rx="32"/>
+                        <clipPath id="face"><use href="#outline"/></clipPath>
+                        <g id="traces" fill="none" stroke="#b5aaff" stroke-width="1.2">
+                            <path d="M78 351H22m56-6H34l-18-18v-56m62 68H41l-16-16v-31m53 41H49l-16-16v-59m45 69H62l-20-20v-22M78 357H40l-22 22m60-16H46l-20 20m52-14H60l-20 20v16"/>
+                            <circle cx="16" cy="269" r="2"/><circle cx="25" cy="290" r="2"/><circle cx="33" cy="256" r="2"/><circle cx="42" cy="283" r="2"/><circle cx="20" cy="351" r="2"/><circle cx="25" cy="384" r="2"/>
+                        </g>
+                        <g id="pin">
+                            <circle r="10" fill="currentColor" fill-opacity=".13" stroke="currentColor" stroke-opacity=".55"/>
+                            <circle r="4.5" fill="currentColor" stroke="#081212" stroke-width="1.5"/>
+                        </g>
+                    </defs>
+                    <g class="layer storage">
+                        <g class="chassis" fill="url(#metal)">
+                            <use href="#outline" transform="matrix(.88 .375 -.62 .52 290 233)"/>
+                            <use href="#outline" transform="matrix(.88 .375 -.62 .52 290 227)"/>
+                            <use href="#outline" transform="matrix(.88 .375 -.62 .52 290 221)"/>
+                            <path d="m111 475 25 10.7m-51-21.8 9 3.9m60 25.5 27 11.5" stroke="#10111b" stroke-width="6" stroke-linecap="round"/>
+                            <path d="m351 420 36-30m10-8 16-13" stroke="#656786" stroke-width="5" stroke-linecap="round"/>
+                        </g>
+                        <g transform="matrix(.88 .375 -.62 .52 290 216)">
+                            <use href="#outline" fill="url(#board)" stroke="#bbb2ff" stroke-width="2"/>
+                            <use href="#outline" fill="url(#grid)"/>
+                            <rect x="7" y="7" width="206" height="406" rx="26" fill="none" stroke="#a99bff" stroke-opacity=".65"/>
+                            <g opacity=".65">
+                                <use href="#traces"/><use href="#traces" transform="translate(220 0) scale(-1 1)"/>
+                                <path d="M68 277v-53h80v52m-62-2v-34h46v32m-74 0V120h102v148M82 311v-38h62v38" stroke="#c7bbff" fill="none"/>
+                            </g>
+                            <path d="M85 290v110m10-107v108m10-104v100m10-101v100m10-105v110m10-110v111" stroke="#998de6" stroke-width="4"/>
+                            <rect x="74" y="307" width="72" height="72" rx="8" fill="#100e28" stroke="#bcb2ff" stroke-width="2"/>
+                            <rect x="79" y="312" width="62" height="62" rx="6" fill="url(#board)" stroke="#514e80"/>
+                            <g fill="none" stroke="#e6dfff" stroke-width="2.7">
+                                <ellipse cx="110" cy="330" rx="15" ry="6"/><path d="M95 330v25c0 8 30 8 30 0v-25m-30 12c0 8 30 8 30 0"/>
+                            </g>
+                            <path d="M196 50v166l-30 30v53m21-199v112l-30 30v37m-8-146v89m-15-124v106" stroke="#9693e8" fill="none" stroke-width="2"/>
+                        </g>
+                    </g>
+                    <g class="projection" stroke-dasharray="3 5" stroke="#bdebff" opacity=".38">
+                        <path d="M42 236v200m428-340v200M221 310v200"/>
+                    </g>
+                    <g class="layer memory">
+                        <g transform="matrix(.88 .375 -.62 .52 290 122)">
+                            <use href="#outline" fill="#246283" stroke="#78cbfd" stroke-width="2"/>
+                        </g>
+                        <g transform="matrix(.88 .375 -.62 .52 290 116)">
+                            <use href="#outline" fill="url(#glass)" stroke="#a2e6ff" stroke-width="2"/>
+                            <use href="#outline" fill="url(#grid)"/>
+                            <g fill="none" stroke="#8cddff" opacity=".65">
+                                <rect x="11" y="11" width="198" height="398" rx="24"/>
+                                <path d="M31 58h158v204H31zM31 280h158v26H31zM18 272h184M18 380h184" stroke-dasharray="5 4"/>
+                                <circle cx="110" cy="139" r="56"/><circle cx="110" cy="139" r="38"/>
+                                <path d="M74 233h72m-89 12h106M38 293h9m10 0h64m9 0h33M38 390h29m7 0h64m10 0h14" stroke-width="4"/>
+                            </g>
+                            <rect x="24" y="321" width="172" height="47" rx="5" fill="#0c2c43" stroke="#93e5ff" stroke-width="1.4"/>
+                            <text x="110" y="350" fill="#e5fbff" class="field">displayName: <tspan fill="#86ddff">"Ada"</tspan></text>
+                        </g>
+                    </g>
+                    <g class="layer screen">
+                        <use href="#outline" transform="matrix(.88 .375 -.62 .52 290 23)" fill="#215b56" stroke="#57d0bd"/>
+                        <g transform="matrix(.88 .375 -.62 .52 290 16)">
+                            <use href="#outline" fill="url(#oled)" stroke="url(#rim)" stroke-width="2.6"/>
+                            <rect x="5" y="5" width="210" height="410" rx="28" stroke="#97ffdc" stroke-opacity=".34" fill="none"/>
+                            <circle cx="110" cy="18" r="5.5" fill="#071115" stroke="#83e2c4" stroke-opacity=".6"/>
+                            <circle cx="110" cy="18" r="2" fill="#183b45"/>
+                            <text x="34" y="25" font-size="10" font-weight="600">9:41</text>
+                            <path fill="#edfffa" d="M156 23l9-9v9Zm12-7q7-6 14 0l-7 8Zm17-1h10v8h-10Z"/>
+                            <path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M26 55h16m-9-7-7 7 7 7M190 48v.5m0 6v.5m0 6v.5"/>
+                            <text x="110" y="60" font-size="15" font-weight="550">Contact</text>
+                            <g transform="translate(63 91) scale(1.07)">
+                                <circle cx="44" cy="44" r="49" stroke="#b5f9de" fill="none" opacity=".5"/>
+                                <circle cx="44" cy="44" r="44" fill="#ffe3a3"/>
+                                <path fill="#162f35" d="M20 65c-8-15 0-21 0-33 0-18 14-26 26-25 15 0 24 10 24 25 0 12 8 17 0 35Z"/>
+                                <path fill="#0d826c" d="M12 74q8-18 33-18t31 18q-32 28-64 0"/>
+                                <path fill="#db845a" d="M36 45h16v14q-8 12-16 0Z"/>
+                                <path fill="#ffb789" d="M26 30q10-1 14-12 8 10 22 12l-1 10q-2 14-17 15-14-1-17-15Z"/>
+                                <path stroke="#253239" stroke-linecap="round" stroke-width="2.2" d="M35 34v2m18-2v2"/>
+                                <path stroke="#98462b" stroke-linecap="round" stroke-width="1.6" fill="none" d="M41 44q3 3 7 0"/>
+                            </g>
+                            <path d="M79 201H67v11m74-11h12v11m0 18v11h-12m-62 0H67v-11" fill="none" stroke="#62ffd0" stroke-width="2"/>
+                            <text x="110" y="231" font-size="29" font-weight="650">Ada</text>
+                            <text x="110" y="263" font-size="13" fill="#c1d9d7">ada@example.com</text>
+                            <g stroke="#81ebce" fill="#1f4846">
+                                <circle cx="51" cy="310" r="20"/><circle cx="110" cy="310" r="20"/><circle cx="169" cy="310" r="20"/>
+                            </g>
+                            <g fill="none" stroke="#c4ffee" stroke-width="2" stroke-linejoin="round">
+                                <path d="M44 302q-3 4 3 11t11 4l1-3-5-3-2 2-5-5 2-2-2-5Z"/>
+                                <path d="M102 304h16v11h-10l-6 4Z"/>
+                                <path d="M160 304h12v12h-12Zm12 4 6-4v12l-6-4"/>
+                            </g>
+                            <path stroke="#8fc0b8" stroke-opacity=".4" d="M24 351h172"/>
+                            <text x="110" y="375" font-size="12" fill="#aacfc4">Contact ID: 1</text>
+                            <rect x="75" y="401" width="70" height="4" rx="2" fill="#c8efdf"/>
+                            <g clip-path="url(#face)">
+                                <g class="sweep">
+                                    <rect width="220" height="98" fill="url(#laser)"/>
+                                    <path d="M0 98H220" stroke="#baffea" stroke-width="3"/>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g class="probe ui-probe">
+                        <path d="M408 162h24l38-38h8"/>
+                        <use href="#pin" x="408" y="162"/>
+                        <text x="490" y="121">Screen</text>
+                        <text x="490" y="146">Ada</text>
+                    </g>
+                    <g class="probe state-probe">
+                        <path d="M363 300h69l38-38h8"/>
+                        <use href="#pin" x="363" y="300"/>
+                        <text x="490" y="259">ViewModel</text>
+                        <text x="490" y="284">Ada</text>
+                    </g>
+                    <g class="probe data-probe">
+                        <path d="M319 437h113l38-38h8"/>
+                        <use href="#pin" x="319" y="437"/>
+                        <text x="490" y="396">Database</text>
+                        <text x="490" y="421">Ada Lovelace</text>
+                    </g>
+                </svg>
+                <button type="button" id="layers" role="switch" aria-checked="true">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 7 10-5 10 5-10 5Zm0 5 10 5 10-5M2 17l10 5 10-5"/></svg>
+                    Exploded view
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section id="inside" class="wrap walkthrough" aria-labelledby="inside-title">
+        <p class="eyebrow">Interactive demo</p>
+        <h2 id="inside-title">Inside your Android app</h2>
+        <p>Lens runs inside your debug build. Choose an app layer, then try an edit in the browser.</p>
+
+        <figure class="workbench">
+            <div class="phone-title">
+                <h3>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M10 18h4M12 5h.1"/></svg>
+                    Your phone
+                </h3>
+                <button type="button" id="integrated" role="switch" aria-checked="true" aria-controls="edit">Lens integrated</button>
+            </div>
+            <div class="parts" role="group" aria-label="Choose a layer of the sample app">
+                <label class="part">
+                    <input type="radio" name="part" value="screen">
+                    <svg class="plate" viewBox="0 0 400 80" preserveAspectRatio="none" aria-hidden="true">
+                        <defs>
+                            <linearGradient id="sky" x2="0" y2="1">
+                                <stop stop-color="#54cce3"/><stop offset=".68" stop-color="#ffe7ab"/><stop offset="1" stop-color="#fe946e"/>
+                            </linearGradient>
+                            <linearGradient id="night" x2="0" y2="1">
+                                <stop stop-color="#141435"/><stop offset=".64" stop-color="#5055ac"/><stop offset="1" stop-color="#d589bd"/>
+                            </linearGradient>
+                            <linearGradient id="foil" x1=".9" y1="0" x2=".3" y2="1">
+                                <stop stop-color="#05070e" stop-opacity=".95"/><stop offset=".7" stop-color="#050b13" stop-opacity=".78"/>
+                                <stop offset="1" stop-color="#08141f" stop-opacity=".6"/>
+                            </linearGradient>
+                            <g id="circuit" stroke="currentColor">
+                                <use href="#outline" y="10" fill="#070c12" stroke-width="2"/>
+                                <use href="#outline" y="6" fill="currentColor" fill-opacity=".22"/>
+                                <use href="#outline" fill="currentColor" stroke-width="2.5"/>
+                                <use href="#outline" fill="url(#foil)"/>
+                                <use href="#outline" fill="url(#grid)" stroke="none"/>
+                                <g fill="none" stroke-opacity=".58" stroke-width="1.5">
+                                    <rect x="8" y="8" width="204" height="404" rx="25"/>
+                                    <path d="M68 288H40l-20-20V95m48 202H36l-16-16m48 24H27l-8-8m49 32H20m48 9H32l-9 9m45 0H48l-23 23M152 288h27l20-20V95m-47 202h30l16-16m-46 24h39l8-8m-47 32h47m-47 9h32l9 9m-41 0h20l23 23"/>
+                                    <path d="M29 271V71h162v200M43 268V84h134v184M58 272h104"/>
+                                </g>
+                                <path d="M79 361v36m10-36v26m10-26v36m10-36v26m10-26v36m10-36v26m10-26v36" stroke-width="4" opacity=".55"/>
+                                <rect x="67" y="279" width="86" height="86" rx="12" fill="#0a121b" stroke-width="2"/>
+                                <rect x="72" y="284" width="76" height="76" rx="9" fill="currentColor" fill-opacity=".14" stroke-opacity=".45"/>
+                            </g>
+                            <g id="tap">
+                                <path d="M285 40H393" stroke="currentColor" stroke-width="1.5"/>
+                                <use href="#pin" x="285" y="40"/>
+                            </g>
+                        </defs>
+                        <g transform="matrix(.62 .315 -.46 .225 203 -56)">
+                            <use href="#outline" y="12" fill="#163b3c" stroke="#4fbcad" stroke-width="2"/>
+                            <use href="#outline" y="6" fill="#22635b" stroke="#71f7d4"/>
+                            <g clip-path="url(#face)">
+                                <use href="#outline" fill="#10232c"/>
+                                <rect width="220" height="324" fill="url(#sky)"/>
+                                <circle cx="154" cy="133" r="33" fill="#fff7ce"/>
+                                <g class="moonlight">
+                                    <rect width="220" height="324" fill="url(#night)"/>
+                                    <path d="M162 100a32 32 0 1 0 23 50 33 33 0 0 1-23-50" fill="#fffbdd"/>
+                                    <path d="M24 98h.1m40 26h.1m44-24h.1m94-11h.1m-88 74h.1m-80-33h.1" stroke="white" stroke-width="4" stroke-linecap="round"/>
+                                </g>
+                                <g fill="none" stroke="#183452" stroke-width="5">
+                                    <rect x="76" y="197" width="68" height="56" rx="8"/>
+                                    <path d="m76 245 23-22 18 17 11-11 16 16"/><circle cx="125" cy="213" r="5"/>
+                                </g>
+                                <g class="landscape">
+                                    <path d="M0 209 51 126l61 67 24-20 35 18 49-46v146H0Z" fill="#507493"/>
+                                    <path d="m24 170 27-44 37 41-27-15-8 13-5-16Zm164 5 32-30v28l-9-6Z" fill="#e5fbff"/>
+                                    <path d="m0 163 65 38 22-6 72 34 61-42v134H0Z" fill="#156178"/>
+                                    <path d="M0 222h220v103H0Z" fill="#55cdbb"/>
+                                    <path d="m0 198 105 41-76 12 87 23-5 37H0Zm220 12-78 18 41 22-54 37 91 18Z" fill="#0c4747"/>
+                                    <path d="M89 228h39m-19 17h51m-96 9h42" stroke="#cffff3" stroke-width="3" stroke-linecap="round"/>
+                                    <rect class="moonlight" y="174" width="220" height="138" fill="#1f1768" fill-opacity=".35"/>
+                                </g>
+                                <path d="M0 306q0-20 20-20h180q20 0 20 20v114H0Z" fill="#10232c"/>
+                                <circle cx="110" cy="17" r="6" fill="#081219"/>
+                                <path d="M21 18h22m133 0h6m7 0h10" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+                                <g text-anchor="middle" font-weight="650" fill="white">
+                                    <text id="trail-title" x="110" y="70" font-size="25" lengthAdjust="spacingAndGlyphs">Explore</text>
+                                    <text id="trail-name" x="110" y="333" font-size="23" lengthAdjust="spacingAndGlyphs">Pine Lake</text>
+                                    <text id="trail-details" x="110" y="367" font-size="17" lengthAdjust="spacingAndGlyphs" fill="#80ebca">Alps / 8 km</text>
+                                </g>
+                                <path d="M77 402h66" stroke="#eefffc" stroke-width="5" stroke-linecap="round"/>
+                            </g>
+                            <use href="#outline" fill="none" stroke="url(#rim)" stroke-width="5"/>
+                        </g>
+                        <use href="#tap"/>
+                    </svg>
+                    <span class="reading"><strong>Screen</strong><span>Explore</span></span>
+                    <svg class="wire" viewBox="0 0 96 80" preserveAspectRatio="none" aria-hidden="true"><path id="outer-wire" d="M0 40H22L62 80V192L84 214H96"/></svg>
+                </label>
+                <label class="part">
+                    <input type="radio" name="part" value="state">
+                    <svg class="plate" viewBox="0 0 400 80" preserveAspectRatio="none" aria-hidden="true">
+                        <g transform="matrix(.62 .315 -.46 .225 203 -56)">
+                            <use href="#circuit"/>
+                            <path d="M81 323h14l9-22 12 42 9-20h14"/>
+                        </g>
+                        <use href="#tap"/>
+                    </svg>
+                    <span class="reading"><strong>ViewModel</strong><span>Pine Lake</span></span>
+                    <svg class="wire" viewBox="0 0 96 80" preserveAspectRatio="none" aria-hidden="true"><path id="middle-wire" d="M0 40H14L42 68V119L66 143H96"/></svg>
+                </label>
+                <label class="part">
+                    <input type="radio" name="part" value="database">
+                    <svg class="plate" viewBox="0 0 400 80" preserveAspectRatio="none" aria-hidden="true">
+                        <g transform="matrix(.62 .315 -.46 .225 203 -56)">
+                            <use href="#circuit"/>
+                            <ellipse cx="110" cy="307" rx="20" ry="8"/><path d="M90 307v30c0 11 40 11 40 0v-30m-40 15c0 11 40 11 40 0"/>
+                        </g>
+                        <use href="#tap"/>
+                    </svg>
+                    <span class="reading"><strong>Database</strong><span>Alps</span></span>
+                    <svg class="wire" viewBox="0 0 96 80" preserveAspectRatio="none" aria-hidden="true"><path id="inner-wire" d="M0 40H12L47 75H96"/></svg>
+                </label>
+                <label class="part">
+                    <input type="radio" name="part" value="preferences" checked>
+                    <svg class="plate" viewBox="0 0 400 80" preserveAspectRatio="none" aria-hidden="true">
+                        <g transform="matrix(.62 .315 -.46 .225 203 -56)">
+                            <use href="#circuit"/>
+                            <path d="M86 311h9m14 0h25m-48 22h25m14 0h9"/><circle cx="102" cy="311" r="7"/><circle cx="118" cy="333" r="7"/>
+                        </g>
+                        <use href="#tap"/>
+                    </svg>
+                    <span class="reading"><strong>SharedPreferences</strong><span>Light</span></span>
+                    <svg class="wire" viewBox="0 0 96 80" preserveAspectRatio="none" aria-hidden="true"><use href="#inner-wire" transform="translate(0 80) scale(1 -1)"/></svg>
+                </label>
+                <label class="part">
+                    <input type="radio" name="part" value="datastore">
+                    <svg class="plate" viewBox="0 0 400 80" preserveAspectRatio="none" aria-hidden="true">
+                        <g transform="matrix(.62 .315 -.46 .225 203 -56)">
+                            <use href="#circuit"/>
+                            <path d="m85 313 25-12 25 12-25 12Zm0 10 25 12 25-12m-50 10 25 12 25-12"/>
+                        </g>
+                        <use href="#tap"/>
+                    </svg>
+                    <span class="reading"><strong>DataStore</strong><span>km</span></span>
+                    <svg class="wire" viewBox="0 0 96 80" preserveAspectRatio="none" aria-hidden="true"><use href="#middle-wire" transform="translate(0 80) scale(1 -1)"/></svg>
+                </label>
+                <label class="part">
+                    <input type="radio" name="part" value="cache">
+                    <svg class="plate" viewBox="0 0 400 80" preserveAspectRatio="none" aria-hidden="true">
+                        <g transform="matrix(.62 .315 -.46 .225 203 -56)">
+                            <use href="#outline" y="32" fill="url(#metal)"/>
+                            <use href="#outline" y="22" fill="url(#metal)"/>
+                            <use href="#circuit"/>
+                            <path d="M87 339v-34h18l7 7h21v27Z"/>
+                        </g>
+                        <path d="m49 66 12 6m13 7 20 10m15 7 5 2.5" stroke="#080d17" stroke-width="6" stroke-linecap="round"/>
+                        <use href="#tap"/>
+                    </svg>
+                    <span class="reading"><strong>Cache</strong><span>trail.webp</span></span>
+                    <svg class="wire" viewBox="0 0 96 80" preserveAspectRatio="none" aria-hidden="true"><use href="#outer-wire" transform="translate(0 80) scale(1 -1)"/></svg>
+                </label>
+            </div>
+            <div class="bridge" role="img" aria-label="Lens connects the app and browser over USB or Wi-Fi">
+                <span class="chip"><img src="images/lens.svg" width="34" height="34" alt="">Lens</span>
+                <span class="transport">USB&thinsp;/&thinsp;Wi-Fi</span>
+            </div>
+            <h3 class="browser-title">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="18" rx="3"/><path d="M2 9h20M6 6h.1M9 6h.1"/></svg>
+                Web browser
+            </h3>
+            <div class="browser-window">
+                <div class="address" aria-hidden="true"><span>localhost:8081</span></div>
+                <div class="inspector">
+                    <h4 id="part-tool" aria-live="polite"></h4>
+                    <p id="part-description"></p>
+                    <form id="edit" aria-labelledby="part-tool" autocomplete="off">
+                        <label id="part-field"></label>
+                        <input id="part-text" type="text" maxlength="14" required pattern=".*\S.*" title="Enter a non-blank value">
+                        <select id="part-choice" hidden></select>
+                        <button class="primary" type="submit">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m6-6-6 6 6 6"/></svg>
+                            <span>Apply change</span>
+                        </button>
+                    </form>
+                    <div class="app-only" hidden>
+                        <p>The app still runs on the phone. Without Lens in the debug build, there&rsquo;s no dashboard to send changes back.</p>
+                        <button type="button" id="show-lens">Show with Lens &rarr;</button>
+                    </div>
+                </div>
+            </div>
+            <figcaption>
+                <span role="status" id="demo-message">Sample data only. No device connected.</span>
+                <button type="button" id="reset-demo">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></svg>
+                    Reset demo
+                </button>
+            </figcaption>
+        </figure>
+    </section>
+
+    <section id="saved" class="wrap walkthrough" aria-labelledby="trace-title">
+        <div class="walkthrough-head">
+            <p class="eyebrow">Sample investigation</p>
+            <span aria-hidden="true">
+                <svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg>
+                Hover over a screenshot to magnify
+            </span>
+        </div>
+        <h2 id="trace-title">Why does the app still say &ldquo;Ada&rdquo;?</h2>
+        <p>You saved &ldquo;Ada Lovelace&rdquo;. Compare the same contact in storage and in memory.</p>
+        <div class="comparison">
+            <figure data-slide="Database: the new name was saved">
+                <figcaption>
+                    <h3>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></svg>
+                        Database
+                    </h3>
+                    <p>Open <code>sandbox.db</code> and find row 1 in <code>contacts</code>.</p>
+                    <samp>name <span>=</span> <b>"Ada Lovelace"</b></samp>
+                </figcaption>
+                <a class="shot" href="images/database.webp">
+                    <img src="images/database.webp" width="1650" height="1150" alt="Database in Lens with the complete sidebar and the contacts table. Row 1 reads Ada Lovelace.">
+                    <span>Enlarge Database</span>
+                </a>
+            </figure>
+            <figure id="state" data-slide="State Watcher: the ViewModel still holds the old name">
+                <figcaption>
+                    <h3>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12h5l4-9 4 18 4-9h5"/></svg>
+                        State Watcher
+                    </h3>
+                    <p>Expand <code>ContactViewModel</code> and check the same ID.</p>
+                    <samp>displayName <span>=</span> <b>"Ada"</b></samp>
+                </figcaption>
+                <a class="shot" href="images/state-watcher.webp">
+                    <img src="images/state-watcher.webp" width="1650" height="1150" alt="State Watcher showing contactId 1 and the old displayName Ada in ContactViewModel">
+                    <span>Enlarge State Watcher</span>
+                </a>
+            </figure>
+        </div>
+        <p class="result"><strong>The write succeeded.</strong> Check how the ViewModel receives database updates. If it already held the new name, you&rsquo;d check how the screen observes it instead.</p>
+    </section>
+
+    <div class="wrap page">
+        <nav id="chapters" aria-label="Guide contents">
+            <h2>Start here</h2>
+            <a href="#start">Overview</a>
+            <a href="#inside">Explore app layers</a>
+            <a href="#saved">Trace a stale value</a>
+            <a href="#demo">Run the sample app</a>
+            <a href="#setup">Add Lens to your app</a>
+            <a href="#connect">Connect your browser</a>
+            <h2><a href="#examples">Debugging guides</a></h2>
+            <a href="#error">Test a failed request</a>
+            <a href="#label">Find a missing label</a>
+            <h2>Reference</h2>
+            <a href="#tools">Find a feature by task</a>
+            <a href="#advanced">Optional integrations</a>
+            <a href="#faq">Troubleshooting</a>
+        </nav>
+
+        <div class="handbook">
+        <section id="demo">
+            <p class="eyebrow">First run</p>
+            <h2>Try the sample app</h2>
+            <p>See how the browser talks to Android before you change your own project. The sample runs a counter on the device and serves the dashboard itself.</p>
+            <p>Open the <a href="https://github.com/PhonePe/lens/tree/c06b7c261028b3a564609a02edbc6b3ccd3543da">Lens source</a> in Android Studio with SDK 35 and JDK 17 or 21. Run <strong>app</strong> on an Android 6.0+ device or emulator. Or install it from the Lens project root:</p>
+            <pre aria-label="Terminal"><code>./gradlew <b>:app:installDebug</b></code></pre>
+            <p>Launch <strong>Lens</strong> and <a href="#connect">connect your browser</a>. Choose <strong>App Features &rarr; Sample Counter</strong>, press <strong>Count a click</strong> and refresh the page.</p>
+            <p class="result"><strong>The count survives a refresh.</strong> The value lives in Android, not the browser. Stopping the app process resets it. <a href="images/sample-counter.png">View the sample screen</a></p>
+        </section>
+
+        <section id="setup">
+            <p class="eyebrow">Integration</p>
+            <h2>Add Lens to your Android app</h2>
+            <p>Build Lens locally, add it to <code>debugImplementation</code> and call <code>Lens.start(this)</code> in the debug app. Keep the <a href="https://github.com/PhonePe/lens/tree/c06b7c261028b3a564609a02edbc6b3ccd3543da">Lens source</a> and your Android project on the same computer.</p>
+            <ul class="requirements" aria-label="Setup requirements">
+                <li>Maven Local</li>
+                <li>Minimum SDK 23+</li>
+                <li>Kotlin DSL examples</li>
+            </ul>
+            <div class="agent">
+                <div class="agent-row">
+                    <div>
+                        <h3>Set up with your coding agent</h3>
+                        <p>Paste this prompt into the agent in your Android project. It asks the agent to make the edits below and verify that Lens stays out of release builds.</p>
+                    </div>
+                    <button type="button" class="copy-prompt" data-copy-prompt>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 5 7 7-7 7m9-1h8"/></svg>
+                        <span aria-live="polite">Copy agent prompt</span>
+                    </button>
+                </div>
+                <details id="prompt">
+                    <summary>Read the integration prompt</summary>
+                    <p id="manual-copy" role="status" hidden>Clipboard access is unavailable. Use your device&rsquo;s Copy command on the selected prompt.</p>
+                    <pre id="agent-prompt" tabindex="0">Integrate Lens (PhonePe/lens), an Android debugging library, into the current Android app. Implement and verify the changes, not just a plan. The running debug app should serve the Lens browser dashboard. Release builds must not include Lens.
+
+1. Inspect this project first.
+Find the Android application module, its Gradle DSL and repository policy, flavors, debug and release variants, minimum SDK, Application class, manifest overlays and existing debug startup hooks. Follow project conventions and preserve unrelated changes. If the target app is ambiguous, minSdk is below 23 or setup would require a toolchain upgrade, ask before proceeding. Do not raise the minimum SDK or change release behavior.
+
+2. Obtain the local library.
+Use com.phonepe.app-android:lens:0.0.1-local from Maven Local. If it is not already there, use my approved checkout of https://github.com/PhonePe/lens on this computer. Ask for its path if needed. From the Lens root, check the README and run ./gradlew publishToMavenLocal (JDK 17 or 21, Android SDK 35). If the version differs, confirm it before continuing. Do not guess a public dependency, upload anything or copy Lens sources into my app.
+
+3. Wire up only the debug variant.
+In the host project's dependencyResolutionManagement.repositories, merge this scoped repository before remote repositories, adapting Kotlin DSL to Groovy if needed. Preserve the existing repositories and their policies:
+
+mavenLocal {
+    content { includeModule("com.phonepe.app-android", "lens") }
+    metadataSources { gradleMetadata() }
+}
+
+In the application module's dependencies add:
+debugImplementation("com.phonepe.app-android:lens:0.0.1-local")
+
+Reuse equivalent existing configuration. Never add Lens to implementation or release. Skip the optional Compose editing plugin, OkHttp mocks and custom tools unless I request them.
+
+4. Start Lens once in the debug app.
+Use the existing debug Application.onCreate() after super.onCreate():
+com.phonepe.appandroid.lens.core.api.Lens.start(this)
+
+Keep Lens imports and calls in src/debug or equivalent debug-only sources. A BuildConfig.DEBUG guard in shared code is not enough. If needed, create a debug Application subclass and register its fully qualified name in src/debug/AndroidManifest.xml. Preserve the real app's initialization, dependency injection, process checks and launcher. If the existing Application cannot be subclassed safely, use a supported debug-only hook or ask me. Do not replace the production Application or add a separate launcher or server.
+
+5. Build and verify in the host project.
+Use its Gradle wrapper and adapt these examples to the real module and variants:
+./gradlew :app:assembleDebug
+./gradlew :app:dependencyInsight --configuration debugRuntimeClasspath --dependency com.phonepe.app-android:lens
+./gradlew :app:dependencyInsight --configuration releaseRuntimeClasspath --dependency com.phonepe.app-android:lens
+
+Confirm the expected version in debug and no Lens dependency in release. Where possible, assemble release locally and inspect its APK for Lens classes, manifest components and browser assets. Do not alter signing or request credentials.
+
+6. Test the actual host, not the Lens demo.
+Only on an approved test device or emulator on a trusted network, install and launch the debug variant. Lens listens on all IPv4 interfaces over plain HTTP. Keep the app in the foreground. Find the latest tag:LensConnect Logcat entry for its actual debug application ID. Use its device port, not a hardcoded default. For example, if both ports are 8081:
+adb forward --no-rebind tcp:8081 tcp:8081
+
+If the computer port is occupied, choose a free first port without replacing another forward. Open http://localhost:8081 using the actual computer port. Verify App Info shows my app's package, not just that the server responds. Wi-Fi requires a PIN set on the device. Do not share app data or PINs.
+
+Report changed files, commands, results, the exact connection steps and how to undo the integration. If a device, build or verification step is unavailable, say what remains unverified and give me the command to run. Do not commit, push or publish remotely.</pre>
+                </details>
+            </div>
+
+            <ol id="integrate" class="steps" aria-label="Manual setup">
+                <li>
+                    <h3>Build the library locally</h3>
+                    <p>Run this in the <strong>Lens checkout</strong>. It creates the Android library, including the browser interface, on your computer. Nothing is uploaded.</p>
+                    <pre aria-label="Terminal &middot; Lens project"><code>./gradlew <b>publishToMavenLocal</b></code></pre>
+                </li>
+                <li>
+                    <h3>Tell Gradle where to find Lens</h3>
+                    <p>Switch to <strong>your Android project</strong>. In <code>settings.gradle.kts</code>, find <code>dependencyResolutionManagement</code>. Add this entry at the top of its <code>repositories</code> block. Keep your other repositories.</p>
+                    <pre aria-label="settings.gradle.kts"><code><b>mavenLocal</b> {
+    content {
+        includeModule(
+            <span>"com.phonepe.app-android"</span>,
+            <span>"lens"</span>
+        )
+    }
+    metadataSources {
+        gradleMetadata()
+    }
+}</code></pre>
+                </li>
+                <li>
+                    <h3>Add the debug dependency</h3>
+                    <p>Use <code>debugImplementation</code> in the application module so release builds do not depend on Lens.</p>
+                    <pre aria-label="app/build.gradle.kts"><code>dependencies {
+    <b>debugImplementation</b>(<span>"com.phonepe.app-android:lens:0.0.1-local"</span>)
+}</code></pre>
+                </li>
+                <li>
+                    <h3>Start Lens when your debug app starts</h3>
+                    <p>Call this once in your debug <code>Application.onCreate()</code>, after <code>super.onCreate()</code>. Keep the call and any Lens imports in <code>src/debug</code>, not shared sources.</p>
+                    <pre aria-label="Debug Application &middot; Kotlin"><code>com.phonepe.appandroid.lens.core.api.<b>Lens.start</b>(<i>this</i>)</code></pre>
+                    <details>
+                        <summary>No debug Application class yet?</summary>
+                        <p>If your app uses Android&rsquo;s default Application, create the class below. Replace <code>com.example</code> with your own package in both files. If you already have a custom Application, preserve its initialization and use a debug subclass or startup hook instead.</p>
+                        <pre aria-label="src/debug/java/com/example/DebugApp.kt"><code>package com.example
+
+import android.app.Application
+import com.phonepe.appandroid.lens.core.api.Lens
+
+class DebugApp : Application() {
+    override fun onCreate() {
+        super.onCreate()
+        Lens.start(this)
+    }
+}</code></pre>
+                        <pre aria-label="src/debug/AndroidManifest.xml"><code>&lt;manifest xmlns:android="http://schemas.android.com/apk/res/android"&gt;
+    &lt;application android:name="com.example.DebugApp" /&gt;
+&lt;/manifest&gt;</code></pre>
+                    </details>
+                </li>
+                <li>
+                    <h3>Run the debug variant and check release</h3>
+                    <p>Run your app from Android Studio. Look for <code>tag:LensConnect</code> in Logcat. To check a module named <code>app</code> for release dependencies, run:</p>
+                    <pre aria-label="Terminal &middot; Your project"><code>./gradlew :app:dependencyInsight --configuration releaseRuntimeClasspath --dependency com.phonepe.app-android:lens</code></pre>
+                    <p>Expect no matching dependency. Also check the release APK in APK Analyzer for Lens classes, browser assets, activities and services. None should be present.</p>
+                </li>
+            </ol>
+        </section>
+
+        <section id="connect">
+            <p class="eyebrow">Connection</p>
+            <h2>Connect your browser</h2>
+            <p>Keep the debug app in the foreground. In Android Studio&rsquo;s Logcat, filter by <code>tag:LensConnect</code>. The entry shows the connection command, the URL and a deep link to the connection screen. Choose one route:</p>
+            <div class="routes">
+                <div>
+                    <h3>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 18V3m-3 3 3-4 3 4m-3 9-6-4V9m6 4 6-4V7"/><circle cx="12" cy="20" r="2"/><circle cx="6" cy="8" r="1"/><path d="M17 5h2v2h-2Z"/></svg>
+                        USB or emulator
+                    </h3>
+                    <p>Use Android Debug Bridge (ADB) to forward a computer port to the device port. For example, if Logcat shows 8081 and it&rsquo;s free on your computer:</p>
+                    <pre aria-label="Terminal"><code>adb forward --no-rebind <b>tcp:8081 tcp:8081</b></code></pre>
+                    <p>Open <code>http://localhost:8081</code>. Use the actual port if different. ADB skips the PIN by default.</p>
+                </div>
+                <div>
+                    <h3>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8q10-9 20 0M5 12q7-6 14 0M8 16q4-4 8 0M12 20v.1"/></svg>
+                        Wi-Fi with a PIN
+                    </h3>
+                    <p>Connect both devices to the same trusted network. Use the Logcat deep link to open Lens on Android.</p>
+                    <p>Under <strong>Browser security</strong>, tap <strong>Set PIN</strong>. Open the displayed Wi-Fi URL on the other device or scan the QR code, then enter the PIN. The QR code contains the URL only.</p>
+                </div>
+            </div>
+            <aside><strong>Use a trusted network.</strong> Even with ADB, Lens listens on all IPv4 interfaces over plain HTTP. The PIN limits access but does not encrypt traffic. Stop the debug process or call <code>Lens.stop()</code> when finished.</aside>
+            <figure class="case" id="dashboard" data-slide="Dashboard: open App Info to check the host app">
+                <figcaption>
+                    <h3>Confirm you&rsquo;re in the right app</h3>
+                    <p>Choose <strong>App Info</strong> in the sidebar. The package name should match the app you just launched.</p>
+                    <p>The demo also lists <strong>Sample Counter</strong> under App Features. Your own app only shows custom features you register.</p>
+                </figcaption>
+                <a class="shot" href="images/dashboard.webp">
+                    <img src="images/dashboard.webp" width="1650" height="1150" loading="lazy" alt="Lens dashboard from the Android demo, with the Android Tools and App Features sidebar">
+                    <span>Enlarge demo dashboard</span>
+                </a>
+            </figure>
+        </section>
+
+        <section id="examples">
+            <p class="eyebrow">Debugging guides</p>
+            <h2>Reproduce a problem on demand</h2>
+            <p>Use the browser to change a response or inspect what a screen reader sees. These Lens screenshots use sample data.</p>
+            <figure class="case" id="error" data-slide="Network Interceptor: simulate an HTTP 500 response">
+                <figcaption>
+                    <h3>Test an error screen without breaking the API</h3>
+                    <p>Add the <a href="#mock">debug OkHttp interceptor</a>. In <strong>Network Interceptor</strong>, create a rule that returns HTTP 500 for the request. Enable the rule and <strong>Mock Mode</strong>.</p>
+                    <p>Retry the action. Check Hit History for the match and verify that the app offers a retry instead of spinning forever. Turn mocking off afterwards.</p>
+                </figcaption>
+                <a class="shot" href="images/network-interceptor.webp">
+                    <img src="images/network-interceptor.webp" width="1650" height="1150" loading="lazy" alt="Network Interceptor with a Users Server Error rule for HTTP 500, before activation">
+                    <span>Enlarge Network Interceptor</span>
+                </a>
+            </figure>
+            <figure class="case" id="label" data-slide="Layout Inspector: find a button without a label">
+                <figcaption>
+                    <h3>Why does TalkBack just say &ldquo;button&rdquo;?</h3>
+                    <p>Leave the screen open. In <strong>Layout Inspector</strong>, choose Accessibility and turn on Issues. Select the outlined control to see what&rsquo;s missing.</p>
+                    <p>Here the button has no accessible label. Add a description of its action in the app and verify it with TalkBack on the device.</p>
+                </figcaption>
+                <a class="shot" href="images/layout-inspector.webp">
+                    <img src="images/layout-inspector.webp" width="1650" height="1150" loading="lazy" alt="Layout Inspector highlighting a button with a missing accessibility label">
+                    <span>Enlarge Layout Inspector</span>
+                </a>
+            </figure>
+        </section>
+
+        <section id="tools">
+            <p class="eyebrow">Feature reference</p>
+            <h2>What do you want to check?</h2>
+            <label class="search">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+                <input type="search" id="search" aria-label="Search by task or feature" placeholder="Search tasks or features" aria-controls="catalog">
+            </label>
+            <div class="filters" role="group" aria-label="Filter by topic">
+                <button type="button" aria-pressed="true" data-filter="">All</button>
+                <button type="button" aria-pressed="false" data-filter="ui">Screens &amp; state</button>
+                <button type="button" aria-pressed="false" data-filter="storage">Saved data</button>
+                <button type="button" aria-pressed="false" data-filter="network">Requests</button>
+                <button type="button" aria-pressed="false" data-filter="diagnostics">Diagnostics</button>
+            </div>
+            <table id="catalog">
+                <thead><tr><th scope="col">I want to&hellip;</th><th scope="col">Open in Lens</th></tr></thead>
+                <tbody>
+                    <tr data-group="ui"><td>Compare live Activity, Fragment or ViewModel fields and edit supported values.</td><td>State Watcher</td></tr>
+                    <tr data-group="ui"><td>Inspect View or Compose bounds, accessibility and <a href="#compose">editable properties</a>.</td><td>Layout Inspector</td></tr>
+                    <tr data-group="ui"><td>Watch the device screen in the browser or capture a screenshot.</td><td>Screen Mirror</td></tr>
+                    <tr data-group="ui"><td>Preview a longer translation, different color or dimension without rebuilding.</td><td>Resources</td></tr>
+                    <tr data-group="storage"><td>Inspect or change one saved preference without clearing all app data.</td><td>SharedPreferences</td></tr>
+                    <tr data-group="storage"><td>Check a typed flag in Preferences DataStore or see recent edits.</td><td>DataStore</td></tr>
+                    <tr data-group="storage"><td>Browse Room or SQLite tables and run a SQL query.</td><td>Database</td></tr>
+                    <tr data-group="storage"><td>Preview an app file, download a copy or upload a test fixture.</td><td>File Browser</td></tr>
+                    <tr data-group="storage"><td>Find and remove a single stale cache entry.</td><td>Cache Browser</td></tr>
+                    <tr data-group="storage"><td>Inspect a cached image&rsquo;s dimensions, size and location.</td><td>Cached Images</td></tr>
+                    <tr data-group="network"><td>Delay a response or simulate an error with a <a href="#mock">debug OkHttp rule</a>.</td><td>Network Interceptor</td></tr>
+                    <tr data-group="network"><td>Inspect connection timing with Android VPN permission. Encrypted content may not be visible.</td><td>Network Traffic</td></tr>
+                    <tr data-group="network"><td>Validate, format or minify a JSON response in the browser.</td><td>JSON Tools</td></tr>
+                    <tr data-group="diagnostics"><td>Confirm the package, version, device, permissions and memory usage.</td><td>App Info</td></tr>
+                    <tr data-group="diagnostics"><td>Pause and filter the app&rsquo;s Logcat stream around a failure.</td><td>Log Viewer</td></tr>
+                    <tr data-group="diagnostics"><td>Read a captured exception and its stack trace after relaunch.</td><td>Crash Logs</td></tr>
+                    <tr data-group="diagnostics"><td>Test memory pressure or process death in a disposable debug session.</td><td>Stress Lab</td></tr>
+                    <tr data-group="diagnostics"><td>Export selected data for a report. Remove secrets and personal data before sharing.</td><td>Export Info</td></tr>
+                </tbody>
+            </table>
+            <p id="empty" role="status" hidden>No matches. <button type="button">Clear search and filters</button></p>
+        </section>
+
+        <section id="advanced">
+            <p class="eyebrow">Extending Lens</p>
+            <h2>Optional integrations</h2>
+            <p>The dashboard works without these additions. Use them for live Compose edits, request mocking or a page that runs your own Kotlin code.</p>
+            <details id="compose">
+                <summary>Enable live Compose edits</summary>
+                <p>After local publication, merge these entries into the existing <code>pluginManagement</code> block at the top of the host&rsquo;s settings file.</p>
+                <pre aria-label="settings.gradle.kts"><code>pluginManagement {
+    repositories {
+        mavenLocal {
+            content {
+                includeModule("com.phonepe.lens.source", "com.phonepe.lens.source.gradle.plugin")
+                includeModule("com.phonepe.app-android", "lens-plugin")
+            }
+        }
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}</code></pre>
+                <p>Add the matching plugin alongside the Android application plugin.</p>
+                <pre aria-label="app/build.gradle.kts &middot; plugins"><code>id("com.phonepe.lens.source") version "0.0.1-local"</code></pre>
+                <p>Rebuild the debug app, open a Compose screen and select <strong>Editable only</strong> in Layout Inspector. Change a supported text value, then undo it. These edits do not modify source files.</p>
+            </details>
+            <details id="mock">
+                <summary>Mock an OkHttp response</summary>
+                <p>Add the Lens application interceptor to the OkHttp client that makes the request. Use an Android context and <code>addInterceptor</code>, not <code>addNetworkInterceptor</code>.</p>
+                <pre aria-label="Debug client factory &middot; Kotlin"><code>import com.phonepe.appandroid.lens.feature.interceptor.NetworkMockInterceptor
+
+// In the debug client factory:
+builder.addInterceptor(NetworkMockInterceptor(context))</code></pre>
+                <p>Rebuild the debug app. <a href="#error">Create a rule in Network Interceptor</a> and enable Mock Mode to start mocking.</p>
+            </details>
+            <details id="extend">
+                <summary>Build an app-specific feature</summary>
+                <p>Implement <code>LensFeature</code> in debug sources with a unique ID, display name, icon and description. Define routes with <code>configureRoutes</code> and supply <code>renderPage</code> or a web bundle. Register the feature before startup, as in the demo:</p>
+                <pre aria-label="Demo Application &middot; Kotlin"><code>LensFeatureRegistry.register(SampleCounterFeature())
+Lens.start(this)</code></pre>
+                <p>Lens adds the page under <strong>App Features</strong>. The <a href="https://github.com/PhonePe/lens/blob/c06b7c261028b3a564609a02edbc6b3ccd3543da/app/src/debug/java/com/phonepe/appandroid/lens/demo/SampleCounterFeature.kt">Sample Counter implementation</a> belongs to the demo, not the library.</p>
+            </details>
+        </section>
+
+        <section id="faq">
+            <p class="eyebrow">Help</p>
+            <h2>Troubleshooting</h2>
+            <details>
+                <summary>Do I need another app or web server?</summary>
+                <p>No. The Android debug process serves the dashboard. The demo is only for trying Lens. This guide works offline and does not connect to a device.</p>
+            </details>
+            <details>
+                <summary>Why does the browser show the wrong app?</summary>
+                <p>Check the latest <code>LensConnect</code> entry for your app. The first forwarded port is on the computer and the second is on Android. For example, if the app uses 8082 and your computer has 9090 free:</p>
+                <pre aria-label="Terminal"><code>adb forward --no-rebind tcp:9090 tcp:8082
+curl http://127.0.0.1:9090/api/ping</code></pre>
+                <p>Open <code>http://localhost:9090</code> and confirm the package in <strong>App Info</strong>. A successful ping alone cannot identify the app.</p>
+            </details>
+            <details>
+                <summary>Where is the connection screen?</summary>
+                <p>It runs inside the host app. Use the full command in Logcat or replace <code>YOUR_APPLICATION_ID</code> with the installed debug package ID:</p>
+                <pre aria-label="Terminal"><code>adb shell am start -a android.intent.action.VIEW -d "lens://YOUR_APPLICATION_ID/connect"</code></pre>
+                <p>You can close that screen while you inspect another screen in the same app.</p>
+            </details>
+            <details>
+                <summary>Why did the dashboard stop responding?</summary>
+                <p>Android can freeze background apps. Bring the app to the foreground and reload. If the process restarted, check Logcat for a new port. On an emulator, try ADB if its Wi-Fi address isn&rsquo;t reachable.</p>
+            </details>
+            <details>
+                <summary>Can I require a PIN for ADB too?</summary>
+                <p>Use this instead of the default debug startup call. Set a PIN on the device before connecting.</p>
+                <pre aria-label="Debug Application &middot; Kotlin"><code>Lens.start(this, LensOptions(requirePinForAdb = true))</code></pre>
+            </details>
+        </section>
+        </div>
+    </div>
+</main>
+
+<footer class="wrap">
+    <a class="brand" href="#start"><img src="images/lens.svg" width="30" height="30" alt="">Lens</a>
+    <a href="https://github.com/PhonePe/lens/blob/c06b7c261028b3a564609a02edbc6b3ccd3543da/CONTRIBUTING.md">Contribute</a>
+    <a href="https://github.com/PhonePe/lens/blob/c06b7c261028b3a564609a02edbc6b3ccd3543da/SECURITY.md">Security</a>
+    <a href="https://github.com/PhonePe/lens/blob/c06b7c261028b3a564609a02edbc6b3ccd3543da/LICENSE">Apache 2.0</a>
+    <a href="#start">Back to top &uarr;</a>
+</footer>
+
+<dialog id="presentation" aria-label="Lens screenshots">
+    <div class="viewer-bar">
+        <button type="button" id="previous" aria-label="Previous screenshot">&larr;</button>
+        <strong id="slide-title" aria-live="polite"></strong>
+        <button type="button" id="next" aria-label="Next screenshot">&rarr;</button>
+        <a href="images/dashboard.webp" target="_blank" rel="noopener" aria-label="Open original screenshot in a new tab">&nearr;</a>
+        <form method="dialog"><button type="submit" autofocus aria-label="Close presentation">&times;</button></form>
+    </div>
+    <img src="images/dashboard.webp" alt="">
+</dialog>
+</body>
+</html>
