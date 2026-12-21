@@ -1,0 +1,232 @@
+.jt-panel {
+    background: #252525;
+    border: 1px solid #2196F3;
+    border-radius: 8px;
+    padding: 20px;
+    max-width: 100%;
+    overflow: hidden;
+}
+
+.jt-actions {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    flex-shrink: 0;
+}
+
+.jt-action {
+    padding: 10px 20px;
+    font-size: 14px;
+}
+
+.jt-clear {
+    margin-left: auto;
+}
+
+.jt-search-bar {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+    align-items: center;
+    background: #1a1a1a;
+    padding: 10px;
+    border-radius: 5px;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+}
+
+#searchInput,
+#lineNumberInput {
+    background: #252525;
+    color: #e0e0e0;
+    border: 1px solid #555;
+    border-radius: 4px;
+    outline: none;
+}
+
+#searchInput {
+    flex: 1;
+    min-width: 200px;
+    padding: 8px 12px;
+    font-size: 14px;
+}
+
+.jt-search-target {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+    background: #252525;
+    padding: 5px;
+    border-radius: 4px;
+    border: 1px solid #555;
+}
+
+.jt-search-target label {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: #e0e0e0;
+    font-size: 12px;
+    cursor: pointer;
+    padding: 3px 8px;
+}
+
+.jt-tool {
+    padding: 8px 16px;
+    font-size: 14px;
+}
+
+.jt-icon {
+    padding: 8px 12px;
+}
+
+.jt-small {
+    font-size: 13px;
+}
+
+#searchCount {
+    color: #888;
+    font-size: 13px;
+    min-width: 80px;
+    text-align: center;
+}
+
+.jt-goto {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+    margin-left: 10px;
+}
+
+#lineNumberInput {
+    width: 80px;
+    padding: 8px;
+    font-size: 13px;
+}
+
+#statusBar {
+    background: #1a1a1a;
+    padding: 10px;
+    border-radius: 5px;
+    margin-bottom: 15px;
+    font-size: 13px;
+    color: #888;
+    flex-shrink: 0;
+}
+
+#jsonInfo {
+    margin-bottom: 15px;
+    padding: 15px;
+    background: #1a1a1a;
+    border-radius: 5px;
+    display: none;
+    flex-shrink: 0;
+}
+
+.jt-editors {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    height: calc(100vh - 450px);
+    min-height: 400px;
+    max-height: 700px;
+}
+
+.jt-editor {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--jt-accent);
+    border-radius: 5px;
+}
+
+.jt-input {
+    --jt-accent: #2196F3;
+}
+
+.jt-output {
+    --jt-accent: #4CAF50;
+}
+
+.jt-editor-title {
+    background: #1a1a1a;
+    padding: 10px;
+    font-weight: bold;
+    color: var(--jt-accent);
+    flex-shrink: 0;
+    border-bottom: 1px solid var(--jt-accent);
+}
+
+.jt-output .jt-editor-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#btnCopyOutput {
+    padding: 5px 15px;
+    background: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+#inputJsonContainer,
+#outputJsonContainer {
+    flex: 1;
+    background: #1a1a1a;
+    overflow: auto;
+    box-sizing: border-box;
+    position: relative;
+}
+
+#inputJsonContainer {
+    display: flex;
+}
+
+#inputLineNumbers {
+    background: #151515;
+    color: #666;
+    padding: 15px 10px;
+    font-family: 'Courier New', monospace;
+    font-size: 13px;
+    text-align: right;
+    user-select: none;
+    border-right: 1px solid #333;
+    min-width: 50px;
+    line-height: 19px;
+    overflow: hidden;
+    position: relative;
+}
+
+#inputJson {
+    flex: 1;
+    background: #1a1a1a;
+    color: #e0e0e0;
+    border: none;
+    padding: 15px 10px;
+    font-family: 'Courier New', monospace;
+    font-size: 13px;
+    line-height: 19px;
+    resize: none;
+    outline: none;
+    overflow: auto;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+#outputTable {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: 'Courier New', monospace;
+    font-size: 13px;
+    display: none;
+}
+
+#outputPlaceholder {
+    padding: 15px;
+    color: #888;
+    white-space: pre-wrap;
+}

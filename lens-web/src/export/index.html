@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LENS - Export</title>
+    <link rel="stylesheet" href="/assets/core/lens.css">
+    <link rel="stylesheet" href="./css/export.css">
+    <script src="/assets/core/navigation.js" defer></script>
+    <script src="./js/export.js" defer></script>
+</head>
+<body data-feature="export">
+<nav class="sidebar" id="lensSidebar" aria-label="Lens features"></nav>
+<main class="content">
+    <h1>📤 Export Debug Info</h1>
+
+    <div class="ex-stats">
+        <div class="ex-stat-card primary"><div class="value" id="totalExports">0</div><div class="label">Total Exports</div></div>
+        <div class="ex-stat-card info"><div class="value" id="totalSize">0</div><div class="label">Total Size (MB)</div></div>
+    </div>
+
+    <div class="ex-export-panel">
+        <div class="ex-export-header">
+            <div>
+                <h3>🚀 Create Debug Export</h3>
+                <p>Generate a comprehensive debug ZIP file containing all app data for troubleshooting.</p>
+            </div>
+        </div>
+        <div class="ex-includes">
+            <div class="ex-include-item"><span class="icon">🗄️</span>Databases</div>
+            <div class="ex-include-item"><span class="icon">⚙️</span>SharedPreferences</div>
+            <div class="ex-include-item"><span class="icon">📋</span>Logcat Logs</div>
+        </div>
+        <button class="ex-btn primary" id="exportButton">🚀 EXPORT NOW</button>
+        <div class="ex-progress" id="exportProgress">
+            <div class="ex-spinner"></div>
+            <span class="ex-progress-text">Creating export...</span>
+        </div>
+    </div>
+
+    <div class="ex-toolbar">
+        <div class="ex-toolbar-left">
+            <h3>📁 Export History</h3>
+            <div class="ex-results-info">(<strong id="showingCount">0</strong> exports)</div>
+        </div>
+        <div class="ex-toolbar-right">
+            <button class="ex-btn" id="refreshBtn">🔄 Refresh</button>
+            <button class="ex-btn danger" id="clearAllBtn">🗑️ Clear All</button>
+        </div>
+    </div>
+
+    <div class="ex-list" id="exportContainer">
+        <div class="ex-empty">
+            <div class="icon">⏳</div>
+            <h3>Loading...</h3>
+        </div>
+    </div>
+</main>
+</body>
+</html>

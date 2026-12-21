@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LENS - Cached Images</title>
+    <link rel="stylesheet" href="/assets/core/lens.css">
+    <link rel="stylesheet" href="./css/layout.css">
+    <link rel="stylesheet" href="./css/grid.css">
+    <link rel="stylesheet" href="./css/modals.css">
+    <script src="/assets/core/navigation.js" defer></script>
+    <script src="./js/imagecache.js" defer></script>
+</head>
+<body data-feature="imagecache">
+<nav class="sidebar" id="lensSidebar" aria-label="Lens features"></nav>
+<main class="content">
+    <h1>🖼️ Cached Images</h1>
+
+    <div class="ic-stats" id="statsContainer">
+        <div class="ic-stat-card primary"><div class="value" id="statTotalImages">--</div><div class="label">Total Images</div></div>
+        <div class="ic-stat-card success"><div class="value" id="statTotalSize">--</div><div class="label">Cache Size</div></div>
+        <div class="ic-stat-card info"><div class="value" id="statLibraries">--</div><div class="label">Libraries</div></div>
+        <div class="ic-stat-card warning"><div class="value" id="statCoilImages">--</div><div class="label">Coil</div></div>
+    </div>
+
+    <div class="ic-controls">
+        <div class="ic-controls-row">
+            <div class="ic-control-field search">
+                <label>Search Images</label>
+                <input id="searchInput" type="text" placeholder="Search by filename...">
+            </div>
+            <div class="ic-control-field">
+                <label>Page Size</label>
+                <select id="pageSizeSelect">
+                    <option value="25">25 images</option>
+                    <option value="50" selected>50 images</option>
+                    <option value="100">100 images</option>
+                </select>
+            </div>
+            <button class="ic-btn" id="refreshBtn">🔄 Refresh</button>
+            <div class="ic-spacer"></div>
+            <button class="ic-btn danger" id="clearAllBtn">🗑️ Clear All Cache</button>
+        </div>
+    </div>
+
+    <div class="ic-tabs" id="libraryTabs"></div>
+
+    <div class="ic-grid-container">
+        <div class="ic-grid-header">
+            <h3>📷 Cached Images</h3>
+            <div class="ic-grid-info">
+                <span>Showing <strong id="showingCount">0</strong> of <strong id="totalCount">0</strong> images</span>
+            </div>
+        </div>
+        <div class="ic-grid" id="imageGrid">
+            <div class="ic-loading">
+                <div class="ic-spinner"></div>
+                <p>Loading cached images...</p>
+            </div>
+        </div>
+        <div class="ic-pagination" id="pagination"></div>
+    </div>
+
+    <div class="ic-modal" id="imageModal">
+        <div class="ic-modal-content">
+            <div class="ic-modal-header">
+                <h3>🖼️ <span id="modalImageName">Image Details</span></h3>
+                <button class="ic-modal-close" onclick="closeModal()">×</button>
+            </div>
+            <div class="ic-modal-body">
+                <div class="ic-modal-image-section">
+                    <img id="modalImage" src="" alt="Preview">
+                </div>
+                <div class="ic-modal-details">
+                    <div class="ic-detail-group"><label>Library</label><div class="value highlight" id="detailLibrary">--</div></div>
+                    <div class="ic-detail-group"><label>Dimensions</label><div class="value" id="detailDimensions">--</div></div>
+                    <div class="ic-detail-group"><label>File Size</label><div class="value" id="detailSize">--</div></div>
+                    <div class="ic-detail-group"><label>Format</label><div class="value" id="detailFormat">--</div></div>
+                    <div class="ic-detail-group"><label>Last Modified</label><div class="value" id="detailModified">--</div></div>
+                    <div class="ic-detail-group"><label>Full Path</label><div class="value mono" id="detailPath">--</div></div>
+                    <div class="ic-modal-actions">
+                        <button class="ic-btn" onclick="copyPath()">📋 Copy Path</button>
+                        <button class="ic-btn danger" id="deleteImageBtn">🗑️ Delete</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+</body>
+</html>

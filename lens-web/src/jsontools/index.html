@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LENS - JSON Tools</title>
+    <link rel="stylesheet" href="/assets/core/lens.css">
+    <link rel="stylesheet" href="./css/jsontools.css">
+    <script src="/assets/core/navigation.js" defer></script>
+    <script src="./js/jsontools.js" defer></script>
+</head>
+<body data-feature="jsontools">
+<nav class="sidebar" id="lensSidebar" aria-label="Lens features"></nav>
+<main class="content">
+    <h1>🔧 JSON &amp; Tools</h1>
+    <div class="jt-panel">
+        <div class="jt-actions">
+            <button id="btnValidate" class="btn-edit jt-action">✓ Validate JSON</button>
+            <button id="btnBeautify" class="btn-edit jt-action">✨ Beautify JSON</button>
+            <button id="btnMinify" class="btn-edit jt-action">📦 Minify JSON</button>
+            <button id="btnClear" class="btn-delete jt-action jt-clear">🗑️ Clear</button>
+        </div>
+        <div class="jt-search-bar">
+            <input id="searchInput" type="text" placeholder="Search in JSON...">
+            <div class="jt-search-target">
+                <label><input type="radio" name="searchLocation" id="searchInput_radio" value="input" checked>Input</label>
+                <label><input type="radio" name="searchLocation" id="searchOutput_radio" value="output">Output</label>
+            </div>
+            <button id="btnSearch" class="btn-edit jt-tool">🔍 Search</button>
+            <button id="btnPrevMatch" class="btn-edit jt-tool jt-icon">↑</button>
+            <button id="btnNextMatch" class="btn-edit jt-tool jt-icon">↓</button>
+            <span id="searchCount">0 matches</span>
+            <div class="jt-goto">
+                <input id="lineNumberInput" type="number" placeholder="Line #" min="1">
+                <button id="btnGoToLine" class="btn-edit jt-tool jt-icon jt-small">Go</button>
+            </div>
+        </div>
+        <div id="statusBar">Paste or type JSON in the left panel</div>
+        <div id="jsonInfo"></div>
+        <div class="jt-editors">
+            <div class="jt-editor jt-input">
+                <div class="jt-editor-title">📝 Input JSON</div>
+                <div id="inputJsonContainer">
+                    <div id="inputLineNumbers">1</div>
+                    <textarea id="inputJson" placeholder="Paste your JSON here..."></textarea>
+                </div>
+            </div>
+            <div class="jt-editor jt-output">
+                <div class="jt-editor-title">
+                    <div>✨ Output</div>
+                    <button id="btnCopyOutput">📋 Copy</button>
+                </div>
+                <div id="outputJsonContainer">
+                    <table id="outputTable"></table>
+                    <div id="outputPlaceholder">Output will appear here...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+</body>
+</html>

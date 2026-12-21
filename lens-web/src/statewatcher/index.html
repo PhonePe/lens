@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LENS - State Watcher</title>
+    <link rel="stylesheet" href="/assets/core/lens.css">
+    <link rel="stylesheet" href="./css/layout.css">
+    <link rel="stylesheet" href="./css/tabs.css">
+    <link rel="stylesheet" href="./css/tree.css">
+    <link rel="stylesheet" href="./css/modals.css">
+    <script defer src="/assets/core/navigation.js"></script>
+    <script defer src="./js/statewatcher.js"></script>
+</head>
+<body data-feature="statewatcher">
+    <nav class="sidebar" id="lensSidebar" aria-label="Lens features">
+        <div class="sidebar-header"><a href="/">🔍 LENS</a></div>
+    </nav>
+    <main class="content">
+        <div class="sw-header">
+            <h1>🧠 Live State Watcher</h1>
+            <div class="sw-controls">
+                <button class="cr-btn primary" onclick="refreshAll()" style="font-size:14px; padding:10px 18px;">🔄 Refresh Now</button>
+                <div class="sw-auto-refresh active" id="autoRefreshToggle" onclick="toggleAutoRefresh()" style="cursor:pointer; user-select:none;">
+                    <span>▶ Auto-refresh</span><div class="sw-toggle active" id="toggleSwitch"></div>
+                </div>
+            </div>
+        </div>
+        <div class="sw-stats" id="statsContainer">
+            <div class="sw-stat green"><div class="value" id="statActivities">0</div><div class="label">Activities</div></div>
+            <div class="sw-stat blue"><div class="value" id="statFragments">0</div><div class="label">Fragments</div></div>
+            <div class="sw-stat purple"><div class="value" id="statViewModels">0</div><div class="label">ViewModels</div></div>
+            <div class="sw-stat pink"><div class="value" id="statSingletons">0</div><div class="label">Singletons</div></div>
+            <div class="sw-stat orange"><div class="value" id="statFields">0</div><div class="label">Fields</div></div>
+        </div>
+        <div class="sw-tabs">
+            <button class="sw-tab active" onclick="switchTab('components')" id="tab-components">📱 Components</button>
+            <button class="sw-tab" onclick="switchTab('history')" id="tab-history">📜 History</button>
+        </div>
+        <div class="sw-tab-content active" id="content-components">
+            <div style="margin-bottom:16px; position:relative;">
+                <input id="searchInput" type="text" placeholder="🔍 Search loaded fields, values, types, screens..."
+                    style="width:100%; padding:12px 16px; background:#1a1a1a; border:1px solid #333; border-radius:10px; color:#fff; font-size:14px; outline:none; box-sizing:border-box; transition: border-color 0.2s;"
+                    onfocus="this.style.borderColor='#4CAF50'" onblur="this.style.borderColor='#333'" oninput="debounceSearch(this.value)">
+            </div>
+            <div class="sw-tree" id="componentTree">
+                <div class="sw-empty"><div class="icon">⏳</div><h3>Loading...</h3><p>Scanning active components...</p></div>
+            </div>
+        </div>
+        <div class="sw-tab-content" id="content-history">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+                <h3 style="color:#4CAF50; margin:0;">📜 State Change History</h3>
+                <button class="cr-btn danger" onclick="clearHistory()" style="padding:8px 14px; font-size:12px;">🗑️ Clear</button>
+            </div>
+            <div id="historyContainer"></div>
+        </div>
+        <div style="position:fixed; bottom:20px; right:20px; z-index:9999;">
+            <button onclick="exportSnapshot()" style="padding:12px 20px; background:#4CAF50; color:#000; border:none; border-radius:12px; font-weight:700; font-size:13px; cursor:pointer; box-shadow:0 4px 12px rgba(76,175,80,0.3);">📤 Export Snapshot</button>
+        </div>
+        <div class="sw-modal-overlay" id="editModal">
+            <div class="sw-modal">
+                <h3 id="modalTitle">Edit Value</h3>
+                <div class="sw-modal-field-info" id="modalFieldInfo"></div>
+                <input class="sw-modal-input" id="modalInput" type="text" placeholder="Enter new value...">
+                <div class="sw-modal-actions">
+                    <button class="sw-modal-btn cancel" onclick="closeEditModal()">Cancel</button>
+                    <button class="sw-modal-btn confirm" onclick="confirmEdit()">Apply</button>
+                </div>
+            </div>
+        </div>
+        <div class="sw-code-modal-overlay" id="codeModal">
+            <div class="sw-code-modal">
+                <div class="sw-code-modal-header">
+                    <h3 id="codeModalTitle">📄 Code View</h3>
+                    <div class="sw-code-modal-actions">
+                        <button class="sw-code-modal-btn" onclick="copyCodeToClipboard()">📋 Copy</button>
+                        <button class="sw-code-modal-btn primary" onclick="closeCodeModal()">✕ Close</button>
+                    </div>
+                </div>
+                <div class="sw-code-modal-body" id="codeModalBody"><div class="sw-code-loading">⏳ Loading code skeleton...</div></div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

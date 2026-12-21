@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LENS - Stress Lab</title>
+    <link rel="stylesheet" href="/assets/core/lens.css">
+    <link rel="stylesheet" href="./css/stresslab.css">
+    <script src="/assets/core/navigation.js" defer></script>
+    <script src="./js/stresslab.js" defer></script>
+</head>
+<body data-feature="stresslab">
+<nav class="sidebar" id="lensSidebar" aria-label="Lens features"></nav>
+<main class="content">
+    <div class="sl-header">
+        <div>
+            <h1>🧪 Stress Lab</h1>
+            <p class="sl-subtitle">Check how your app survives Android: back stack changes, process death, memory pressure and failures.</p>
+        </div>
+        <div class="sl-conn" id="slConnection">Connecting…</div>
+    </div>
+
+    <div class="sl-stats">
+        <div class="sl-stat green"><div class="value" id="slStatActivities">—</div><div class="label">Activities</div></div>
+        <div class="sl-stat blue"><div class="value" id="slStatTasks">—</div><div class="label">Tasks</div></div>
+        <div class="sl-stat orange"><div class="value" id="slStatHeap">—</div><div class="label">Heap used</div></div>
+        <div class="sl-stat purple"><div class="value" id="slStatUptime">—</div><div class="label">Process uptime</div></div>
+    </div>
+
+    <div id="slProcessDeathResult"></div>
+
+    <div class="sl-grid">
+        <div class="sl-card sl-stack-card">
+            <div class="sl-card-head">
+                <h3>📚 Back stack</h3>
+                <span class="sl-hint">Top of each task first · click a row for saved-state details</span>
+            </div>
+            <div id="slStack" class="sl-stack">Loading…</div>
+        </div>
+
+        <div class="sl-side">
+            <div class="sl-card">
+                <div class="sl-card-head"><h3>☠️ Process death</h3></div>
+                <p class="sl-text">Sends the app to the background, waits until Android has saved its state, then kills the process — the same thing the system does to background apps. Reopen the app and Lens tells you whether the screen was restored.</p>
+                <div class="sl-actions">
+                    <button class="sl-btn primary" id="slProcessDeath">Simulate process death</button>
+                    <button class="sl-btn danger ghost" id="slKillNow">Kill instantly</button>
+                </div>
+            </div>
+
+            <div class="sl-card">
+                <div class="sl-card-head"><h3>🧠 Memory pressure</h3></div>
+                <p class="sl-text">Dispatches onTrimMemory / onLowMemory to the Application and every activity, like <code>adb shell am send-trim-memory</code>. Use it to check that caches are released.</p>
+                <div class="sl-heap"><div class="sl-heap-bar" id="slHeapBar"></div></div>
+                <div class="sl-heap-label" id="slHeapLabel">—</div>
+                <div class="sl-chips">
+                    <button class="sl-chip" data-trim="running_low">Running low</button>
+                    <button class="sl-chip" data-trim="running_critical">Running critical</button>
+                    <button class="sl-chip" data-trim="ui_hidden">UI hidden</button>
+                    <button class="sl-chip" data-trim="background">Background</button>
+                    <button class="sl-chip" data-trim="complete">Complete</button>
+                    <button class="sl-chip" data-trim="low_memory">onLowMemory</button>
+                </div>
+            </div>
+
+            <div class="sl-card">
+                <div class="sl-card-head"><h3>💥 Failure drills</h3></div>
+                <p class="sl-text">Verify crash reporting and ANR / jank monitoring. Crashes terminate the app.</p>
+                <div class="sl-actions">
+                    <button class="sl-btn danger ghost" data-crash="main">Crash · main thread</button>
+                    <button class="sl-btn danger ghost" data-crash="background">Crash · background thread</button>
+                </div>
+                <div class="sl-actions">
+                    <span class="sl-text">Block main thread for</span>
+                    <input id="slAnrSeconds" type="number" value="6" min="1" max="15" class="sl-input">
+                    <span class="sl-text">s</span>
+                    <button class="sl-btn warning ghost" id="slAnr">Stall</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="sl-card">
+        <div class="sl-card-head">
+            <h3>📜 Lifecycle timeline</h3>
+            <button class="sl-btn small ghost" id="slClearTimeline">Clear</button>
+        </div>
+        <div id="slTimeline" class="sl-timeline"></div>
+    </div>
+
+    <div id="slToasts" class="sl-toasts"></div>
+</main>
+</body>
+</html>

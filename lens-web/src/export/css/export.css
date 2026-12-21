@@ -1,0 +1,366 @@
+/* Export Page Styles */
+.ex-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.ex-stat-card {
+    background: #252525;
+    border: 1px solid #333;
+    border-radius: 10px;
+    padding: 16px;
+    text-align: center;
+    transition: all 0.2s;
+}
+
+.ex-stat-card:hover {
+    border-color: #4CAF50;
+    transform: translateY(-2px);
+}
+
+.ex-stat-card .value {
+    font-size: 28px;
+    font-weight: 700;
+    font-family: 'Monaco', 'Consolas', monospace;
+}
+
+.ex-stat-card .label {
+    font-size: 11px;
+    color: #888;
+    margin-top: 4px;
+    text-transform: uppercase;
+}
+
+.ex-stat-card.primary .value { color: #4CAF50; }
+.ex-stat-card.info .value { color: #2196F3; }
+
+/* Export Panel */
+.ex-export-panel {
+    background: #252525;
+    border: 1px solid #333;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 20px;
+}
+
+.ex-export-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 16px;
+}
+
+.ex-export-header h3 {
+    color: #fff;
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0 0 8px 0;
+}
+
+.ex-export-header p {
+    color: #888;
+    font-size: 13px;
+    margin: 0;
+    line-height: 1.5;
+}
+
+.ex-includes {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.ex-include-item {
+    padding: 8px 14px;
+    background: #1a1a1a;
+    border: 1px solid #333;
+    border-radius: 6px;
+    font-size: 12px;
+    color: #888;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.ex-include-item .icon {
+    font-size: 14px;
+}
+
+.ex-btn {
+    padding: 14px 28px;
+    background: #333;
+    border: 1px solid #444;
+    border-radius: 8px;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.ex-btn:hover {
+    background: #444;
+}
+
+.ex-btn.primary {
+    background: #4CAF50;
+    border-color: #4CAF50;
+    color: #000;
+    width: 100%;
+}
+
+.ex-btn.primary:hover {
+    background: #45a049;
+}
+
+.ex-btn.primary:disabled {
+    background: #666;
+    border-color: #666;
+    color: #999;
+    cursor: not-allowed;
+}
+
+.ex-btn.danger {
+    background: #f44336;
+    border-color: #f44336;
+    color: #fff;
+}
+
+/* Toolbar */
+.ex-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.ex-toolbar-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.ex-toolbar-left h3 {
+    color: #fff;
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0;
+}
+
+.ex-toolbar-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.ex-results-info {
+    color: #888;
+    font-size: 13px;
+}
+
+.ex-results-info strong {
+    color: #4CAF50;
+}
+
+/* Export List */
+.ex-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.ex-item {
+    background: #252525;
+    border: 1px solid #333;
+    border-radius: 10px;
+    padding: 16px;
+    transition: all 0.2s;
+}
+
+.ex-item:hover {
+    border-color: #4CAF50;
+}
+
+.ex-item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+}
+
+.ex-item-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.ex-item-name {
+    font-family: 'Monaco', 'Consolas', monospace;
+    font-size: 14px;
+    font-weight: 600;
+    color: #4CAF50;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.ex-item-name .icon {
+    font-size: 16px;
+}
+
+.ex-item-meta {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.ex-item-time {
+    font-size: 12px;
+    color: #666;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.ex-item-size {
+    font-size: 12px;
+    color: #888;
+    background: #1a1a1a;
+    padding: 2px 8px;
+    border-radius: 4px;
+}
+
+.ex-item-actions {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.ex-action-btn {
+    padding: 10px 16px;
+    background: #333;
+    border: 1px solid #444;
+    border-radius: 6px;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.ex-action-btn:hover {
+    background: #4CAF50;
+    border-color: #4CAF50;
+    color: #000;
+}
+
+.ex-action-btn.download {
+    background: #4CAF50;
+    border-color: #4CAF50;
+    color: #000;
+}
+
+.ex-action-btn.download:hover {
+    background: #45a049;
+}
+
+.ex-action-btn.danger:hover {
+    background: #f44336;
+    border-color: #f44336;
+    color: #fff;
+}
+
+/* Empty State */
+.ex-empty {
+    text-align: center;
+    padding: 60px 20px;
+    color: #666;
+    background: #252525;
+    border: 1px solid #333;
+    border-radius: 12px;
+}
+
+.ex-empty .icon {
+    font-size: 48px;
+    margin-bottom: 16px;
+}
+
+.ex-empty h3 {
+    color: #888;
+    margin-bottom: 8px;
+}
+
+/* Toast */
+.ex-toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    padding: 12px 20px;
+    background: #4CAF50;
+    color: #000;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    z-index: 10000;
+    animation: exSlideUp 0.3s ease;
+}
+
+.ex-toast.error {
+    background: #f44336;
+    color: #fff;
+}
+
+.ex-toast.warning {
+    background: #FF9800;
+    color: #000;
+}
+
+@keyframes exSlideUp {
+    from { transform: translateY(100%); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+/* Progress Indicator */
+.ex-progress {
+    display: none;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+    padding: 12px;
+    background: #1a1a1a;
+    border-radius: 6px;
+}
+
+.ex-progress.active {
+    display: flex;
+}
+
+.ex-spinner {
+    width: 20px;
+    height: 20px;
+    border: 2px solid #333;
+    border-top-color: #4CAF50;
+    border-radius: 50%;
+    animation: exSpin 0.8s linear infinite;
+}
+
+@keyframes exSpin {
+    to { transform: rotate(360deg); }
+}
+
+.ex-progress-text {
+    font-size: 13px;
+    color: #888;
+}

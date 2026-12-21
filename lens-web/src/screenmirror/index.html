@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LENS - Screen Mirror</title>
+    <link rel="stylesheet" href="/assets/core/lens.css">
+    <link rel="stylesheet" href="./css/layout.css">
+    <link rel="stylesheet" href="./css/controls.css">
+    <script src="/assets/core/navigation.js" defer></script>
+    <script src="./js/screenmirror.js" defer></script>
+</head>
+<body data-feature="screenmirror">
+<nav class="sidebar" id="lensSidebar" aria-label="Lens features"></nav>
+<main class="content">
+    <h1>📱 Screen Mirror</h1>
+    <div class="sm-container">
+        <div class="sm-header">
+            <div class="sm-toolbar">
+                <button id="captureBtn" class="sm-btn primary">📸 Capture Screenshot</button>
+                <button id="downloadBtn" class="sm-btn">⬇️ Download</button>
+                <button id="toggleGridBtn" class="sm-btn">🔲 Grid</button>
+                <button id="colorPickerBtn" class="sm-btn">🎨 Color Picker</button>
+                <button id="gridSettingsBtn" class="sm-btn">⚙️ Settings</button>
+            </div>
+        </div>
+        <div class="sm-main">
+            <div class="sm-device-panel">
+                <div id="screenshotContainer">
+                    <div id="emptyState" class="sm-empty-state">
+                        <div class="emoji">📱</div>
+                        <h3>Ready to Capture</h3>
+                        <p>Click 'Capture Screenshot' to take a screenshot of your device with DP grid overlay</p>
+                    </div>
+                </div>
+                <div id="zoomControls" class="sm-zoom-controls">
+                    <button class="sm-zoom-btn active" data-zoom="fit">Fit</button>
+                    <button class="sm-zoom-btn" data-zoom="50">50%</button>
+                    <button class="sm-zoom-btn" data-zoom="100">100%</button>
+                </div>
+            </div>
+            <div class="sm-side-panel">
+                <div class="sm-card">
+                    <div class="sm-card-header"><span class="icon">📊</span><h3>Device Info</h3></div>
+                    <div id="deviceInfoContent">Capture a screenshot to see device information</div>
+                    <div id="captureStatus" class="sm-status-bar">
+                        <div class="sm-status-dot"></div>
+                        <div class="sm-status-text">Ready</div>
+                    </div>
+                </div>
+                <div id="colorPickerPanel" class="sm-card highlight sm-panel-hidden">
+                    <div class="sm-card-header"><span class="icon">🎨</span><h3>Color Picker</h3></div>
+                    <div class="sm-magnifier-container">
+                        <div id="magnifierCanvas" class="sm-magnifier"></div>
+                        <div class="sm-magnifier-info">
+                            <div id="pixelPosition" class="coords">x: 0, y: 0</div>
+                            <div class="hint">💡 Hover to preview • Click to copy • ESC to exit</div>
+                        </div>
+                    </div>
+                    <div id="colorPreview" class="sm-color-preview"></div>
+                    <div class="sm-color-values">
+                        <div id="hexRow" class="sm-color-row"><span class="label">HEX</span><span id="colorHex" class="value">#FFFFFF</span></div>
+                        <div id="rgbRow" class="sm-color-row"><span class="label">RGB</span><span id="colorRgb" class="value">255, 255, 255</span></div>
+                        <div id="androidRow" class="sm-color-row"><span class="label">Android</span><span id="colorAndroid" class="value">#FFFFFFFF</span></div>
+                    </div>
+                </div>
+                <div id="gridSettingsPanel" class="sm-card sm-panel-hidden">
+                    <div class="sm-card-header"><span class="icon">⚙️</span><h3>Grid Settings</h3></div>
+                    <div class="sm-setting-row">
+                        <label>Horizontal Spacing<span id="horizontalSpacingValue">16dp</span></label>
+                        <input id="horizontalSpacingSlider" type="range" min="4" max="64" value="16">
+                    </div>
+                    <div class="sm-setting-row">
+                        <label>Vertical Spacing<span id="verticalSpacingValue">16dp</span></label>
+                        <input id="verticalSpacingSlider" type="range" min="4" max="64" value="16">
+                    </div>
+                    <div class="sm-setting-row">
+                        <label>Grid Color</label>
+                        <div class="sm-color-options">
+                            <button class="sm-color-option selected grid-color-btn" data-color="rgba(255, 0, 0, 0.6)" aria-label="Red"></button>
+                            <button class="sm-color-option grid-color-btn" data-color="rgba(76, 175, 80, 0.6)" aria-label="Green"></button>
+                            <button class="sm-color-option grid-color-btn" data-color="rgba(33, 150, 243, 0.6)" aria-label="Blue"></button>
+                            <button class="sm-color-option grid-color-btn" data-color="rgba(255, 152, 0, 0.6)" aria-label="Orange"></button>
+                            <button class="sm-color-option grid-color-btn" data-color="rgba(255, 255, 255, 0.5)" aria-label="White"></button>
+                            <button class="sm-color-option grid-color-btn" data-color="rgba(0, 0, 0, 0.7)" aria-label="Black"></button>
+                        </div>
+                    </div>
+                    <div class="sm-toggle-group">
+                        <button id="toggleVerticalLinesBtn" class="sm-toggle-btn active">Vertical</button>
+                        <button id="toggleHorizontalLinesBtn" class="sm-toggle-btn active">Horizontal</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+</body>
+</html>

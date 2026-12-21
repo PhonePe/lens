@@ -1,0 +1,171 @@
+/* Quick Filters */
+.ni-quick-filters {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+}
+
+.ni-filter-chip {
+    padding: 6px 14px;
+    background: #252525;
+    border: 1px solid #333;
+    border-radius: 20px;
+    color: #888;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.ni-filter-chip:hover {
+    border-color: #555;
+    color: #fff;
+}
+
+.ni-filter-chip.active {
+    background: #4CAF50;
+    border-color: #4CAF50;
+    color: #000;
+}
+
+.ni-filter-chip .count {
+    background: rgba(0,0,0,0.2);
+    padding: 2px 6px;
+    border-radius: 10px;
+    font-size: 10px;
+}
+
+/* Search Panel */
+.ni-search-panel {
+    background: #252525;
+    border: 1px solid #333;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 16px;
+}
+
+.ni-search-row {
+    display: flex;
+    gap: 12px;
+    align-items: flex-end;
+    flex-wrap: wrap;
+}
+
+.ni-search-field {
+    flex: 1;
+    min-width: 200px;
+}
+
+.ni-search-field label {
+    display: block;
+    font-size: 11px;
+    color: #888;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+}
+
+.ni-search-field input {
+    width: 100%;
+    padding: 10px 12px;
+    background: #1a1a1a;
+    border: 1px solid #333;
+    border-radius: 6px;
+    color: #fff;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.ni-search-field input:focus {
+    border-color: #4CAF50;
+}
+
+/* Toolbar */
+.ni-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.ni-toolbar-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.ni-toolbar-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.ni-btn {
+    padding: 10px 18px;
+    background: #333;
+    border: 1px solid #444;
+    border-radius: 6px;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.ni-btn:hover {
+    background: #444;
+}
+
+.ni-btn.primary {
+    background: #4CAF50;
+    border-color: #4CAF50;
+    color: #000;
+}
+
+.ni-btn.primary:hover {
+    background: #45a049;
+}
+
+.ni-btn.danger {
+    background: #f44336;
+    border-color: #f44336;
+    color: #fff;
+}
+
+.ni-btn.danger:hover {
+    background: #d32f2f;
+}
+
+.ni-btn.toggle-on {
+    background: #4CAF50;
+    border-color: #4CAF50;
+    color: #000;
+}
+
+.ni-btn.toggle-off {
+    background: #f44336;
+    border-color: #f44336;
+    color: #fff;
+}
+
+.ni-results-info {
+    color: #888;
+    font-size: 13px;
+}
+
+.ni-results-info strong {
+    color: #4CAF50;
+}
+
+
+#importFileInput {
+    display: none;
+}

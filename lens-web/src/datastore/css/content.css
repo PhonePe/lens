@@ -1,0 +1,273 @@
+/* Content Area */
+.ds-content {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* Search Bar */
+.ds-search-bar {
+    display: flex;
+    gap: 12px;
+    padding: 16px;
+    background: #252525;
+    border: 1px solid #333;
+    border-radius: 12px;
+}
+
+.ds-search-input {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #1e1e1e;
+    border: 1px solid #333;
+    border-radius: 8px;
+    padding: 10px 14px;
+    transition: border-color 0.2s;
+}
+
+.ds-search-input:focus-within {
+    border-color: #2196F3;
+}
+
+.ds-search-input input {
+    flex: 1;
+    background: none;
+    border: none;
+    color: #e0e0e0;
+    font-size: 14px;
+    outline: none;
+}
+
+.ds-search-input input::placeholder {
+    color: #666;
+}
+
+.ds-search-input .icon {
+    color: #666;
+    font-size: 16px;
+}
+
+/* Table */
+.ds-table-card {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.ds-table-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px;
+    border-bottom: 1px solid #333;
+}
+
+.ds-table-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.ds-table-title h3 {
+    font-size: 15px;
+    font-weight: 600;
+    color: #fff;
+}
+
+.ds-table-title .file-name {
+    color: #2196F3;
+}
+
+.ds-table-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.ds-table-container {
+    flex: 1;
+    overflow: auto;
+    max-height: 600px;
+}
+
+.ds-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.ds-table th {
+    position: sticky;
+    top: 0;
+    background: #1e1e1e;
+    padding: 12px 16px;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 600;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid #333;
+}
+
+.ds-table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid #2a2a2a;
+    font-size: 13px;
+    color: #e0e0e0;
+    vertical-align: top;
+}
+
+.ds-table tr:hover td {
+    background: #252525;
+}
+
+.ds-key-cell {
+    font-family: 'Monaco', 'Consolas', monospace;
+    color: #2196F3;
+    font-weight: 500;
+    max-width: 200px;
+    word-break: break-all;
+}
+
+.ds-value-cell {
+    max-width: 400px;
+}
+
+.ds-value-display {
+    background: #1e1e1e;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-family: 'Monaco', 'Consolas', monospace;
+    font-size: 12px;
+    word-break: break-word;
+    white-space: pre-wrap;
+    max-height: 150px;
+    overflow: auto;
+}
+
+.ds-value-edit {
+    display: none;
+}
+
+.ds-value-textarea {
+    width: 100%;
+    min-height: 80px;
+    background: #1e1e1e;
+    border: 1px solid #2196F3;
+    border-radius: 6px;
+    padding: 8px 12px;
+    color: #e0e0e0;
+    font-family: 'Monaco', 'Consolas', monospace;
+    font-size: 12px;
+    resize: vertical;
+    outline: none;
+}
+
+.ds-type-badge {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.ds-type-String { background: rgba(33, 150, 243, 0.2); color: #2196F3; }
+.ds-type-Boolean { background: rgba(156, 39, 176, 0.2); color: #9C27B0; }
+.ds-type-Int, .ds-type-Integer { background: rgba(255, 152, 0, 0.2); color: #FF9800; }
+.ds-type-Long { background: rgba(76, 175, 80, 0.2); color: #4CAF50; }
+.ds-type-Float { background: rgba(0, 188, 212, 0.2); color: #00BCD4; }
+.ds-type-Double { background: rgba(233, 30, 99, 0.2); color: #E91E63; }
+
+.ds-actions-cell {
+    white-space: nowrap;
+}
+
+.ds-btn {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 6px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.ds-btn-edit {
+    background: rgba(33, 150, 243, 0.2);
+    color: #2196F3;
+}
+
+.ds-btn-edit:hover {
+    background: rgba(33, 150, 243, 0.3);
+}
+
+.ds-btn-delete {
+    background: rgba(244, 67, 54, 0.2);
+    color: #f44336;
+}
+
+.ds-btn-delete:hover {
+    background: rgba(244, 67, 54, 0.3);
+}
+
+.ds-btn-save {
+    background: #4CAF50;
+    color: #fff;
+}
+
+.ds-btn-save:hover {
+    background: #45a049;
+}
+
+.ds-btn-cancel {
+    background: #666;
+    color: #fff;
+}
+
+.ds-btn-cancel:hover {
+    background: #555;
+}
+
+.ds-btn-add {
+    background: #2196F3;
+    color: #fff;
+    padding: 10px 18px;
+    font-size: 13px;
+}
+
+.ds-btn-add:hover {
+    background: #1976D2;
+}
+
+.ds-btn-refresh {
+    background: rgba(76, 175, 80, 0.2);
+    color: #4CAF50;
+    padding: 10px 18px;
+    font-size: 13px;
+}
+
+.ds-btn-refresh:hover {
+    background: rgba(76, 175, 80, 0.3);
+}
+
+.ds-btn-clear {
+    background: rgba(244, 67, 54, 0.2);
+    color: #f44336;
+    padding: 10px 18px;
+    font-size: 13px;
+}
+
+.ds-btn-clear:hover {
+    background: rgba(244, 67, 54, 0.3);
+}
+
+.ds-edit-actions {
+    display: none;
+    gap: 6px;
+    margin-top: 8px;
+}
+

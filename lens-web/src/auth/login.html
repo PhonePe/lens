@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>LENS – Authenticate</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="/assets/auth/auth.css">
+</head>
+<body>
+<div class="card">
+  <div class="logo">🔐</div>
+  <h1>LENS</h1>
+  <p class="subtitle">This Lens connection is PIN-protected.<br>Enter your PIN to continue.</p>
+
+  <div id="errDiv" class="alert alert-error" role="alert"></div>
+  <div id="warnDiv" class="alert alert-warn" role="status"></div>
+
+  <div class="dots" aria-hidden="true">
+    <div class="dot"></div><div class="dot"></div>
+    <div class="dot"></div><div class="dot"></div>
+  </div>
+
+  <input type="password" id="pin" inputmode="numeric" pattern="[0-9]*" placeholder="PIN"
+         maxlength="16" autofocus autocomplete="current-password" aria-label="PIN">
+  <button class="btn" id="btn" type="button">🔓 Unlock</button>
+
+  <p class="footer">🔍 Lens &nbsp;·&nbsp; Connection protected</p>
+</div>
+<script src="/assets/auth/login.js"></script>
+</body>
+</html>

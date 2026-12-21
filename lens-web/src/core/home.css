@@ -1,0 +1,368 @@
+.lens-home {
+    min-width: 0;
+    padding: 36px 40px;
+    background: #1a1a1a;
+}
+
+.home-header,
+.home-toolbar,
+.home-group,
+.home-note,
+.home-sessions {
+    max-width: 1440px;
+    margin-inline: auto;
+}
+
+.home-eyebrow {
+    color: #4CAF50;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.lens-home h1 {
+    color: #fff;
+    font-size: clamp(26px, 2.6vw, 36px);
+    letter-spacing: -1px;
+    line-height: 1.2;
+    margin-bottom: 10px;
+}
+
+.home-intro {
+    max-width: 720px;
+    color: #888;
+    font-size: 14px;
+    line-height: 1.65;
+}
+
+.home-toolbar {
+    margin-top: 26px;
+    margin-bottom: 28px;
+}
+
+.home-search {
+    display: block;
+}
+
+.home-search > span {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: #e0e0e0;
+    margin-bottom: 8px;
+}
+
+.home-search input {
+    width: 100%;
+    min-height: 46px;
+    padding: 12px 16px;
+    border: 1px solid #333;
+    border-radius: 10px;
+    background: #1a1a1a;
+    color: #e0e0e0;
+    font: inherit;
+    font-size: 14px;
+}
+
+.home-search input::placeholder {
+    color: #888;
+}
+
+.home-filter-row,
+.home-filters {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.home-filter-row {
+    justify-content: space-between;
+    margin-top: 14px;
+    gap: 12px;
+}
+
+.home-filter {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    border: 1px solid #333;
+    border-radius: 8px;
+    color: #888;
+    font-size: 12px;
+    font-weight: 500;
+    min-height: 38px;
+    padding: 8px 12px;
+    transition: background 150ms, border-color 150ms;
+}
+
+.home-filter:hover {
+    background: #2a2a2a;
+    border-color: #4CAF50;
+}
+
+.home-filter[aria-pressed="true"] {
+    background: rgba(76, 175, 80, 0.12);
+    border-color: #4CAF50;
+    color: #4CAF50;
+}
+
+.home-filter > span {
+    font-size: 11px;
+    opacity: 0.85;
+    font-variant-numeric: tabular-nums;
+}
+
+.home-results {
+    color: #888;
+    font-size: 12px;
+}
+
+.home-group {
+    margin-bottom: 32px;
+}
+
+.home-group-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.home-group h2 {
+    font-size: 19px;
+    font-weight: 600;
+    color: #e0e0e0;
+}
+
+.home-group-count {
+    background: rgba(76, 175, 80, 0.12);
+    border: 1px solid rgba(76, 175, 80, 0.35);
+    border-radius: 6px;
+    padding: 2px 7px;
+    font-size: 11px;
+    color: #4CAF50;
+}
+
+.home-group[data-feature-group="custom"] .home-group-count {
+    color: #FF9800;
+    background: rgba(255, 152, 0, 0.1);
+    border-color: rgba(255, 152, 0, 0.3);
+}
+
+.home-group-description {
+    color: #888;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 7px 0 16px;
+}
+
+.home-feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(270px, 100%), 1fr));
+    gap: 14px;
+}
+
+.home-feature-card {
+    --card-accent: #4CAF50;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 20px;
+    border: 1px solid #333;
+    border-radius: 12px;
+    background: #252525;
+    text-decoration: none;
+    transition: border-color 150ms, background 150ms;
+}
+
+.home-feature-card.custom {
+    --card-accent: #FF9800;
+}
+
+.home-feature-card:hover {
+    border-color: var(--card-accent);
+    background: #2a2a2a;
+}
+
+.home-card-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.home-feature-icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    background: #1a1a1a;
+    border: 1px solid #333;
+    font-size: 19px;
+}
+
+.home-card-heading h3 {
+    color: #e0e0e0;
+    font-size: 15px;
+    line-height: 1.35;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.home-feature-description {
+    color: #888;
+    font-size: 13px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+    margin-bottom: 18px;
+}
+
+.home-feature-open {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: auto;
+    color: var(--card-accent);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.home-feature-open > span {
+    font-size: 18px;
+}
+
+.lens-home :is(a, button, input, summary):focus-visible,
+.sidebar-tile:focus-visible {
+    outline: 2px solid #4CAF50;
+    outline-offset: 4px;
+}
+
+.lens-home [hidden],
+.sidebar-tile[hidden] {
+    display: none !important;
+}
+
+.home-empty {
+    border: 1px dashed #444;
+    border-radius: 12px;
+    padding: 40px 24px;
+    text-align: center;
+}
+
+.home-empty h2 {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.home-empty p,
+.home-note {
+    color: #888;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.home-empty button {
+    margin-top: 20px;
+}
+
+.home-note {
+    border-top: 1px solid #333;
+    padding-top: 20px;
+}
+
+.home-sessions {
+    margin-top: 24px;
+    border: 1px solid #333;
+    border-radius: 10px;
+    padding: 16px;
+}
+
+.home-sessions summary {
+    cursor: pointer;
+    color: #888;
+    font-size: 13px;
+}
+
+.home-sessions[open] summary {
+    margin-bottom: 18px;
+}
+
+.home-clients-empty {
+    color: #888;
+    font-size: 13px;
+}
+
+.home-client-list {
+    display: grid;
+    gap: 10px;
+}
+
+.home-client-card {
+    background: #252525;
+    border: 1px solid #333;
+    border-radius: 10px;
+    padding: 14px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.home-client-ip {
+    color: #4CAF50;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.home-client-meta {
+    color: #888;
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+.home-client-times {
+    color: #555;
+    font-size: 11px;
+}
+
+.home-client-id {
+    color: #555;
+    font-family: monospace;
+    font-size: 11px;
+}
+
+@media (max-width: 1100px) {
+    .lens-home { padding: 28px 24px; }
+}
+
+@media (max-width: 768px) {
+    .lens-home { padding: 24px 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .lens-home * { transition: none; }
+}
+
+#clientsList {
+    margin-bottom: 20px;
+}
+
+.home-session-btn {
+    background: transparent;
+    color: #888;
+    padding: 10px 20px;
+    border: 1px solid #444;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.home-session-btn.danger {
+    background: #f44336;
+    color: #fff;
+    border: none;
+    margin-right: 10px;
+}

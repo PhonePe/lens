@@ -1,0 +1,66 @@
+---
+name: integrate-lens
+description: Add Lens to another Android app through Maven Local, verify the running debug host over ADB, and keep Lens out of release builds.
+---
+
+# Integrate Lens into an Android app
+
+If the goal is only to develop Lens, [run the demo](../../../README.md#run-the-lens-app)
+instead. The demo uses `project(":lens")`. An independent host should use the
+published library, not a copy of the demo, library or web sources.
+
+1. Identify the host application module, build variants, minimum SDK (23+),
+   repository management and existing debug startup hook. Preserve the host's
+   normal application initialization.
+2. From the Lens root run `./gradlew publishToMavenLocal`. Follow the
+   [repository and dependency example](../../../README.md#use-the-local-artifacts)
+   in the host project. Scope Maven Local to Lens coordinates and keep Gradle
+   metadata enabled. Use the same version for the runtime and optional plugin.
+3. Add `debugImplementation("com.phonepe.app-android:lens:0.0.1-local")`.
+   Only apply [the Compose plugin](../../../lens/plugin/README.md) for supported
+   live editing. It is not required to open Lens.
+4. Register any [app features](../add-lens-feature/SKILL.md) before calling
+   `com.phonepe.appandroid.lens.core.api.Lens.start(this)` in the debug
+   application's `onCreate()` after `super.onCreate()`. If needed, use a
+   debug manifest overlay. A `BuildConfig.DEBUG` check in shared source does
+   not remove compile-time references from release. No mode selection is needed:
+   the server listens on all IPv4 interfaces. Use only a trusted network.
+
+## Check the actual host
+
+For a host module named `app` (adapt names for flavors), run in the host:
+
+```sh
+./gradlew :app:dependencyInsight --configuration debugRuntimeClasspath --dependency com.phonepe.app-android:lens
+./gradlew :app:installDebug
+```
+
+Launch that app, not the demo. The startup banner points to `tag:LensConnect`.
+Use the latest complete multi-line entry for the host package. Run the ADB
+commands in your computer's terminal, then open the printed browser URL.
+The first command optionally opens the activity on the device. The host can
+also open the [library's connection screen](../../../lens/README.md#on-device-screen)
+from its debug menu. Do not copy the activity or replace the host's launcher.
+For example,
+if the demo already occupies 8081 and the host chose 8082:
+
+```sh
+adb forward --no-rebind tcp:8082 tcp:8082
+curl -fsS http://127.0.0.1:8082/api/ping
+```
+
+Open that URL without `/api/ping`. Verify **App Info** shows the host package
+and the expected app features are listed. A ping alone can hit the wrong app.
+Keep the host foregrounded. If the computer port is taken, change only the
+first port in the ADB command and open that port in the browser.
+
+Open the shared screen, verify the Wi-Fi card and **Browser security**,
+and set a PIN on the device before testing Wi-Fi. ADB works without a PIN
+unless the host sets `requirePinForAdb`.
+
+Check `releaseRuntimeClasspath` with the same `dependencyInsight` command:
+there should be no Lens runtime, including via another module. Build the
+release variant when available. Inspect the APK with Android Studio's APK
+Analyzer for Lens DEX classes, web assets, activities and services. Check
+that host-owned debug bundles and instrumentation are also absent.
+After changing Lens, publish again, rebuild and reinstall the host before testing.

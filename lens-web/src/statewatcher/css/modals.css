@@ -1,0 +1,309 @@
+/* Edit Modal */
+.sw-modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.7);
+    z-index: 10000;
+    align-items: center;
+    justify-content: center;
+}
+
+.sw-modal-overlay.active {
+    display: flex;
+}
+
+.sw-modal {
+    background: #252525;
+    border: 1px solid #444;
+    border-radius: 16px;
+    padding: 24px;
+    min-width: 400px;
+    max-width: 500px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+}
+
+.sw-modal h3 {
+    color: #4CAF50;
+    margin-bottom: 16px;
+    font-size: 16px;
+}
+
+.sw-modal-field-info {
+    background: #1a1a1a;
+    border: 1px solid #333;
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 16px;
+    font-family: monospace;
+    font-size: 12px;
+}
+
+.sw-modal-field-info .name { color: #BB86FC; }
+.sw-modal-field-info .type { color: #4FC3F7; }
+.sw-modal-field-info .current { color: #CE9178; }
+
+.sw-modal-input {
+    width: 100%;
+    padding: 12px;
+    background: #1a1a1a;
+    border: 1px solid #444;
+    border-radius: 8px;
+    color: #fff;
+    font-family: monospace;
+    font-size: 14px;
+    outline: none;
+    margin-bottom: 16px;
+}
+
+.sw-modal-input:focus {
+    border-color: #4CAF50;
+}
+
+.sw-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.sw-modal-btn {
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid #444;
+    transition: all 0.2s;
+}
+
+.sw-modal-btn.cancel {
+    background: #333;
+    color: #ccc;
+}
+
+.sw-modal-btn.confirm {
+    background: #4CAF50;
+    color: #000;
+    border-color: #4CAF50;
+}
+
+.sw-modal-btn:hover {
+    transform: translateY(-1px);
+}
+
+/* DI Section */
+.sw-di-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding: 12px 16px;
+    background: #252525;
+    border: 1px solid #333;
+    border-radius: 10px;
+}
+
+.sw-di-badge {
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.sw-di-badge.koin { background: #1e2a3a; color: #4FC3F7; }
+.sw-di-badge.hilt { background: #2a1e3a; color: #BB86FC; }
+.sw-di-badge.none { background: #2a2a2a; color: #888; }
+
+/* Empty state */
+.sw-empty {
+    text-align: center;
+    padding: 60px 20px;
+    color: #666;
+    background: #252525;
+    border: 1px solid #333;
+    border-radius: 12px;
+}
+
+.sw-empty .icon { font-size: 48px; margin-bottom: 16px; }
+.sw-empty h3 { color: #4CAF50; margin-bottom: 8px; }
+
+/* Toast */
+.sw-toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    padding: 12px 20px;
+    background: #4CAF50;
+    color: #000;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    z-index: 10001;
+    animation: swSlideUp 0.3s ease;
+}
+
+.sw-toast.error { background: #f44336; color: #fff; }
+.sw-toast.info { background: #2196F3; color: #fff; }
+
+@keyframes swSlideUp {
+    from { transform: translateY(100%); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+/* Change highlight animation */
+@keyframes swHighlight {
+    0% { background: rgba(76, 175, 80, 0.3); }
+    100% { background: transparent; }
+}
+
+.sw-field.changed {
+    animation: swHighlight 2s ease;
+}
+
+/* Code View Button */
+.sw-code-btn {
+    opacity: 0;
+    padding: 2px 8px;
+    background: #1e2a3a;
+    border: 1px solid #2a3a4a;
+    border-radius: 4px;
+    font-size: 11px;
+    color: #4FC3F7;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-left: 8px;
+    font-family: 'Monaco', 'Consolas', monospace;
+}
+
+.sw-node-header:hover .sw-code-btn {
+    opacity: 1;
+}
+
+.sw-code-btn:hover {
+    background: #4FC3F7;
+    color: #000;
+    border-color: #4FC3F7;
+}
+
+/* Code View Modal */
+.sw-code-modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.85);
+    z-index: 10000;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.sw-code-modal-overlay.active {
+    display: flex;
+}
+
+.sw-code-modal {
+    background: #1e1e1e;
+    border: 1px solid #444;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 900px;
+    height: 85vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+}
+
+.sw-code-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 20px;
+    background: #252525;
+    border-bottom: 1px solid #444;
+}
+
+.sw-code-modal-header h3 {
+    margin: 0;
+    color: #4FC3F7;
+    font-size: 15px;
+    font-family: 'Monaco', 'Consolas', monospace;
+}
+
+.sw-code-modal-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.sw-code-modal-btn {
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid #444;
+    background: #333;
+    color: #ccc;
+    transition: all 0.2s;
+}
+
+.sw-code-modal-btn:hover {
+    background: #444;
+}
+
+.sw-code-modal-btn.primary {
+    background: #4FC3F7;
+    color: #000;
+    border-color: #4FC3F7;
+}
+
+.sw-code-modal-btn.primary:hover {
+    background: #3da8d8;
+}
+
+.sw-code-modal-body {
+    flex: 1;
+    overflow: auto;
+    padding: 0;
+    background: #1a1a1a;
+}
+
+.sw-code-content {
+    font-family: 'Monaco', 'Consolas', monospace;
+    font-size: 13px;
+    line-height: 1.6;
+    color: #d4d4d4;
+    padding: 16px 20px;
+    white-space: pre;
+    tab-size: 4;
+}
+
+.sw-code-content .kw { color: #569CD6; }      /* keyword */
+.sw-code-content .type { color: #4EC9B0; }    /* type */
+.sw-code-content .str { color: #CE9178; }     /* string */
+.sw-code-content .num { color: #B5CEA8; }     /* number */
+.sw-code-content .comment { color: #6A9955; } /* comment */
+.sw-code-content .ann { color: #4CAF50; }     /* annotation */
+.sw-code-content .prop { color: #9CDCFE; }    /* property */
+.sw-code-content .fn { color: #DCDCAA; }      /* function */
+
+.sw-code-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    color: #888;
+    font-size: 14px;
+}
+
+.sw-code-error {
+    padding: 20px;
+    color: #f44336;
+    font-size: 14px;
+}

@@ -1,0 +1,272 @@
+/* Sidebar */
+.ds-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.ds-card {
+    background: #252525;
+    border: 1px solid #333;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.ds-card-header {
+    padding: 16px;
+    border-bottom: 1px solid #333;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.ds-card-header h3 {
+    font-size: 15px;
+    font-weight: 600;
+    color: #fff;
+}
+
+.ds-card-header .icon {
+    font-size: 18px;
+}
+
+.ds-card-body {
+    padding: 16px;
+}
+
+/* File List */
+.ds-file-list {
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.ds-file-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 12px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-bottom: 6px;
+    border: 1px solid transparent;
+}
+
+.ds-file-item:hover {
+    background: #2a2a2a;
+    border-color: #444;
+}
+
+.ds-file-item.active {
+    background: rgba(33, 150, 243, 0.15);
+    border-left: 3px solid #2196F3;
+    border-color: rgba(33, 150, 243, 0.3);
+}
+
+.ds-file-item .file-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.ds-file-item .icon {
+    font-size: 16px;
+}
+
+.ds-file-item .name {
+    flex: 1;
+    font-size: 13px;
+    color: #e0e0e0;
+    font-weight: 500;
+    word-break: break-word;
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.ds-file-item.active .name {
+    color: #2196F3;
+    font-weight: 600;
+}
+
+.ds-file-item .meta-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-left: 26px;
+    font-size: 11px;
+    color: #888;
+}
+
+.ds-file-item .meta-item {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.ds-file-item .meta-item .meta-icon {
+    font-size: 10px;
+    opacity: 0.7;
+}
+
+.ds-file-item .keys-count {
+    background: #333;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 10px;
+    color: #aaa;
+    font-weight: 500;
+}
+
+.ds-file-item.active .keys-count {
+    background: #2196F3;
+    color: #fff;
+}
+
+.ds-file-item .file-size {
+    font-family: 'Monaco', 'Consolas', monospace;
+    font-size: 10px;
+    color: #666;
+}
+
+.ds-file-item .warning-icon {
+    color: #ff9800;
+}
+
+.ds-file-type-badge {
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 9px;
+    font-weight: 600;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.ds-file-type-badge.preferences {
+    background: rgba(33, 150, 243, 0.2);
+    color: #2196F3;
+}
+
+.ds-file-type-badge.proto {
+    background: rgba(156, 39, 176, 0.2);
+    color: #9C27B0;
+}
+
+/* Recent Changes Section */
+.ds-recent-changes-card {
+    border: 1px solid #3d3d00;
+    background: linear-gradient(135deg, #1a1a18 0%, #1e1e1a 100%);
+}
+
+.ds-recent-changes-card .ds-card-header {
+    border-bottom: 1px solid #3d3d00;
+    position: relative;
+}
+
+.ds-clear-recent-btn {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    opacity: 0.6;
+    transition: opacity 0.2s;
+    padding: 4px 8px;
+}
+
+.ds-clear-recent-btn:hover {
+    opacity: 1;
+}
+
+.ds-recent-changes-body {
+    max-height: 350px;
+    overflow-y: auto;
+    padding: 8px !important;
+}
+
+.ds-recent-item {
+    background: #252520;
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    border-left: 3px solid #FFC107;
+    transition: all 0.2s;
+}
+
+.ds-recent-item:hover {
+    background: #2d2d28;
+}
+
+.ds-recent-item.delete {
+    border-left-color: #f44336;
+}
+
+.ds-recent-item.add {
+    border-left-color: #4CAF50;
+}
+
+.ds-recent-item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+}
+
+.ds-recent-item-type {
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+.ds-recent-item-type.edit {
+    background: rgba(255, 193, 7, 0.2);
+    color: #FFC107;
+}
+
+.ds-recent-item-type.delete {
+    background: rgba(244, 67, 54, 0.2);
+    color: #f44336;
+}
+
+.ds-recent-item-type.add {
+    background: rgba(76, 175, 80, 0.2);
+    color: #4CAF50;
+}
+
+.ds-recent-item-time {
+    font-size: 10px;
+    color: #666;
+}
+
+.ds-recent-item-key {
+    font-size: 12px;
+    color: #2196F3;
+    font-weight: 500;
+    word-break: break-all;
+    margin-bottom: 4px;
+    cursor: pointer;
+}
+
+.ds-recent-item-key:hover {
+    text-decoration: underline;
+}
+
+.ds-recent-item-file {
+    font-size: 11px;
+    color: #666;
+}
+
+.ds-recent-empty {
+    text-align: center;
+    padding: 20px;
+    color: #666;
+    font-size: 13px;
+}
+

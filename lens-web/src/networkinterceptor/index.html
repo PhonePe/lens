@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LENS - Network Interceptor</title>
+    <link rel="stylesheet" href="/assets/core/lens.css">
+    <link rel="stylesheet" href="./css/layout.css">
+    <link rel="stylesheet" href="./css/tabs.css">
+    <link rel="stylesheet" href="./css/filters.css">
+    <link rel="stylesheet" href="./css/rules.css">
+    <link rel="stylesheet" href="./css/modal.css">
+    <script src="/assets/core/navigation.js" defer></script>
+    <script src="./js/networkinterceptor.js" defer></script>
+</head>
+<body data-feature="networkinterceptor">
+<nav class="sidebar" id="lensSidebar" aria-label="Lens features"></nav>
+<main class="content">
+    <h1>🔀 Network Interceptor</h1>
+    <div class="ni-header" id="mockModeHeader">
+        <div class="ni-header-top">
+            <div class="ni-header-info">
+                <h2>Mock Mode</h2>
+                <p>Intercept API requests and return custom mock responses for testing</p>
+            </div>
+            <div class="ni-status-section">
+                <div class="ni-status disabled" id="mockModeStatusBadge">
+                    <span class="dot"></span>
+                    <span id="mockModeStatusText">DISABLED</span>
+                </div>
+                <button class="ni-btn toggle-off" id="toggleMockModeBtn">Enable Mock Mode</button>
+            </div>
+        </div>
+    </div>
+    <div class="ni-stats">
+        <div class="ni-stat-card primary">
+            <div class="value" id="totalRules">0</div>
+            <div class="label">Total Rules</div>
+        </div>
+        <div class="ni-stat-card">
+            <div class="value" id="activeRules">0</div>
+            <div class="label">Active</div>
+        </div>
+        <div class="ni-stat-card">
+            <div class="value" id="inactiveRules">0</div>
+            <div class="label">Inactive</div>
+        </div>
+        <div class="ni-stat-card info">
+            <div class="value" id="regexRules">0</div>
+            <div class="label">Regex Rules</div>
+        </div>
+    </div>
+    <div class="ni-tabs">
+        <button class="ni-tab active" data-tab="rules" id="tabRules">
+            🔀 Mock Rules
+            <span class="badge" id="tabRulesBadge">0</span>
+        </button>
+        <button class="ni-tab" data-tab="history" id="tabHistory">
+            📜 Hit History
+            <span class="badge" id="tabHistoryBadge">0</span>
+        </button>
+    </div>
+    <div id="panelRules" class="ni-tab-panel active">
+        <div class="ni-quick-filters">
+            <button class="ni-filter-chip active" data-filter="all">
+                All Rules
+                <span class="count" id="filterAllCount">0</span>
+            </button>
+            <button class="ni-filter-chip" data-filter="active">
+                ✓ Active
+                <span class="count" id="filterActiveCount">0</span>
+            </button>
+            <button class="ni-filter-chip" data-filter="inactive">
+                ✗ Inactive
+                <span class="count" id="filterInactiveCount">0</span>
+            </button>
+            <button class="ni-filter-chip" data-filter="regex">
+                🔤 Regex
+                <span class="count" id="filterRegexCount">0</span>
+            </button>
+        </div>
+        <div class="ni-search-panel">
+            <div class="ni-search-row">
+                <div class="ni-search-field">
+                    <label>Search Rules</label>
+                    <input id="ruleSearch" type="text" placeholder="Search by name or URL pattern...">
+                </div>
+                <button class="ni-btn" id="clearSearchBtn">✕ Clear</button>
+            </div>
+        </div>
+        <div class="ni-toolbar">
+            <div class="ni-toolbar-left">
+                <div class="ni-results-info">
+                    Showing
+                    <strong id="showingCount">0</strong>
+                    rules
+                </div>
+            </div>
+            <div class="ni-toolbar-right">
+                <button class="ni-btn" id="refreshRulesBtn">🔄 Refresh</button>
+                <button class="ni-btn" id="exportRulesBtn">📤 Export All</button>
+                <button class="ni-btn" id="importRulesBtn">📥 Import</button>
+                <input type="file" id="importFileInput" accept=".json" onchange="handleImportFile(event)">
+                <button class="ni-btn danger" id="clearAllRulesBtn">🗑️ Clear All</button>
+                <button class="ni-btn primary" id="createRuleBtn">+ Create Rule</button>
+            </div>
+        </div>
+        <div id="rulesContainer" class="ni-rules-list">
+            <div class="ni-empty">
+                <div class="icon">🔀</div>
+                <h3>Loading mock rules...</h3>
+                <p>Please wait</p>
+            </div>
+        </div>
+    </div>
+    <div id="panelHistory" class="ni-tab-panel">
+        <div class="ni-history-toolbar">
+            <div class="ni-history-filters">
+                <select id="historyMethodFilter" class="ni-btn" aria-label="Filter by method">
+                    <option value="" selected>All Methods</option>
+                    <option value="GET">GET</option>
+                    <option value="POST">POST</option>
+                    <option value="PUT">PUT</option>
+                    <option value="DELETE">DELETE</option>
+                    <option value="PATCH">PATCH</option>
+                </select>
+                <input
+                    id="historySearch"
+                    type="text"
+                    placeholder="Search URL or rule name..."
+                    class="ni-search-field"
+                    aria-label="Search history"
+               >
+            </div>
+            <div class="ni-toolbar-right">
+                <button class="ni-btn" id="refreshHistoryBtn">🔄 Refresh</button>
+                <button class="ni-btn" id="toggleRecordingBtn">⏺️ Recording</button>
+                <button class="ni-btn danger" id="clearHistoryBtn">🗑️ Clear</button>
+            </div>
+        </div>
+        <div class="ni-stats">
+            <div class="ni-stat-card primary">
+                <div class="value" id="historyTotalCount">0</div>
+                <div class="label">Total Hits</div>
+            </div>
+            <div class="ni-stat-card">
+                <div class="value" id="historyGetCount">0</div>
+                <div class="label">GET</div>
+            </div>
+            <div class="ni-stat-card">
+                <div class="value" id="historyPostCount">0</div>
+                <div class="label">POST</div>
+            </div>
+            <div class="ni-stat-card info">
+                <div class="value" id="historyOtherCount">0</div>
+                <div class="label">Other</div>
+            </div>
+        </div>
+        <div class="ni-history-table-card">
+            <div class="ni-history-table-scroll">
+                <table class="ni-history-table">
+                    <thead>
+                        <tr>
+                            <th>Time</th>
+                            <th>Method</th>
+                            <th>URL</th>
+                            <th>Rule</th>
+                            <th>Code</th>
+                            <th>Duration</th>
+                        </tr>
+                    </thead>
+                    <tbody id="historyTableBody">
+                        <tr>
+                            <td colspan="6" class="ni-history-empty">
+                                No interception history yet. Enable mock mode and trigger some API calls.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="ni-history-detail-overlay" id="historyDetailOverlay">
+        <div class="ni-history-detail-panel">
+            <div class="ni-history-detail-header">
+                <h2 id="historyDetailTitle">Hit Details</h2>
+                <button class="ni-modal-close" id="closeHistoryDetailBtn">×</button>
+            </div>
+            <div class="ni-history-detail-body" id="historyDetailBody"></div>
+        </div>
+    </div>
+    <div class="ni-modal-overlay" id="ruleEditorModal">
+        <div class="ni-modal">
+            <div class="ni-modal-header">
+                <h2 id="modalTitle">✨ Create Mock Rule</h2>
+                <button class="ni-modal-close" id="closeModalBtn">×</button>
+            </div>
+            <div class="ni-modal-body">
+                <div class="ni-presets">
+                    <div class="ni-presets-label">Quick Presets</div>
+                    <div class="ni-presets-list">
+                        <button class="ni-preset-btn" data-preset="success">✅ Success 200</button>
+                        <button class="ni-preset-btn" data-preset="error">❌ Error 500</button>
+                        <button class="ni-preset-btn" data-preset="notfound">🔍 Not Found 404</button>
+                        <button class="ni-preset-btn" data-preset="unauthorized">🔒 Unauthorized 401</button>
+                        <button class="ni-preset-btn" data-preset="slow">🐢 Slow Response</button>
+                        <button class="ni-preset-btn" data-preset="timeout">⏱️ Timeout</button>
+                    </div>
+                </div>
+                <form id="ruleForm">
+                    <div class="ni-form-group">
+                        <label>Rule Name *</label>
+                        <input id="ruleName" type="text" name="name" placeholder="e.g., Mock Login Success" required>
+                    </div>
+                    <div class="ni-form-row">
+                        <div class="ni-form-group">
+                            <label>HTTP Method *</label>
+                            <select id="ruleMethod" name="method">
+                                <option value="ANY" selected>ANY (All Methods)</option>
+                                <option value="GET">GET</option>
+                                <option value="POST">POST</option>
+                                <option value="PUT">PUT</option>
+                                <option value="DELETE">DELETE</option>
+                                <option value="PATCH">PATCH</option>
+                            </select>
+                        </div>
+                        <div class="ni-form-group">
+                            <label>Response Code *</label>
+                            <input id="ruleResponseCode" type="number" name="responseCode" value="200">
+                        </div>
+                    </div>
+                    <div class="ni-form-group">
+                        <label>URL Pattern *</label>
+                        <input
+                            id="ruleUrlPattern"
+                            type="text"
+                            name="urlPattern"
+                            placeholder="e.g., /api/login or /api/users"
+                            required
+                       >
+                        <div class="ni-form-hint">
+                            Matches if the URL contains this text. Enable Regex below for advanced patterns.
+                        </div>
+                        <label class="ni-checkbox-label">
+                            <input id="ruleIsRegex" type="checkbox" name="isRegex">
+                            Use Regex Pattern (e.g., .*/api/users/.* or .*/orders/[0-9]+)
+                        </label>
+                    </div>
+                    <div class="ni-form-group">
+                        <label>Response Message</label>
+                        <input id="ruleResponseMessage" type="text" name="responseMessage" value="OK">
+                    </div>
+                    <div class="ni-form-group">
+                        <label>Response Headers (JSON)</label>
+                        <textarea id="ruleResponseHeaders" name="responseHeaders" rows="3">{&quot;Content-Type&quot;: &quot;application/json&quot;}</textarea>
+                        <div class="ni-form-hint">Enter headers as JSON object</div>
+                    </div>
+                    <div class="ni-form-group">
+                        <label class="ni-label-with-action">
+                            <span>Response Body</span>
+                            <button type="button" id="clearResponseBodyBtn" class="ni-btn">🗑️ Clear</button>
+                        </label>
+                        <textarea
+                            id="ruleResponseBody"
+                            name="responseBody"
+                            rows="6"
+                            placeholder='{"success": true, "message": "Mocked response"}'
+                        ></textarea>
+                    </div>
+                    <div class="ni-form-group">
+                        <label>Response Delay (ms)</label>
+                        <input id="ruleDelayMs" type="number" name="delayMs" value="0" min="0">
+                        <div class="ni-form-hint">Simulate slow network by adding delay</div>
+                    </div>
+                </form>
+            </div>
+            <div class="ni-modal-footer">
+                <button class="ni-btn" id="cancelRuleBtn">Cancel</button>
+                <button class="ni-btn primary" id="saveRuleBtn">💾 Save Rule</button>
+            </div>
+        </div>
+    </div>
+</main>
+</body>
+</html>

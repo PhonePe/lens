@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LENS - File Browser</title>
+    <link rel="stylesheet" href="/assets/core/lens.css">
+    <link rel="stylesheet" href="./css/filebrowser.css">
+    <script src="/assets/core/navigation.js" defer></script>
+    <script src="./js/filebrowser.js" defer></script>
+</head>
+<body data-feature="filebrowser">
+<nav class="sidebar" id="lensSidebar" aria-label="Lens features"></nav>
+<main class="content">
+    <h1>📁 File Browser</h1>
+    <div class="fb-stats">
+        <div class="fb-stat-card primary">
+            <div class="value" id="statTotal">--</div>
+            <div class="label">Total space</div>
+        </div>
+        <div class="fb-stat-card warning">
+            <div class="value" id="statUsed">--</div>
+            <div class="label">Used</div>
+        </div>
+        <div class="fb-stat-card info">
+            <div class="value" id="statAvailable">--</div>
+            <div class="label">Available</div>
+        </div>
+        <div class="fb-stat-card">
+            <div class="value" id="statUsage">--</div>
+            <div class="label">Usage</div>
+        </div>
+    </div>
+    <div class="fb-storage-bar">
+        <div class="fb-storage-bar-fill" id="storageBarFill"></div>
+    </div>
+    <div class="fb-locations" id="locations"></div>
+    <div class="fb-path-display">
+        <button class="fb-icon-btn" id="btnUp" title="Up one folder">⬆</button>
+        <span class="fb-path-value" id="currentPath">…</span>
+        <button class="fb-icon-btn" id="copyPathBtn" title="Copy path">📋</button>
+        <button class="fb-icon-btn" id="btnRefresh" title="Refresh">🔄</button>
+    </div>
+    <div class="fb-upload-zone" id="uploadZone">
+        <span class="icon">📤</span>
+        <span class="text">Drop a file here or <strong>browse</strong> to upload into this folder (max 10 MB)</span>
+    </div>
+    <input type="file" id="fileInput" class="fb-upload-input">
+    <div class="fb-file-list">
+        <div class="fb-file-header">
+            <h3>📂 Files &amp; folders</h3>
+            <div class="fb-file-count"><span id="fileCount">0</span> items</div>
+        </div>
+        <div class="fb-files" id="fileList">
+            <div class="fb-empty">
+                <div class="icon">⏳</div>
+                <h3>Loading…</h3>
+            </div>
+        </div>
+    </div>
+</main>
+</body>
+</html>
