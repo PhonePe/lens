@@ -1,0 +1,122 @@
+/* Network Interceptor Styles */
+.ni-header {
+    background: #252525;
+    border: 1px solid #333;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.ni-header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.ni-header-info h2 {
+    color: #fff;
+    font-size: 18px;
+    margin: 0 0 6px 0;
+}
+
+.ni-header-info p {
+    color: #888;
+    font-size: 13px;
+    margin: 0;
+}
+
+.ni-status-section {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.ni-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.ni-status.enabled {
+    background: #1e3a1e;
+    color: #4CAF50;
+    border: 1px solid #4CAF50;
+}
+
+.ni-status.disabled {
+    background: #3a1e1e;
+    color: #f44336;
+    border: 1px solid #f44336;
+}
+
+.ni-status .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    animation: niPulse 1.5s infinite;
+}
+
+.ni-status.enabled .dot {
+    background: #4CAF50;
+}
+
+.ni-status.disabled .dot {
+    background: #f44336;
+    animation: none;
+}
+
+@keyframes niPulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.2); }
+}
+
+/* Stats */
+.ni-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.ni-stat-card {
+    background: #252525;
+    border: 1px solid #333;
+    border-radius: 10px;
+    padding: 16px;
+    text-align: center;
+    transition: all 0.2s;
+}
+
+.ni-stat-card:hover {
+    border-color: #4CAF50;
+    transform: translateY(-2px);
+}
+
+.ni-stat-card .value {
+    font-size: 28px;
+    font-weight: 700;
+    font-family: 'Monaco', 'Consolas', monospace;
+}
+
+.ni-stat-card .label {
+    font-size: 11px;
+    color: #888;
+    margin-top: 4px;
+    text-transform: uppercase;
+}
+
+.ni-stat-card.primary .value { color: #4CAF50; }
+.ni-stat-card.info .value { color: #2196F3; }
+.ni-stat-card.warning .value { color: #FF9800; }
+
+
+#activeRules,
+#historyGetCount { color: #4CAF50; }
+#inactiveRules { color: #888; }
+#historyPostCount { color: #2196F3; }
+#historyOtherCount { color: #FF9800; }

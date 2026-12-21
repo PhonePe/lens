@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LENS - DataStore</title>
+    <link rel="stylesheet" href="/assets/core/lens.css">
+    <link rel="stylesheet" href="./css/layout.css">
+    <link rel="stylesheet" href="./css/sidebar.css">
+    <link rel="stylesheet" href="./css/content.css">
+    <link rel="stylesheet" href="./css/modals.css">
+    <script src="/assets/core/navigation.js" defer></script>
+    <script src="./js/datastore.js" defer></script>
+</head>
+<body data-feature="datastore">
+<nav class="sidebar" id="lensSidebar" aria-label="Lens features"></nav>
+<main class="content">
+    <div class="ds-container">
+        <div class="ds-header">
+            <div class="ds-header-left"><h1>🗃️ DataStore Browser</h1><div class="subtitle">Inspect and modify Android DataStore preferences</div></div>
+            <div class="ds-header-actions">
+                <button class="ds-btn ds-btn-refresh" id="refreshBtn" onclick="loadDataStoreData()">🔄 Refresh</button>
+                <button class="ds-btn ds-btn-add" id="addKeyBtn" onclick="showAddModal()">➕ Add Entry</button>
+            </div>
+        </div>
+
+        <div class="ds-stats">
+            <div class="ds-stat-card"><div class="icon">📁</div><div class="value" id="totalFiles">0</div><div class="label">DataStore Files</div></div>
+            <div class="ds-stat-card"><div class="icon">🔑</div><div class="value" id="totalKeys">0</div><div class="label">Total Keys</div></div>
+            <div class="ds-stat-card"><div class="icon">📝</div><div class="value" id="totalChanges">0</div><div class="label">Recent Changes</div></div>
+        </div>
+
+        <div class="ds-main">
+            <div class="ds-sidebar">
+                <div class="ds-card">
+                    <div class="ds-card-header"><span class="icon">📁</span><h3>DataStore Files</h3></div>
+                    <div class="ds-card-body ds-file-list" id="fileList">
+                        <div class="ds-empty-state" style="padding: 20px;"><p>Loading files...</p></div>
+                    </div>
+                </div>
+                <div class="ds-card ds-recent-changes-card">
+                    <div class="ds-card-header">
+                        <span class="icon">📜</span><h3>Recent Changes</h3>
+                        <button class="ds-clear-recent-btn" id="clearRecentBtn" onclick="clearRecentChanges()" title="Clear history">🗑️</button>
+                    </div>
+                    <div class="ds-card-body ds-recent-changes-body" id="recentChanges">
+                        <div class="ds-recent-empty">No recent changes</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ds-content">
+                <div class="ds-search-bar">
+                    <div class="ds-search-input"><span class="icon">🔍</span><input id="searchKey" type="text" placeholder="Search by key..." oninput="filterEntries()"></div>
+                    <div class="ds-search-input"><span class="icon">📝</span><input id="searchValue" type="text" placeholder="Search by value..." oninput="filterEntries()"></div>
+                </div>
+                <div class="ds-card ds-table-card">
+                    <div class="ds-table-header">
+                        <div class="ds-table-title"><span class="icon" id="tableIcon">🗃️</span><h3 id="tableTitle">All Entries</h3></div>
+                        <div class="ds-table-actions" id="tableActions" style="display: none;">
+                            <button class="ds-btn ds-btn-clear" id="clearFileBtn" onclick="clearCurrentFile()">🗑️ Clear All</button>
+                        </div>
+                    </div>
+                    <div class="ds-table-container" id="tableContainer">
+                        <div class="ds-empty-state">
+                            <div class="icon">🗃️</div>
+                            <h3>Select a DataStore File</h3>
+                            <p>Choose a file from the sidebar to view its contents</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="ds-modal-overlay" id="addModal">
+        <div class="ds-modal">
+            <div class="ds-modal-header">
+                <h3>➕ Add New Entry</h3>
+                <button class="ds-modal-close" onclick="hideAddModal()">×</button>
+            </div>
+            <div class="ds-modal-body">
+                <div class="ds-info-box"><span class="icon">ℹ️</span><p>Add a new key-value pair to the selected DataStore file</p></div>
+                <div class="ds-form-group"><label for="addFileName">File Name</label><select id="addFileName"></select></div>
+                <div class="ds-form-group"><label for="addKey">Key</label><input id="addKey" type="text" placeholder="Enter key name..."></div>
+                <div class="ds-form-group">
+                    <label for="addType">Value Type</label>
+                    <select id="addType">
+                        <option value="String">String</option>
+                        <option value="Boolean">Boolean</option>
+                        <option value="Int">Int</option>
+                        <option value="Long">Long</option>
+                        <option value="Float">Float</option>
+                        <option value="Double">Double</option>
+                    </select>
+                </div>
+                <div class="ds-form-group"><label for="addValue">Value</label><textarea id="addValue" placeholder="Enter value..." rows="3"></textarea></div>
+            </div>
+            <div class="ds-modal-footer">
+                <button class="ds-btn ds-btn-cancel" onclick="hideAddModal()">Cancel</button>
+                <button class="ds-btn ds-btn-save" onclick="addNewEntry()">Add Entry</button>
+            </div>
+        </div>
+    </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,4 @@
+<resources>
+    <color name="lens_icon_background">#092526</color>
+    <dimen name="lens_icon_size">108dp</dimen>
+</resources>

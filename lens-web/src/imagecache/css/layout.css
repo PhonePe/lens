@@ -1,0 +1,186 @@
+/* Image Cache Browser Styles */
+.ic-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.ic-stat-card {
+    background: #252525;
+    border: 1px solid #333;
+    border-radius: 10px;
+    padding: 16px;
+    text-align: center;
+    transition: all 0.2s;
+}
+
+.ic-stat-card:hover {
+    border-color: #9C27B0;
+    transform: translateY(-2px);
+}
+
+.ic-stat-card .value {
+    font-size: 24px;
+    font-weight: 700;
+    font-family: 'Monaco', 'Consolas', monospace;
+}
+
+.ic-stat-card .label {
+    font-size: 11px;
+    color: #888;
+    margin-top: 4px;
+    text-transform: uppercase;
+}
+
+.ic-stat-card.primary .value { color: #9C27B0; }
+.ic-stat-card.info .value { color: #2196F3; }
+.ic-stat-card.success .value { color: #4CAF50; }
+.ic-stat-card.warning .value { color: #FF9800; }
+
+/* Control Panel */
+.ic-controls {
+    background: #252525;
+    border: 1px solid #333;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 20px;
+}
+
+.ic-controls-row {
+    display: flex;
+    gap: 12px;
+    align-items: flex-end;
+    flex-wrap: wrap;
+}
+
+.ic-control-field {
+    min-width: 160px;
+}
+
+.ic-control-field.search {
+    flex: 1;
+    min-width: 200px;
+}
+
+.ic-control-field label {
+    display: block;
+    font-size: 11px;
+    color: #888;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+}
+
+.ic-control-field input,
+.ic-control-field select {
+    width: 100%;
+    padding: 10px 12px;
+    background: #1a1a1a;
+    border: 1px solid #333;
+    border-radius: 6px;
+    color: #fff;
+    font-size: 13px;
+    outline: none;
+}
+
+.ic-control-field input:focus,
+.ic-control-field select:focus {
+    border-color: #9C27B0;
+}
+
+.ic-btn {
+    padding: 10px 16px;
+    background: #333;
+    border: 1px solid #444;
+    border-radius: 6px;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+}
+
+.ic-btn:hover {
+    background: #444;
+}
+
+.ic-btn.primary {
+    background: #9C27B0;
+    border-color: #9C27B0;
+    color: #fff;
+}
+
+.ic-btn.primary:hover {
+    background: #7B1FA2;
+}
+
+.ic-btn.danger {
+    background: #f44336;
+    border-color: #f44336;
+    color: #fff;
+}
+
+.ic-btn.danger:hover {
+    background: #d32f2f;
+}
+
+.ic-spacer {
+    flex: 1;
+}
+
+/* Library Tabs */
+.ic-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.ic-tab {
+    padding: 10px 18px;
+    background: #252525;
+    border: 1px solid #333;
+    border-radius: 8px;
+    color: #888;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.ic-tab:hover {
+    border-color: #9C27B0;
+    color: #9C27B0;
+}
+
+.ic-tab.active {
+    background: #9C27B0;
+    border-color: #9C27B0;
+    color: #fff;
+}
+
+.ic-tab .count {
+    background: rgba(0,0,0,0.2);
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 11px;
+}
+
+.ic-tab.active .count {
+    background: rgba(255,255,255,0.2);
+}
+
+/* Image Grid */
+.ic-grid-container {
+    background: #252525;
+    border: 1px solid #333;
+    border-radius: 12px;
+    overflow: hidden;
+}

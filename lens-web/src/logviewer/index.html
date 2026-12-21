@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LENS - Log Viewer</title>
+    <link rel="stylesheet" href="/assets/core/lens.css">
+    <link rel="stylesheet" href="./css/logviewer.css">
+    <script src="/assets/core/navigation.js" defer></script>
+    <script src="./js/logviewer.js" defer></script>
+</head>
+<body data-feature="logviewer">
+<nav class="sidebar" id="lensSidebar" aria-label="Lens features"></nav>
+<main class="content">
+    <div class="lv-header">
+        <div class="lv-header-left">
+            <h1>📋 Log Viewer</h1>
+            <p class="lv-subtitle" id="logSubtitle">View your app's logcat output in real-time</p>
+        </div>
+        <div class="lv-header-right">
+            <div class="lv-status-badge" id="statusBadge">
+                <span class="lv-status-dot" id="statusDot"></span>
+                <span id="statusText">Checking...</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="lv-controls">
+        <button id="startBtn" class="lv-btn primary" onclick="startCapture()">▶ Start</button>
+        <button id="pauseBtn" class="lv-btn" onclick="pauseCapture()" disabled>⏸ Pause</button>
+        <button id="stopBtn" class="lv-btn" onclick="stopCapture()" disabled>⏹ Stop</button>
+        <button class="lv-btn small" onclick="saveSession()">💾 Save</button>
+        <button class="lv-btn danger small" onclick="clearLogs()">🗑 Clear</button>
+        <button class="lv-btn small" onclick="downloadLogs()">📥 Download</button>
+    </div>
+
+    <div class="lv-tabs" id="tabBar"></div>
+
+    <div class="lv-stats">
+        <span class="lv-stat" id="statCaptured">0 captured</span>
+        <span class="lv-stat" id="statDropped"></span>
+        <span class="lv-stat" id="statBuffer"></span>
+    </div>
+
+    <div class="lv-toolbar">
+        <div class="lv-search">
+            <input type="text" id="searchInput" placeholder="Search logs..." oninput="applyFilters()">
+        </div>
+        <div class="lv-filter-pills">
+            <button class="lv-pill active" onclick="setLevel('all', this)">All</button>
+            <button class="lv-pill lv-v" onclick="setLevel('V', this)">V</button>
+            <button class="lv-pill lv-d" onclick="setLevel('D', this)">D</button>
+            <button class="lv-pill lv-i" onclick="setLevel('I', this)">I</button>
+            <button class="lv-pill lv-w" onclick="setLevel('W', this)">W</button>
+            <button class="lv-pill lv-e" onclick="setLevel('E', this)">E</button>
+        </div>
+        <div class="lv-tag-filter">
+            <input type="text" id="tagInput" placeholder="Filter by tag..." oninput="applyFilters()">
+        </div>
+        <label class="lv-scroll-lock"><input type="checkbox" id="autoScroll" checked> Auto-scroll</label>
+    </div>
+
+    <div class="lv-log-container" id="logContainer"></div>
+</main>
+</body>
+</html>

@@ -1,0 +1,88 @@
+/* DataStore specific styles - dark theme matching SharedPreferences */
+.ds-container {
+    /* No max-width - let it fill available space like other templates */
+}
+
+/* Header */
+.ds-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.ds-header-left h1 {
+    font-size: 26px;
+    font-weight: 700;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.ds-header-left .subtitle {
+    color: #888;
+    font-size: 14px;
+    margin-top: 4px;
+}
+
+.ds-header-actions {
+    display: flex;
+    gap: 10px;
+}
+
+/* Stats Cards */
+.ds-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.ds-stat-card {
+    background: #252525;
+    border: 1px solid #333;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    transition: all 0.2s;
+}
+
+.ds-stat-card:hover {
+    border-color: #2196F3;
+    transform: translateY(-2px);
+}
+
+.ds-stat-card .icon {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.ds-stat-card .value {
+    font-size: 32px;
+    font-weight: 700;
+    color: #2196F3;
+    font-family: 'Monaco', 'Consolas', monospace;
+}
+
+.ds-stat-card .label {
+    font-size: 13px;
+    color: #888;
+    margin-top: 4px;
+}
+
+/* Main Layout */
+.ds-main {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 20px;
+}
+
+@media (max-width: 900px) {
+    .ds-main {
+        grid-template-columns: 1fr;
+    }
+}
+

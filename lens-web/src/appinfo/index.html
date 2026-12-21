@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LENS - App Info</title>
+    <link rel="stylesheet" href="/assets/core/lens.css">
+    <link rel="stylesheet" href="./css/appinfo.css">
+    <script defer src="/assets/core/navigation.js"></script>
+    <script defer src="./js/appinfo.js"></script>
+</head>
+<body data-feature="appinfo">
+    <nav class="sidebar" id="lensSidebar" aria-label="Lens features">
+        <div class="sidebar-header"><a href="/">🔍 LENS</a></div>
+    </nav>
+    <main class="content">
+        <h1>ℹ️ App Info</h1>
+        <p id="appInfoError" role="alert" hidden></p>
+        <div class="ai-stats" id="summaryCards">
+            <div class="ai-stat-card primary"><div class="value" id="statAppName">-</div><div class="label">App Name</div></div>
+            <div class="ai-stat-card info"><div class="value" id="statVersion">-</div><div class="label">Version</div></div>
+            <div class="ai-stat-card success"><div class="value" id="statApkSize">-</div><div class="label">APK Size</div></div>
+            <div class="ai-stat-card warning"><div class="value" id="statLibCount">-</div><div class="label">Libraries</div></div>
+        </div>
+        <div class="ai-tabs">
+            <button class="ai-tab active" data-tab="app">📱 App</button>
+            <button class="ai-tab" data-tab="device">🖥️ Device</button>
+            <button class="ai-tab" data-tab="memory">💾 Memory</button>
+            <button class="ai-tab" data-tab="permissions">🔐 Permissions</button>
+            <button class="ai-tab" data-tab="components">🧩 Components</button>
+            <button class="ai-tab" data-tab="libraries">📚 Libraries</button>
+        </div>
+        <div class="ai-tab-content active" id="tab-app"><div class="ai-section" id="appInfoContent">Loading...</div></div>
+        <div class="ai-tab-content" id="tab-device"><div class="ai-section" id="deviceInfoContent">Loading...</div></div>
+        <div class="ai-tab-content" id="tab-memory">
+            <div class="ai-toolbar"><button class="ai-btn" id="refreshMemory">🔄 Refresh</button></div>
+            <div class="ai-section" id="memoryInfoContent">Loading...</div>
+        </div>
+        <div class="ai-tab-content" id="tab-permissions">
+            <div class="ai-toolbar"><input class="ai-search-input" id="permSearch" placeholder="Filter permissions..." aria-label="Filter permissions"></div>
+            <div class="ai-section" id="permissionsContent">Loading...</div>
+        </div>
+        <div class="ai-tab-content" id="tab-components"><div class="ai-section" id="componentsContent">Loading...</div></div>
+        <div class="ai-tab-content" id="tab-libraries">
+            <div class="ai-toolbar">
+                <input class="ai-search-input" id="libSearch" placeholder="Search libraries..." aria-label="Search libraries">
+                <select class="ai-select" id="libCategoryFilter" aria-label="Library category"><option value="">All Categories</option></select>
+            </div>
+            <div class="ai-section" id="librariesContent">Loading...</div>
+        </div>
+    </main>
+</body>
+</html>

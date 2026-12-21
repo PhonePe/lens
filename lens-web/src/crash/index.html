@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LENS - Crash Logger</title>
+    <link rel="stylesheet" href="/assets/core/lens.css">
+    <link rel="stylesheet" href="./css/crash.css">
+    <script defer src="/assets/core/navigation.js"></script>
+    <script defer src="./js/crash.js"></script>
+</head>
+<body data-feature="crash">
+    <nav class="sidebar" id="lensSidebar" aria-label="Lens features">
+        <div class="sidebar-header"><a href="/">🔍 LENS</a></div>
+    </nav>
+    <main class="content">
+        <h1>💥 Crash Logger</h1>
+        <div class="cr-stats">
+            <div class="cr-stat-card danger"><div class="value" id="totalCrashes">0</div><div class="label">Total Crashes</div></div>
+            <div class="cr-stat-card warning"><div class="value" id="todayCrashes">0</div><div class="label">Today</div></div>
+            <div class="cr-stat-card info"><div class="value" id="uniqueExceptions">0</div><div class="label">Unique Types</div></div>
+        </div>
+        <div class="cr-filter-panel">
+            <div class="cr-filter-row">
+                <div class="cr-filter-field">
+                    <label for="searchInput">Search Crashes</label>
+                    <input id="searchInput" type="text" placeholder="Search by exception type, message, or stacktrace...">
+                </div>
+                <button class="cr-btn" id="clearSearchBtn">✕ Clear</button>
+            </div>
+        </div>
+        <div class="cr-toolbar">
+            <div class="cr-toolbar-left"><div class="cr-results-info">Showing <strong id="showingCount">0</strong> crashes</div></div>
+            <div class="cr-toolbar-right">
+                <button class="cr-btn" id="refreshBtn">🔄 Refresh</button>
+                <button class="cr-btn" id="exportBtn">📤 Export</button>
+                <button class="cr-btn" id="expandAllBtn">📖 Expand All</button>
+                <button class="cr-btn danger" id="clearAllBtn">🗑️ Clear All</button>
+            </div>
+        </div>
+        <div id="crashContainer" class="cr-list">
+            <div class="cr-empty"><div class="icon">⏳</div><h3>Loading...</h3></div>
+        </div>
+    </main>
+</body>
+</html>

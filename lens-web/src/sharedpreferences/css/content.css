@@ -1,0 +1,445 @@
+.sp-diff-modal {
+    max-width: 900px;
+    width: 95%;
+}
+
+.sp-diff-meta {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+    background: #1a1a1a;
+    padding: 16px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+}
+
+.sp-diff-meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.sp-diff-meta-item label {
+    font-size: 11px;
+    color: #666;
+    text-transform: uppercase;
+}
+
+.sp-diff-meta-item span {
+    font-size: 13px;
+    color: #e0e0e0;
+    word-break: break-all;
+}
+
+.sp-diff-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.sp-diff-panel {
+    background: #1a1a1a;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.sp-diff-panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    border-bottom: 1px solid #333;
+}
+
+.sp-diff-panel-header h4 {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.sp-diff-panel.old .sp-diff-panel-header {
+    background: rgba(244, 67, 54, 0.1);
+    color: #ef9a9a;
+}
+
+.sp-diff-panel.new .sp-diff-panel-header {
+    background: rgba(76, 175, 80, 0.1);
+    color: #a5d6a7;
+}
+
+.sp-diff-panel-content {
+    padding: 16px;
+    max-height: 300px;
+    overflow-y: auto;
+    font-family: 'Monaco', 'Menlo', monospace;
+    font-size: 12px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    word-break: break-all;
+    color: #e0e0e0;
+}
+
+.sp-diff-panel-actions {
+    padding: 12px 16px;
+    border-top: 1px solid #333;
+    display: flex;
+    gap: 8px;
+}
+
+.sp-diff-copy-btn, .sp-diff-apply-btn {
+    flex: 1;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+    transition: all 0.2s;
+    border: none;
+}
+
+.sp-diff-copy-btn {
+    background: #333;
+    color: #fff;
+}
+
+.sp-diff-copy-btn:hover {
+    background: #444;
+}
+
+.sp-diff-apply-btn {
+    background: #4CAF50;
+    color: #000;
+    font-weight: 600;
+}
+
+.sp-diff-apply-btn:hover {
+    background: #45a049;
+}
+
+.sp-diff-apply-btn.restore {
+    background: #FF9800;
+}
+
+.sp-diff-apply-btn.restore:hover {
+    background: #F57C00;
+}
+
+.sp-diff-apply-btn:disabled {
+    background: #333;
+    color: #666;
+    cursor: not-allowed;
+}
+
+/* Add New Key Modal */
+.sp-add-key-modal {
+    max-width: 600px;
+}
+
+.sp-add-key-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.sp-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.sp-form-group label {
+    font-size: 13px;
+    font-weight: 500;
+    color: #e0e0e0;
+}
+
+.sp-form-group label .required {
+    color: #f44336;
+    margin-left: 2px;
+}
+
+.sp-form-input, .sp-form-select, .sp-form-textarea {
+    width: 100%;
+    padding: 12px 14px;
+    background: #1a1a1a;
+    border: 1px solid #333;
+    border-radius: 8px;
+    color: #fff;
+    font-size: 14px;
+    outline: none;
+    transition: all 0.2s;
+    box-sizing: border-box;
+}
+
+.sp-form-input:focus, .sp-form-select:focus, .sp-form-textarea:focus {
+    border-color: #4CAF50;
+}
+
+.sp-form-input.error, .sp-form-select.error, .sp-form-textarea.error {
+    border-color: #f44336;
+}
+
+.sp-form-textarea {
+    min-height: 100px;
+    resize: vertical;
+    font-family: 'Monaco', 'Menlo', monospace;
+}
+
+.sp-form-hint {
+    font-size: 11px;
+    color: #666;
+    margin-top: 4px;
+}
+
+.sp-form-error {
+    font-size: 12px;
+    color: #f44336;
+    margin-top: 4px;
+    display: none;
+}
+
+.sp-form-error.visible {
+    display: block;
+}
+
+.sp-form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.sp-key-exists-warning {
+    background: rgba(255, 152, 0, 0.15);
+    border: 1px solid rgba(255, 152, 0, 0.3);
+    color: #FF9800;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    display: none;
+}
+
+.sp-key-exists-warning.visible {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.sp-add-key-btn {
+    background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+    color: #000;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s;
+}
+
+.sp-add-key-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3);
+}
+
+/* Search */
+.sp-search-input {
+    width: 100%;
+    padding: 12px 14px;
+    background: #252525;
+    border: 1px solid #333;
+    border-radius: 8px;
+    color: #fff;
+    font-size: 14px;
+    outline: none;
+    transition: all 0.2s;
+    margin-bottom: 10px;
+}
+
+.sp-search-input:focus {
+    border-color: #4CAF50;
+    box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.1);
+}
+
+.sp-search-input::placeholder {
+    color: #666;
+}
+
+/* Content Area */
+.sp-content {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* Toolbar */
+.sp-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.sp-toolbar-search {
+    flex: 1;
+    min-width: 200px;
+    position: relative;
+}
+
+.sp-toolbar-search input {
+    width: 100%;
+    padding: 12px 14px 12px 42px;
+    background: #1A1A1A;
+    border: 1px solid #333;
+    border-radius: 8px;
+    color: #fff;
+    font-size: 14px;
+    outline: none;
+    transition: all 0.2s;
+}
+
+.sp-toolbar-search input:focus {
+    border-color: #4CAF50;
+}
+
+.sp-toolbar-search input.searching {
+    border-color: #FFC107;
+    animation: searchingPulse 1s infinite;
+}
+
+@keyframes searchingPulse {
+    0%, 100% { border-color: #FFC107; }
+    50% { border-color: #FF9800; }
+}
+
+.sp-toolbar-search .search-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #666;
+}
+
+/* Buttons */
+.sp-btn {
+    padding: 10px 18px;
+    background: #333;
+    color: #fff;
+    border: 1px solid #444;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s;
+    white-space: nowrap;
+}
+
+.sp-btn:hover {
+    background: #444;
+    border-color: #555;
+}
+
+.sp-btn.primary {
+    background: #4CAF50;
+    border-color: #4CAF50;
+    color: #000;
+}
+
+.sp-btn.primary:hover {
+    background: #45a049;
+}
+
+.sp-btn.danger {
+    background: rgba(244, 67, 54, 0.15);
+    border-color: rgba(244, 67, 54, 0.5);
+    color: #f44336;
+}
+
+.sp-btn.danger:hover {
+    background: rgba(244, 67, 54, 0.25);
+}
+
+.sp-btn-sm {
+    padding: 6px 12px;
+    font-size: 12px;
+}
+
+/* Load More Button */
+.sp-load-more-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 24px;
+    margin-top: 16px;
+    gap: 12px;
+}
+
+.sp-load-more-btn {
+    padding: 14px 32px;
+    font-size: 15px;
+    background: linear-gradient(135deg, #333 0%, #2a2a2a 100%);
+    border: 1px solid #4CAF50;
+    color: #4CAF50;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+}
+
+.sp-load-more-btn:hover {
+    background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+    color: #000;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+}
+
+.sp-load-more-info {
+    font-size: 13px;
+    color: #666;
+}
+
+/* Results Info */
+.sp-results-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    background: #252525;
+    border: 1px solid #333;
+    border-radius: 8px;
+    font-size: 13px;
+    color: #888;
+}
+
+.sp-results-info .count {
+    color: #4CAF50;
+    font-weight: 600;
+}
+
+.sp-clear-btn {
+    color: #4CAF50;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.sp-clear-btn:hover {
+    text-decoration: underline;
+}
+
+/* Preference Cards */
+.sp-prefs-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.sp-pref-card {
+    background: #252525;
+    border: 1px solid #333;
+    border-radius: 12px;
+    padding: 16px;
+    transition: all 0.2s;
+}

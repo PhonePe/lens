@@ -1,0 +1,41 @@
+/* Tabs */
+.sw-tabs {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 20px;
+    background: #1a1a1a;
+    padding: 4px;
+    border-radius: 10px;
+    border: 1px solid #333;
+}
+
+.sw-tab {
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #888;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: none;
+    background: none;
+}
+
+.sw-tab:hover {
+    color: #fff;
+    background: #333;
+}
+
+.sw-tab.active {
+    color: #000;
+    background: #4CAF50;
+    font-weight: 600;
+}
+
+.sw-tab-content {
+    display: none;
+}
+
+.sw-tab-content.active {
+    display: block;
+}

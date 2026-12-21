@@ -1,0 +1,248 @@
+.sm-container {
+    padding: 0;
+}
+
+.sm-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.sm-toolbar {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.sm-btn {
+    padding: 12px 20px;
+    background: #333;
+    color: #fff;
+    border: 1px solid #555;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s;
+    white-space: nowrap;
+}
+
+.sm-btn:hover {
+    background: #444;
+    border-color: #666;
+}
+
+.sm-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.sm-btn.primary {
+    background: #4CAF50;
+    border-color: #4CAF50;
+}
+
+.sm-btn.primary:hover {
+    background: #45a049;
+}
+
+.sm-btn.active {
+    background: #4CAF50;
+    border-color: #4CAF50;
+}
+
+.sm-main {
+    display: flex;
+    gap: 20px;
+    min-height: 70vh;
+    align-items: flex-start;
+}
+
+.sm-device-panel {
+    flex: 1;
+    background: #252525;
+    border: 1px solid #333;
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    overflow: auto;
+    min-height: 500px;
+}
+
+.sm-side-panel {
+    width: 340px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.sm-card {
+    background: #252525;
+    border: 1px solid #333;
+    border-radius: 12px;
+    padding: 16px;
+}
+
+.sm-card.highlight {
+    border-color: #4CAF50;
+}
+
+.sm-card-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #333;
+}
+
+.sm-card-header h3 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+    color: #fff;
+}
+
+.sm-card-header .icon {
+    font-size: 18px;
+}
+
+.sm-info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.sm-info-item {
+    background: #252525;
+    border-radius: 8px;
+    padding: 10px 12px;
+}
+
+.sm-info-item label {
+    display: block;
+    font-size: 11px;
+    color: #888;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+
+.sm-info-item value {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+    font-family: 'Monaco', 'Consolas', monospace;
+}
+
+.sm-status-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    background: #252525;
+    border-radius: 8px;
+    margin-top: 12px;
+}
+
+.sm-status-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #666;
+    flex-shrink: 0;
+}
+
+.sm-status-dot.success { background: #4CAF50; }
+.sm-status-dot.loading { background: #FF9800; animation: sm-pulse 1s infinite; }
+.sm-status-dot.error { background: #f44336; }
+
+.sm-status-text {
+    font-size: 13px;
+    color: #888;
+}
+
+@keyframes sm-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+}
+
+.sm-device-frame {
+    position: relative;
+    background: #000;
+    border-radius: 32px;
+    padding: 10px;
+    box-shadow: 0 0 0 2px #333, 0 10px 40px rgba(0,0,0,0.5);
+    display: inline-block;
+}
+
+.sm-device-notch {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 24px;
+    background: #000;
+    border-radius: 0 0 14px 14px;
+    z-index: 10;
+}
+
+.sm-device-screen {
+    position: relative;
+    border-radius: 24px;
+    overflow: hidden;
+    background: #111;
+    display: block;
+}
+
+.sm-device-screen img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+.sm-grid-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: auto;
+    z-index: 5;
+}
+
+.sm-empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: #666;
+}
+
+.sm-empty-state .emoji {
+    font-size: 64px;
+    margin-bottom: 20px;
+}
+
+.sm-empty-state h3 {
+    color: #888;
+    margin: 0 0 8px 0;
+    font-size: 18px;
+}
+
+.sm-empty-state p {
+    color: #666;
+    margin: 0;
+    font-size: 14px;
+    max-width: 300px;
+    margin: 0 auto;
+    line-height: 1.5;
+}

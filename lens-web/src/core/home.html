@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Lens</title>
+    <link rel="stylesheet" href="/assets/core/lens.css">
+    <link rel="stylesheet" href="/assets/core/home.css">
+    <script defer src="/assets/core/navigation.js"></script>
+    <script defer src="/assets/core/lens.js"></script>
+</head>
+<body>
+    <nav class="sidebar" id="lensSidebar" aria-label="Lens features">
+        <div class="sidebar-header"><h2>🔍 LENS</h2><span class="host-badge" hidden></span></div>
+        <div class="sidebar-search"><input type="text" id="sidebarSearch" placeholder="Search features..." aria-label="Search features" oninput="filterSidebar(this.value)"></div>
+    </nav>
+    <main class="content lens-home">
+        <header class="home-header">
+            <p class="home-eyebrow">LENS / TOOLBOX</p>
+            <h1>What would you like to inspect?</h1>
+            <p class="home-intro">Explore the tools available in this app. Choose one to inspect data, debug behavior or test a change.</p>
+        </header>
+        <div class="home-toolbar">
+            <label class="home-search" for="featureSearch">
+                <span>Find a tool</span>
+                <input type="search" id="featureSearch" placeholder="Search by name or task, e.g. logs, SQL, layout" aria-controls="featureCatalogue" oninput="filterSidebar(this.value)">
+            </label>
+            <div class="home-filter-row">
+                <div class="home-filters" role="group" aria-label="Feature category"></div>
+                <p class="home-results" id="featureResults" role="status">Loading features...</p>
+            </div>
+        </div>
+        <div id="featureCatalogue">
+            <div class="home-empty" id="featureEmpty" hidden>
+                <h2>No matching features</h2>
+                <p>Try another name or task, or clear the filters to see every tool.</p>
+                <button type="button" id="clearFeatureFilters">Clear filters</button>
+            </div>
+        </div>
+        <p id="featureError" role="alert" hidden></p>
+        <p class="home-note">Only features enabled by this app are listed. Editing data or running tests in a tool can affect the running app.</p>
+        <details class="home-sessions" id="clientsPanel" hidden>
+            <summary>Connected clients &amp; session controls</summary>
+            <div id="clientsList"></div>
+            <button class="home-session-btn danger" onclick="revokeAll()">⛔ Kick All Clients</button>
+            <button class="home-session-btn" onclick="doLogout()">🚪 Log Out</button>
+        </details>
+    </main>
+</body>
+</html>

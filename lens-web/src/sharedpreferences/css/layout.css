@@ -1,0 +1,87 @@
+/* SharedPreferences specific styles - don't override body */
+.sp-container {
+    /* No max-width - let it fill available space like other templates */
+}
+
+/* Header */
+.sp-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.sp-header-left h1 {
+    font-size: 26px;
+    font-weight: 700;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.sp-header-left .subtitle {
+    color: #888;
+    font-size: 14px;
+    margin-top: 4px;
+}
+
+.sp-header-actions {
+    display: flex;
+    gap: 10px;
+}
+
+/* Stats Cards */
+.sp-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.sp-stat-card {
+    background: #252525;
+    border: 1px solid #333;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    transition: all 0.2s;
+}
+
+.sp-stat-card:hover {
+    border-color: #4CAF50;
+    transform: translateY(-2px);
+}
+
+.sp-stat-card .icon {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.sp-stat-card .value {
+    font-size: 32px;
+    font-weight: 700;
+    color: #4CAF50;
+    font-family: 'Monaco', 'Consolas', monospace;
+}
+
+.sp-stat-card .label {
+    font-size: 13px;
+    color: #888;
+    margin-top: 4px;
+}
+
+/* Main Layout */
+.sp-main {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 20px;
+}
+
+@media (max-width: 900px) {
+    .sp-main {
+        grid-template-columns: 1fr;
+    }
+}

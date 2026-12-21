@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LENS - Resources</title>
+    <link rel="stylesheet" href="/assets/core/lens.css">
+    <link rel="stylesheet" href="./css/resourcesbrowser.css">
+    <script src="/assets/core/navigation.js" defer></script>
+    <script src="./js/resourcesbrowser.js" defer></script>
+</head>
+<body data-feature="resources">
+<nav class="sidebar" id="lensSidebar" aria-label="Lens features"></nav>
+<main class="content">
+    <div class="rb-root" id="rbRoot">
+        <div class="rb-loading">🎨 Loading resources…</div>
+    </div>
+    <div class="rb-overlay" id="rbOverlay" onclick="rbToggleHelp(false)"></div>
+    <!-- Help panels are populated by resourcesbrowser.js (rbInitHelpPanels) -->
+    <div class="rb-help-panel" id="rbHelpPanel"></div>
+    <div class="rb-help-panel" id="rbInternalsPanel"></div>
+</main>
+</body>
+</html>

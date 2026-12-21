@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LENS - Cache Browser</title>
+    <link rel="stylesheet" href="/assets/core/lens.css">
+    <link rel="stylesheet" href="./css/layout.css">
+    <link rel="stylesheet" href="./css/modals.css">
+    <script defer src="/assets/core/navigation.js"></script>
+    <script defer src="./js/cachebrowser.js"></script>
+</head>
+<body data-feature="cachebrowser">
+    <nav class="sidebar" id="lensSidebar" aria-label="Lens features">
+        <div class="sidebar-header"><a href="/">🔍 LENS</a></div>
+    </nav>
+    <main class="content">
+        <h1>🗂️ Cache Browser</h1>
+        <div class="cb-stats" id="cacheStats">
+            <div class="cb-stat-card primary"><div class="value" id="statFiles">0</div><div class="label">Total Files</div></div>
+            <div class="cb-stat-card info"><div class="value" id="statDirs">0</div><div class="label">Directories</div></div>
+            <div class="cb-stat-card success"><div class="value" id="statSize">0 B</div><div class="label">Cache Size</div></div>
+        </div>
+        <div class="cb-search-panel">
+            <div class="cb-search-row">
+                <div class="cb-search-field">
+                    <label for="searchInput">Search Cache Files</label>
+                    <input id="searchInput" type="text" placeholder="Search by filename...">
+                </div>
+                <button class="cb-btn" id="clearSearchBtn">✕ Clear</button>
+            </div>
+        </div>
+        <div class="cb-nav-panel">
+            <div class="cb-nav-row">
+                <button class="cb-btn" id="btnGoBack">⬅️ Back</button>
+                <button class="cb-btn" id="btnRefresh">🔄 Refresh</button>
+                <button class="cb-btn" id="btnGoRoot">🏠 Root</button>
+                <div class="cb-nav-spacer"></div>
+                <button class="cb-btn danger" id="btnClearAll">🗑️ Clear All Cache</button>
+            </div>
+        </div>
+        <div class="cb-path-display">
+            <span class="cb-path-label">Path:</span>
+            <span class="cb-path-value" id="currentPath">/cache</span>
+            <button class="cb-path-copy" id="copyPathBtn" aria-label="Copy path">📋</button>
+        </div>
+        <div class="cb-search-info" id="searchInfo" style="display: none;"></div>
+        <div class="cb-file-list">
+            <div class="cb-file-header">
+                <h3>📂 Cache Files</h3>
+                <div class="cb-file-count"><span id="fileCount">0</span> items</div>
+            </div>
+            <div class="cb-files" id="fileList">
+                <div class="cb-empty"><div class="icon">⏳</div><h3>Loading...</h3></div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LENS - Network Traffic</title>
+    <link rel="stylesheet" href="/assets/core/lens.css">
+    <link rel="stylesheet" href="./css/vpntraffic.css">
+    <script src="/assets/core/navigation.js" defer></script>
+    <script src="./js/vpntraffic.js" defer></script>
+</head>
+<body data-feature="vpntraffic">
+<nav class="sidebar" id="lensSidebar" aria-label="Lens features"></nav>
+<main class="content">
+    <div class="vt-header">
+        <div class="vt-header-left">
+            <h1>🔍 API Inspector</h1>
+            <p class="vt-subtitle" id="pageSubtitle">See every API call your app makes — tap any row for full details</p>
+        </div>
+        <div class="vt-header-right">
+            <div class="vt-status-badge" id="statusBadge">
+                <span class="vt-status-dot" id="statusDot"></span>
+                <span id="statusText">Checking...</span>
+            </div>
+            <button id="mainBtn" class="vt-btn" onclick="mainBtnClick()" disabled>Checking...</button>
+        </div>
+    </div>
+
+    <div class="vt-stats" id="statsRow">
+        <div class="vt-stat-card"><div class="vt-stat-value" id="statTotal">0</div><div class="vt-stat-label">Connections</div></div>
+        <div class="vt-stat-card blue"><div class="vt-stat-value" id="statHttps">0</div><div class="vt-stat-label">HTTPS</div></div>
+        <div class="vt-stat-card green"><div class="vt-stat-value" id="statHttp">0</div><div class="vt-stat-label">HTTP</div></div>
+        <div class="vt-stat-card orange"><div class="vt-stat-value" id="statDns">0</div><div class="vt-stat-label">DNS</div></div>
+        <div class="vt-stat-card"><div class="vt-stat-value" id="statTotalBytes">0 B</div><div class="vt-stat-label">Data Transferred</div></div>
+    </div>
+
+    <div id="actionBanner" style="display:none"></div>
+
+    <div class="vt-toolbar">
+        <div class="vt-search">
+            <input type="text" id="searchInput" placeholder="Search by URL, host, method, status code..." oninput="applyFilters()">
+        </div>
+        <div class="vt-filter-pills">
+            <button class="vt-pill active" onclick="setProto('all', this)">All</button>
+            <button class="vt-pill" onclick="setProto('HTTPS', this)">HTTPS</button>
+            <button class="vt-pill" onclick="setProto('HTTP', this)">HTTP</button>
+            <button class="vt-pill" onclick="setProto('DNS', this)">DNS</button>
+            <button class="vt-pill" onclick="setProto('TCP', this)">TCP</button>
+        </div>
+        <div class="vt-filter-pills">
+            <button class="vt-pill active" onclick="setStatus('all', this)">All Status</button>
+            <button class="vt-pill green" onclick="setStatus('active', this)">Active</button>
+            <button class="vt-pill yellow" onclick="setStatus('complete', this)">Complete</button>
+        </div>
+        <button class="vt-btn danger small" onclick="clearTraffic()">🗑 Clear</button>
+    </div>
+
+    <div class="vt-table-wrapper">
+        <table class="vt-table">
+            <thead>
+                <tr>
+                    <th>Protocol</th>
+                    <th>Host / URL</th>
+                    <th>Status</th>
+                    <th>↑ Sent</th>
+                    <th>↓ Received</th>
+                    <th>Latency</th>
+                    <th>Time</th>
+                </tr>
+            </thead>
+            <tbody id="trafficBody"></tbody>
+        </table>
+        <div class="vt-empty" id="emptyState">
+            <div class="vt-empty-icon">📡</div>
+            <h3>No API calls captured yet</h3>
+            <p>Tap "Start Capture" above, then use your app.</p>
+            <p class="vt-hint">All network connections will appear here automatically — no code changes needed.</p>
+        </div>
+    </div>
+
+    <div class="vt-detail-overlay" id="detailOverlay" onclick="closeDetail()"></div>
+    <div class="vt-detail-panel" id="detailPanel">
+        <div class="vt-detail-header">
+            <div>
+                <span class="vt-detail-method" id="detailMethod"></span>
+                <span class="vt-detail-url" id="detailUrl"></span>
+            </div>
+            <button class="vt-detail-close" onclick="closeDetail()">✕</button>
+        </div>
+        <div class="vt-detail-meta" id="detailMeta"></div>
+        <div class="vt-detail-tabs">
+            <button class="vt-dtab active" onclick="showDetailTab('request', this)">Request</button>
+            <button class="vt-dtab" onclick="showDetailTab('response', this)">Response</button>
+            <button class="vt-dtab" onclick="showDetailTab('curl', this)">cURL</button>
+        </div>
+        <div class="vt-detail-content">
+            <div id="detailRequest"></div>
+            <div id="detailResponse" style="display:none"></div>
+            <div id="detailCurl" style="display:none"></div>
+        </div>
+    </div>
+
+    <div class="vt-footer">
+        <label><input type="checkbox" id="autoRefresh" checked onchange="toggleAutoRefresh(this.checked)"> Auto-refresh (2s)</label>
+        <span class="vt-footer-info" id="lastUpdated"></span>
+    </div>
+</main>
+</body>
+</html>

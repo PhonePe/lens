@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LENS - SharedPreferences</title>
+    <link rel="stylesheet" href="/assets/core/lens.css">
+    <link rel="stylesheet" href="./css/layout.css">
+    <link rel="stylesheet" href="./css/sidebar.css">
+    <link rel="stylesheet" href="./css/content.css">
+    <link rel="stylesheet" href="./css/modals.css">
+    <script src="/assets/core/navigation.js" defer></script>
+    <script src="./js/sharedpreferences.js" defer></script>
+</head>
+<body data-feature="sharedpreferences">
+<nav class="sidebar" id="lensSidebar" aria-label="Lens features"></nav>
+<main class="content">
+    <div class="sp-container">
+        <div class="sp-header">
+            <div class="sp-header-left"><h1>🔧 Shared Preferences</h1><div class="subtitle" id="headerSubtitle">Loading preferences...</div></div>
+            <div class="sp-header-actions">
+                <button class="sp-btn sp-add-key-btn" id="addKeyBtn">➕ Add New Key</button>
+                <button class="sp-btn" id="refreshBtn">🔄 Refresh</button>
+                <button class="sp-btn primary" id="exportBtn">📤 Export All</button>
+            </div>
+        </div>
+        <div class="sp-stats">
+            <div class="sp-stat-card"><div class="icon">📁</div><div class="value" id="statFiles">0</div><div class="label">Files</div></div>
+            <div class="sp-stat-card"><div class="icon">🔑</div><div class="value" id="statEntries">0</div><div class="label">Total Entries</div></div>
+            <div class="sp-stat-card"><div class="icon">🔍</div><div class="value" id="statFiltered">0</div><div class="label">Showing</div></div>
+            <div class="sp-stat-card"><div class="icon">📊</div><div class="value" id="statTypes">0</div><div class="label">Types Used</div></div>
+        </div>
+        <div class="sp-main">
+            <div class="sp-sidebar">
+                <div class="sp-card">
+                    <div class="sp-card-header"><span class="icon">📂</span><h3>Files</h3></div>
+                    <div class="sp-card-body"><input class="sp-search-input" id="fileSearch" type="text" placeholder="Search files..."><div class="sp-file-list" id="fileList"></div></div>
+                </div>
+                <div class="sp-card">
+                    <div class="sp-card-header"><span class="icon">📊</span><h3>Types</h3></div>
+                    <div class="sp-card-body" id="typeStats"></div>
+                </div>
+                <div class="sp-card sp-recent-changes-card">
+                    <div class="sp-card-header"><span class="icon">🕐</span><h3>Recent Changes</h3><button class="sp-clear-recent-btn" id="clearRecentBtn" title="Clear history">🗑️</button></div>
+                    <div class="sp-card-body sp-recent-changes-body" id="recentChangesList"><div class="sp-recent-loading">Loading...</div></div>
+                </div>
+            </div>
+            <div class="sp-content">
+                <div class="sp-toolbar">
+                    <div class="sp-toolbar-search"><span class="search-icon">🔍</span><input id="searchInput" type="text" placeholder="Search by key or value..."></div>
+                    <select class="sp-btn" id="typeFilter">
+                        <option value="all">All Types</option><option value="String">String</option><option value="Int">Int</option><option value="Long">Long</option><option value="Float">Float</option><option value="Boolean">Boolean</option><option value="StringSet">StringSet</option>
+                    </select>
+                    <select class="sp-btn" id="sortBy">
+                        <option value="key">Sort by Key</option><option value="file">Sort by File</option><option value="type">Sort by Type</option><option value="size">Sort by Size</option>
+                    </select>
+                </div>
+                <div class="sp-results-info" id="resultsInfo"><span>Showing <span class="count" id="showingCount">0</span> of <span class="count" id="totalCount">0</span> preferences</span><button class="sp-clear-btn" id="clearFiltersBtn" style="display: none;">Clear filters</button></div>
+                <div class="sp-prefs-list" id="prefsContainer"><div class="sp-loading"><div class="spinner"></div><div>Loading preferences...</div></div></div>
+            </div>
+        </div>
+    </div>
+    <div class="sp-modal-overlay" id="editModal">
+        <div class="sp-modal">
+            <div class="sp-modal-header"><div><h2 id="modalTitle">Edit Preference</h2><div class="subtitle" id="modalSubtitle"></div></div><button class="sp-modal-close" data-close-modal="editModal">×</button></div>
+            <div class="sp-modal-body">
+                <div class="sp-modal-info">
+                    <div class="sp-modal-info-item"><label>File:</label><span id="modalFile"></span></div>
+                    <div class="sp-modal-info-item"><label>Type:</label><span id="modalType"></span></div>
+                    <div class="sp-modal-info-item"><label>Size:</label><span id="modalSize"></span></div>
+                </div>
+                <div class="sp-modal-toolbar">
+                    <button class="sp-btn sp-btn-sm" id="beautifyBtn" style="display: none;">🎨 Format JSON</button>
+                    <button class="sp-btn sp-btn-sm" id="minifyBtn" style="display: none;">📦 Minify JSON</button>
+                    <button class="sp-btn sp-btn-sm" id="copyModalBtn">📋 Copy</button>
+                </div>
+                <textarea class="sp-modal-textarea" id="modalTextarea"></textarea>
+                <div class="sp-modal-hint" id="modalHint">Press <code>Ctrl+S</code> to save, <code>Escape</code> to close</div>
+            </div>
+            <div class="sp-modal-footer"><button class="sp-btn" data-close-modal="editModal">Cancel</button><button class="sp-btn primary" id="saveBtn">💾 Save Changes</button></div>
+        </div>
+    </div>
+    <div class="sp-modal-overlay" id="deleteModal">
+        <div class="sp-modal sp-delete-modal">
+            <div class="sp-modal-header"><div><h2>Delete Preference?</h2></div><button class="sp-modal-close" data-close-modal="deleteModal">×</button></div>
+            <div class="sp-modal-body" style="text-align: center;"><div class="sp-delete-icon">🗑️</div><p>This will permanently delete:</p><div class="sp-delete-key" id="deleteKey"></div><div class="sp-delete-warning"><span>⚠️</span><span>This action cannot be undone.</span></div></div>
+            <div class="sp-modal-footer"><button class="sp-btn" data-close-modal="deleteModal">Cancel</button><button class="sp-btn danger" id="confirmDeleteBtn">🗑️ Delete</button></div>
+        </div>
+    </div>
+    <div class="sp-modal-overlay" id="diffModal">
+        <div class="sp-modal sp-diff-modal">
+            <div class="sp-modal-header"><div><h2>📊 Change Details</h2><div class="subtitle" id="diffModalSubtitle"></div></div><button class="sp-modal-close" data-close-modal="diffModal">×</button></div>
+            <div class="sp-modal-body">
+                <div class="sp-diff-meta">
+                    <div class="sp-diff-meta-item"><label>File</label><span id="diffFileName"></span></div>
+                    <div class="sp-diff-meta-item"><label>Key</label><span id="diffKey"></span></div>
+                    <div class="sp-diff-meta-item"><label>Type</label><span id="diffValueType"></span></div>
+                    <div class="sp-diff-meta-item"><label>Changed</label><span id="diffTimestamp"></span></div>
+                    <div class="sp-diff-meta-item"><label>Action</label><span id="diffChangeType"></span></div>
+                </div>
+                <div class="sp-diff-container">
+                    <div class="sp-diff-panel old">
+                        <div class="sp-diff-panel-header"><h4>❌ Old Value</h4><span id="diffOldSize"></span></div>
+                        <div class="sp-diff-panel-content" id="diffOldValue"></div>
+                        <div class="sp-diff-panel-actions"><button class="sp-diff-copy-btn" id="copyOldDiffBtn">📋 Copy</button><button class="sp-diff-apply-btn restore" id="restoreOldBtn">↩️ Restore This</button></div>
+                    </div>
+                    <div class="sp-diff-panel new">
+                        <div class="sp-diff-panel-header"><h4>✅ New Value</h4><span id="diffNewSize"></span></div>
+                        <div class="sp-diff-panel-content" id="diffNewValue"></div>
+                        <div class="sp-diff-panel-actions"><button class="sp-diff-copy-btn" id="copyNewDiffBtn">📋 Copy</button><button class="sp-diff-apply-btn" id="applyNewBtn">✅ Apply This</button></div>
+                    </div>
+                </div>
+            </div>
+            <div class="sp-modal-footer"><button class="sp-btn" data-close-modal="diffModal">Close</button></div>
+        </div>
+    </div>
+    <div class="sp-modal-overlay" id="addKeyModal">
+        <div class="sp-modal sp-add-key-modal">
+            <div class="sp-modal-header"><div><h2>➕ Add New Key</h2><div class="subtitle">Create a new SharedPreference entry</div></div><button class="sp-modal-close" data-close-modal="addKeyModal">×</button></div>
+            <div class="sp-modal-body">
+                <div class="sp-add-key-form">
+                    <div class="sp-form-group"><label>File<span class="required">*</span></label><select class="sp-form-select" id="addKeyFile"></select><div class="sp-form-hint">Select an existing file or the file will be created if it doesn't exist</div></div>
+                    <div class="sp-form-group">
+                        <label>Key Name<span class="required">*</span></label><input class="sp-form-input" id="addKeyName" type="text" placeholder="Enter key name (e.g., user_theme, is_premium)">
+                        <div class="sp-key-exists-warning" id="keyExistsWarning"><span>⚠️</span><span>This key already exists in the selected file</span></div><div class="sp-form-error" id="addKeyNameError"></div>
+                    </div>
+                    <div class="sp-form-row">
+                        <div class="sp-form-group">
+                            <label>Value Type<span class="required">*</span></label>
+                            <select class="sp-form-select" id="addKeyType"><option value="String">String</option><option value="Int">Int</option><option value="Long">Long</option><option value="Float">Float</option><option value="Boolean">Boolean</option><option value="StringSet">StringSet</option></select>
+                        </div>
+                        <div class="sp-form-group" id="booleanValueGroup" style="display: none;"><label>Value</label><select class="sp-form-select" id="addKeyBooleanValue"><option value="true">true</option><option value="false">false</option></select></div>
+                    </div>
+                    <div class="sp-form-group" id="valueInputGroup">
+                        <label>Value<span class="required">*</span></label><textarea class="sp-form-textarea" id="addKeyValue" placeholder="Enter value..."></textarea><div class="sp-form-hint" id="valueHint">Enter the value for this preference</div><div class="sp-form-error" id="addKeyValueError"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="sp-modal-footer"><button class="sp-btn" data-close-modal="addKeyModal">Cancel</button><button class="sp-btn primary" id="addKeySubmitBtn">➕ Add Key</button></div>
+        </div>
+    </div>
+</main>
+</body>
+</html>

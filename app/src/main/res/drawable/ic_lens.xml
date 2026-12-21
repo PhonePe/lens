@@ -1,0 +1,21 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="@dimen/lens_icon_size"
+    android:height="@dimen/lens_icon_size"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:pathData="M62,62 L75,75"
+        android:strokeColor="#42EDC3"
+        android:strokeLineCap="round"
+        android:strokeWidth="8" />
+    <path
+        android:pathData="M48,28 A20,20 0,1 1,48,68 A20,20 0,1 1,48,28"
+        android:strokeColor="#42EDC3"
+        android:strokeWidth="5.5" />
+    <path
+        android:pathData="M44,42 L38,48 L44,54 M52,42 L58,48 L52,54"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="3.5" />
+</vector>

@@ -1,0 +1,180 @@
+/* Empty State */
+.ds-empty-state {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.ds-empty-state .icon {
+    font-size: 64px;
+    margin-bottom: 16px;
+}
+
+.ds-empty-state h3 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 8px;
+}
+
+.ds-empty-state p {
+    color: #888;
+    font-size: 14px;
+}
+
+/* Modal */
+.ds-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.8);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.ds-modal {
+    background: #252525;
+    border: 1px solid #333;
+    border-radius: 16px;
+    width: 90%;
+    max-width: 500px;
+    max-height: 90vh;
+    overflow: auto;
+}
+
+.ds-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    border-bottom: 1px solid #333;
+}
+
+.ds-modal-header h3 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.ds-modal-close {
+    background: none;
+    border: none;
+    color: #888;
+    font-size: 24px;
+    cursor: pointer;
+    padding: 0;
+    line-height: 1;
+}
+
+.ds-modal-close:hover {
+    color: #fff;
+}
+
+.ds-modal-body {
+    padding: 20px;
+}
+
+.ds-form-group {
+    margin-bottom: 16px;
+}
+
+.ds-form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: #888;
+    margin-bottom: 6px;
+}
+
+.ds-form-group input,
+.ds-form-group select,
+.ds-form-group textarea {
+    width: 100%;
+    background: #1e1e1e;
+    border: 1px solid #333;
+    border-radius: 8px;
+    padding: 10px 14px;
+    color: #e0e0e0;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.ds-form-group input:focus,
+.ds-form-group select:focus,
+.ds-form-group textarea:focus {
+    border-color: #2196F3;
+}
+
+.ds-form-group select {
+    cursor: pointer;
+}
+
+.ds-modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 20px;
+    border-top: 1px solid #333;
+}
+
+/* Toast */
+.ds-toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #333;
+    color: #fff;
+    padding: 14px 24px;
+    border-radius: 8px;
+    font-size: 14px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    z-index: 2000;
+    animation: slideIn 0.3s ease;
+}
+
+.ds-toast.success {
+    background: #4CAF50;
+}
+
+.ds-toast.error {
+    background: #f44336;
+}
+
+@keyframes slideIn {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes slideOut {
+    from { transform: translateX(0); opacity: 1; }
+    to { transform: translateX(100%); opacity: 0; }
+}
+
+/* Info Box */
+.ds-info-box {
+    background: rgba(33, 150, 243, 0.1);
+    border: 1px solid rgba(33, 150, 243, 0.3);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.ds-info-box .icon {
+    font-size: 18px;
+}
+
+.ds-info-box p {
+    font-size: 13px;
+    color: #2196F3;
+    margin: 0;
+}

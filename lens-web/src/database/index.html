@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LENS - Database</title>
+    <link rel="stylesheet" href="/assets/core/lens.css">
+    <link rel="stylesheet" href="./css/inspector.css">
+    <link rel="stylesheet" href="./css/layout.css">
+    <link rel="stylesheet" href="./css/batch.css">
+    <script src="/assets/core/navigation.js" defer></script>
+    <script src="./js/database.js" defer></script>
+</head>
+<body data-feature="database">
+<nav class="sidebar" id="lensSidebar" aria-label="Lens features"></nav>
+<main class="content">
+    <h1>🗄️ Database Inspector</h1>
+    <div id="statsBar" class="db-stats">
+        <div class="db-stat databases">
+            <div class="db-stat-label">Databases</div>
+            <div id="totalDatabases" class="db-stat-value">0</div>
+        </div>
+        <div class="db-stat tables">
+            <div class="db-stat-label">Tables</div>
+            <div id="totalTables" class="db-stat-value">0</div>
+        </div>
+        <div class="db-stat current">
+            <div class="db-stat-label">Current Table</div>
+            <div id="currentTableDisplay" class="db-stat-value">None</div>
+        </div>
+    </div>
+    <div class="db-layout">
+        <div id="leftPanel" class="db-left-panel">
+            <div class="db-card">
+                <div class="db-card-header">
+                    <span class="db-card-title databases">📁 Databases</span>
+                    <button id="refreshDbBtn" class="db-refresh-btn" onclick="loadDatabases()">🔄 Refresh</button>
+                </div>
+                <select id="databaseSelect" class="db-select" aria-label="Database" onchange="onDatabaseSelected()">
+                    <option value="" selected>Select database...</option>
+                </select>
+            </div>
+            <div class="db-card db-tables-card">
+                <div class="db-card-header">
+                    <span class="db-card-title tables">📊 Tables</span>
+                    <input id="tableSearch" class="db-table-filter" type="text" placeholder="Filter..." aria-label="Filter tables" oninput="filterTables()">
+                </div>
+                <div id="tablesList" class="db-scroll-list">
+                    <div class="empty-state db-empty">Select a database</div>
+                </div>
+            </div>
+            <div class="db-card db-recent-card">
+                <div class="db-card-header">
+                    <span class="db-card-title recent">🕐 Recent Changes</span>
+                    <button id="clearRecentChangesBtn" class="db-clear-recent-btn" onclick="clearRecentChanges()" title="Clear history" aria-label="Clear history">🗑️</button>
+                </div>
+                <div id="recentChangesList" class="db-scroll-list">
+                    <div class="empty-state db-empty small">No changes yet</div>
+                </div>
+            </div>
+        </div>
+        <div id="rightPanel" class="db-right-panel">
+            <div class="db-query-console">
+                <div id="queryHeader" class="db-query-header" onclick="toggleQueryConsole()">
+                    <span class="db-query-title">🔍 Query Console</span>
+                    <span id="queryToggle" class="db-query-toggle">▼</span>
+                </div>
+                <div id="queryBody" class="db-query-body">
+                    <div class="db-query-input-row">
+                        <textarea id="queryInput" class="db-query-input" placeholder="SELECT * FROM table_name WHERE condition..." aria-label="SQL query"></textarea>
+                    </div>
+                    <div class="db-query-actions">
+                        <button class="db-query-btn execute" onclick="executeQuery()">▶️ Execute</button>
+                        <button class="db-query-btn clear" onclick="clearQuery()">Clear</button>
+                        <div class="db-spacer"></div>
+                        <button class="db-quick-btn" onclick="insertQuickQuery('SELECT * FROM ')">SELECT *</button>
+                        <button class="db-quick-btn" onclick="insertQuickQuery('SELECT COUNT(*) FROM ')">COUNT</button>
+                    </div>
+                </div>
+            </div>
+            <div class="batch-container">
+                <div class="batch-header" id="batchHeader" onclick="toggleBatchExecutor()">
+                    <span class="batch-header-title">⚡ Batch Query Executor</span>
+                    <span class="batch-toggle" id="batchToggle">▼</span>
+                </div>
+                <div class="batch-body" id="batchBody">
+                    <div class="batch-header-row">
+                        <div class="json-hint">
+                            <div class="json-hint-icon">ℹ️</div>
+                            <div class="json-hint-content">
+                                <div class="json-hint-text">Each item needs <span class="json-hint-code">'db'</span> and <span class="json-hint-code">'query'</span> fields</div>
+                            </div>
+                        </div>
+                        <div class="batch-drop-zone" id="batchDropZone">
+                            <div class="batch-drop-zone-icon">📄</div>
+                            <div class="batch-drop-zone-text">Drag JSON file here</div>
+                        </div>
+                    </div>
+                    <input type="file" id="batchFileInput" accept=".json" hidden>
+                    <textarea id="batchQueryInput" class="batch-textarea" aria-label="Batch queries" placeholder="[
+  {
+    &quot;db&quot;: &quot;user_db&quot;,
+    &quot;query&quot;: &quot;INSERT INTO users (name, email) VALUES ('John', 'john@example.com')&quot;
+  },
+  {
+    &quot;db&quot;: &quot;settings_db&quot;,
+    &quot;query&quot;: &quot;UPDATE config SET value = '1' WHERE key = 'feature_enabled'&quot;
+  },
+  {
+    &quot;db&quot;: &quot;user_db&quot;,
+    &quot;query&quot;: &quot;INSERT INTO users (name, email) VALUES ('Jane', 'jane@example.com')&quot;
+  }
+]
+
+Note: Each query MUST include a 'db' field specifying the database name."></textarea>
+                    <div class="batch-controls">
+                        <button id="executeBatchBtn" class="batch-btn primary" onclick="executeBatch()">▶️ Execute Batch</button>
+                        <button class="batch-btn secondary" onclick="showBatchHistory()">📜 History</button>
+                        <button class="batch-btn secondary" onclick="clearBatchInput()">Clear</button>
+                        <button class="batch-btn secondary" onclick="loadExampleBatch()">Load Example</button>
+                    </div>
+                    <div id="batchStatus"></div>
+                    <div id="batchResults"></div>
+                </div>
+            </div>
+            <div id="dataContainer" class="db-data-container">
+                <div class="db-placeholder">
+                    <div>
+                        <div class="db-placeholder-icon">📊</div>
+                        <div class="db-placeholder-text">Select a table to view data</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>LENS – PIN Required</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="/assets/auth/auth.css">
+</head>
+<body>
+<div class="card wide">
+  <div class="icon">🔒</div>
+  <h1>PIN Not Configured</h1>
+  <div class="badge">⚠️ Connection blocked</div>
+
+  <p class="msg">
+    The device owner has not yet set a PIN.<br>
+    This connection requires a PIN.
+  </p>
+
+  <div class="steps">
+    <h3>📱 Ask the device owner to:</h3>
+    <div class="step">
+      <div class="num">1</div>
+      <div class="step-text">Open the app and go to the <strong>LENS</strong> screen</div>
+    </div>
+    <div class="step">
+      <div class="num">2</div>
+      <div class="step-text">Find the <strong>🔐 Browser security</strong> section</div>
+    </div>
+    <div class="step">
+      <div class="num">3</div>
+      <div class="step-text">Tap <strong>"🔒 Set PIN"</strong> and choose a 4–16 digit PIN</div>
+    </div>
+    <div class="step">
+      <div class="num">4</div>
+      <div class="step-text">Share the PIN with you — then reload this page</div>
+    </div>
+  </div>
+
+  <a class="refresh-btn" id="tryBtn" href="/">🔄 Try Again</a>
+
+  <p class="footer">🔍 Lens · Connection protected</p>
+</div>
+<script src="/assets/auth/no-pin.js"></script>
+</body>
+</html>

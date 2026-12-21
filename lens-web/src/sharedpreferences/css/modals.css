@@ -1,0 +1,349 @@
+.sp-pref-card:hover {
+    border-color: #444;
+}
+
+.sp-pref-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.sp-pref-file {
+    font-size: 11px;
+    color: #666;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.sp-type-badge {
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.sp-type-badge.string { background: rgba(76, 175, 80, 0.15); color: #4CAF50; }
+.sp-type-badge.int { background: rgba(33, 150, 243, 0.15); color: #2196F3; }
+.sp-type-badge.long { background: rgba(156, 39, 176, 0.15); color: #9C27B0; }
+.sp-type-badge.float { background: rgba(255, 152, 0, 0.15); color: #FF9800; }
+.sp-type-badge.boolean { background: rgba(233, 30, 99, 0.15); color: #E91E63; }
+.sp-type-badge.stringset { background: rgba(0, 188, 212, 0.15); color: #00BCD4; }
+
+.sp-pref-key {
+    font-size: 15px;
+    font-weight: 600;
+    color: #fff;
+    font-family: 'Monaco', 'Consolas', monospace;
+    word-break: break-all;
+    margin-bottom: 8px;
+}
+
+.sp-pref-value {
+    background: #252525;
+    border-radius: 6px;
+    padding: 12px;
+    font-family: 'Monaco', 'Consolas', monospace;
+    font-size: 13px;
+    color: #4CAF50;
+    max-height: 150px;
+    overflow-y: auto;
+    word-break: break-all;
+    white-space: pre-wrap;
+    position: relative;
+}
+
+.sp-pref-value.collapsed {
+    max-height: 60px;
+    overflow: hidden;
+}
+
+.sp-pref-value.collapsed::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 30px;
+    background: linear-gradient(transparent, #252525);
+}
+
+.sp-expand-btn {
+    font-size: 12px;
+    color: #4CAF50;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px 0;
+    margin-top: 4px;
+}
+
+.sp-expand-btn:hover {
+    text-decoration: underline;
+}
+
+.sp-pref-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+}
+
+/* Empty State */
+.sp-empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: #666;
+}
+
+.sp-empty-state .emoji {
+    font-size: 64px;
+    margin-bottom: 16px;
+}
+
+.sp-empty-state h3 {
+    color: #888;
+    margin-bottom: 8px;
+    font-size: 18px;
+}
+
+.sp-empty-state p {
+    color: #666;
+    font-size: 14px;
+}
+
+/* Loading */
+.sp-loading {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.sp-loading .spinner {
+    width: 40px;
+    height: 40px;
+    border: 3px solid #333;
+    border-top-color: #4CAF50;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 16px;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Modal */
+.sp-modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.8);
+    z-index: 10000;
+    overflow: auto;
+    padding: 20px;
+}
+
+.sp-modal {
+    max-width: 800px;
+    margin: 40px auto;
+    background: #252525;
+    border: 1px solid #333;
+    border-radius: 16px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.sp-modal-header {
+    padding: 20px 24px;
+    border-bottom: 1px solid #333;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.sp-modal-header h2 {
+    font-size: 20px;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 4px;
+}
+
+.sp-modal-header .subtitle {
+    font-size: 13px;
+    color: #888;
+    font-family: 'Monaco', 'Consolas', monospace;
+}
+
+.sp-modal-close {
+    background: none;
+    border: none;
+    color: #888;
+    font-size: 28px;
+    cursor: pointer;
+    padding: 0;
+    line-height: 1;
+}
+
+.sp-modal-close:hover {
+    color: #fff;
+}
+
+.sp-modal-body {
+    padding: 24px;
+}
+
+.sp-modal-info {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+}
+
+.sp-modal-info-item {
+    background: #252525;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+.sp-modal-info-item label {
+    color: #888;
+    margin-right: 8px;
+}
+
+.sp-modal-info-item value {
+    color: #4CAF50;
+    font-weight: 600;
+}
+
+.sp-modal-toolbar {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+}
+
+.sp-modal-textarea {
+    width: 100%;
+    min-height: 300px;
+    padding: 16px;
+    background: #252525;
+    border: 1px solid #333;
+    border-radius: 8px;
+    color: #e0e0e0;
+    font-family: 'Monaco', 'Consolas', monospace;
+    font-size: 13px;
+    line-height: 1.6;
+    resize: vertical;
+    outline: none;
+}
+
+.sp-modal-textarea:focus {
+    border-color: #4CAF50;
+}
+
+.sp-modal-hint {
+    margin-top: 12px;
+    font-size: 12px;
+    color: #666;
+}
+
+.sp-modal-hint code {
+    background: #333;
+    padding: 2px 6px;
+    border-radius: 4px;
+    color: #4CAF50;
+}
+
+.sp-modal-footer {
+    padding: 20px 24px;
+    border-top: 1px solid #333;
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+/* Toast */
+.sp-toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    padding: 14px 24px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #fff;
+    z-index: 10001;
+    animation: slideIn 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.sp-toast.success { background: #4CAF50; }
+.sp-toast.error { background: #f44336; }
+.sp-toast.info { background: #2196F3; }
+
+@keyframes slideIn {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #1A1A1A;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #333;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #444;
+}
+
+/* Delete Confirmation Modal */
+.sp-delete-modal {
+    max-width: 450px;
+}
+
+.sp-delete-icon {
+    width: 64px;
+    height: 64px;
+    background: rgba(244, 67, 54, 0.15);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    font-size: 32px;
+}
+
+.sp-delete-key {
+    background: #252525;
+    padding: 12px;
+    border-radius: 6px;
+    font-family: 'Monaco', 'Consolas', monospace;
+    font-size: 13px;
+    color: #fff;
+    word-break: break-all;
+    margin: 16px 0;
+}
+
+.sp-delete-warning {
+    color: #FF9800;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}

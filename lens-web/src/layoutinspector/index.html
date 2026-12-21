@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LENS - Layout Inspector</title>
+    <link rel="stylesheet" href="/assets/core/lens.css">
+    <link rel="stylesheet" href="./css/layoutinspector.css">
+    <script src="/assets/core/navigation.js" defer></script>
+    <script src="./js/layoutinspector.js" defer></script>
+</head>
+<body data-feature="layoutinspector">
+<nav class="sidebar" id="lensSidebar" aria-label="Lens features"></nav>
+<main class="content">
+    <div class="li-title-row">
+        <div><h1>Layout Inspector</h1><p class="li-subtitle">Click anything on the running screen to inspect it, edit it live and check accessibility</p></div>
+        <div class="li-actions">
+            <button class="li-button guide" id="howItWorksButton">How it works</button>
+            <label class="li-live-toggle" title="Refresh automatically every 2 seconds"><input id="liveToggle" type="checkbox"><span>Live</span></label>
+            <button class="li-button secondary" id="undoButton" disabled>Undo</button>
+            <button class="li-button secondary" id="redoButton" disabled>Redo</button>
+            <button class="li-button danger" id="resetAllButton">Reset edits</button>
+            <button class="li-button primary" id="refreshButton">Refresh</button>
+        </div>
+    </div>
+    <div class="li-status"><span class="li-status-dot"></span><span id="statusText">Waiting for the running screen</span><span class="li-count" id="nodeCount"></span></div>
+    <div class="li-workspace">
+        <div class="li-panel" id="treePanel">
+            <div class="li-panel-title">Components</div>
+            <div class="li-panel-content">
+                <div class="li-tree-toolbar">
+                    <input id="treeSearch" type="search" placeholder="Search by name, text or file" class="li-search">
+                    <label class="li-chip-toggle" title="Only show elements whose values can be changed live"><input id="editableToggle" type="checkbox"><span>✏️ Editable only</span></label>
+                    <div class="li-options">
+                        <button class="li-icon-button" id="viewOptionsButton" title="More options" aria-haspopup="true">⚙</button>
+                        <div class="li-options-menu" id="viewOptionsMenu" hidden>
+                            <button class="li-options-item" id="expandButton">Collapse all</button>
+                            <label class="li-options-item"><input id="frameworkToggle" type="checkbox"><span><strong>Show framework nodes</strong><span class="li-options-hint">Android &amp; Compose internals. Leave off to see only your app's code.</span></span></label>
+                            <label class="li-options-item"><input id="unmergedToggle" type="checkbox"><span><strong>Accessibility: show every node</strong><span class="li-options-hint">Advanced. Checks raw (unmerged) Compose semantics instead of what TalkBack sees.</span></span></label>
+                        </div>
+                    </div>
+                </div>
+                <div class="li-tree" id="treeContent"></div>
+            </div>
+        </div>
+        <div class="li-panel" id="previewPanel">
+            <div class="li-panel-title">Preview</div>
+            <div class="li-panel-content">
+                <div class="li-preview-toolbar">
+                    <label class="li-chip-toggle" title="Show the screen as stacked layers"><input id="threeDToggle" type="checkbox"><span>🧊 3D</span></label>
+                    <label class="li-chip-toggle" id="a11yOverlayOption" title="Draw a box around every accessibility issue"><input id="a11yOverlayToggle" type="checkbox"><span>♿ Issues</span></label>
+                    <label class="li-chip-toggle" id="focusOrderOption" title="Number elements in the order TalkBack visits them"><input id="focusOrderToggle" type="checkbox"><span>🔢 Focus order</span></label>
+                    <select class="li-vision-select" id="visionSelect" title="Simulate how people with colour blindness or low vision see this screen">
+                        <option value="none">👁 Normal vision</option>
+                        <option value="protanopia">Protanopia (red-blind)</option>
+                        <option value="deuteranopia">Deuteranopia (green-blind)</option>
+                        <option value="tritanopia">Tritanopia (blue-blind)</option>
+                        <option value="achromatopsia">Achromatopsia (no colour)</option>
+                        <option value="lowvision">Low vision (blur)</option>
+                    </select>
+                    <div class="li-3d-controls" id="threeDControls" hidden>
+                        <label class="li-3d-spacing"><span>Spacing</span><input id="layerSpacing" type="range" min="4" max="120" value="30"></label>
+                        <button class="li-icon-button" id="reset3DButton" title="Reset rotation and zoom">⟲</button>
+                    </div>
+                </div>
+                <div class="li-device-stage">
+                    <div class="li-empty" id="previewEmpty">Refresh to capture the foreground Activity</div>
+                    <div class="li-device" id="deviceFrame" hidden>
+                        <img id="screenImage" alt="Running application">
+                        <div class="li-a11y-overlay" id="a11yOverlay"></div>
+                        <div class="li-highlight" id="nodeHighlight"></div>
+                    </div>
+                    <div class="li-3d-stage" id="threeDStage" hidden></div>
+                </div>
+                <p class="li-preview-hint" id="previewHint">Click an element to select it.</p>
+            </div>
+        </div>
+        <div class="li-panel" id="sidePanel">
+            <div class="li-side-tabs">
+                <button class="li-side-tab active" data-tab="properties">Properties<span class="li-tab-count" id="propertiesTabCount"></span></button>
+                <button class="li-side-tab" data-tab="accessibility">Accessibility<span class="li-tab-count" id="accessibilityTabCount"></span></button>
+            </div>
+            <div class="li-panel-content"><div id="sideContent"></div></div>
+        </div>
+    </div>
+    <div class="li-guide-backdrop" id="howItWorksDialog" hidden role="dialog" aria-modal="true" aria-labelledby="howItWorksTitle">
+        <div class="li-guide">
+            <div class="li-guide-header">
+                <div><span class="li-guide-kicker">Quick guide</span><h1 id="howItWorksTitle">How Layout Inspector works</h1><p>Inspect the running screen, change values live and find accessibility problems — no code changes needed.</p></div>
+                <button class="li-guide-close" id="closeHowItWorksButton" aria-label="Close how it works">×</button>
+            </div>
+            <div class="li-guide-body">
+                <div class="li-guide-section">
+                    <div class="li-guide-section-title">In one minute</div>
+                    <div class="li-numbered-flow">
+                        <div class="li-numbered-step"><span>1</span><div><strong>Open the screen</strong><p>Navigate to the screen you want in the app, then press Refresh.</p></div></div>
+                        <div class="li-numbered-step"><span>2</span><div><strong>Click what you see</strong><p>Click an element in the Preview (or find it in Components). It is highlighted in blue.</p></div></div>
+                        <div class="li-numbered-step"><span>3</span><div><strong>Read or change it</strong><p>Properties shows size, position, source file and every value. Values with ✏️ can be edited live.</p></div></div>
+                        <div class="li-numbered-step"><span>4</span><div><strong>Check accessibility</strong><p>The Accessibility tab shows what TalkBack says and every issue on the screen.</p></div></div>
+                        <div class="li-numbered-step"><span>5</span><div><strong>Fix the source</strong><p>Edits are temporary. Use what you learned to change your Kotlin or XML code.</p></div></div>
+                    </div>
+                </div>
+                <div class="li-guide-section">
+                    <div class="li-guide-section-title">The three panels</div>
+                    <div class="li-guide-columns three">
+                        <div class="li-guide-card"><div class="li-guide-card-title"><strong>Components</strong><span>left</span></div><p>Your screen as a tree of composables and Views. Only your app's code is shown; framework internals can be turned on from ⚙.</p><p>Use search to find an element by name, text or file. ✏️ Editable only hides everything you can't change.</p></div>
+                        <div class="li-guide-card"><div class="li-guide-card-title"><strong>Preview</strong><span>middle</span></div><p>A screenshot of the running app. Click to select. 🧊 3D explodes the screen into layers, like Android Studio: each element shows only its own pixels.</p><p>♿ Issues draws a box around every accessibility problem; 🔢 Focus order numbers elements in TalkBack order.</p></div>
+                        <div class="li-guide-card"><div class="li-guide-card-title"><strong>Details</strong><span>right</span></div><p>Properties: everything about the selected element, with live editing.</p><p>Accessibility: what TalkBack says, every issue on the screen and how to fix it.</p></div>
+                    </div>
+                </div>
+                <div class="li-guide-section">
+                    <div class="li-guide-section-title">Live editing</div>
+                    <p>Text, colours, font sizes, padding, width and height of your composables, and most View properties, can be changed while the app runs. Press Apply and the real screen updates.</p>
+                    <div class="li-guide-columns">
+                        <div class="li-guide-card"><div class="li-guide-card-title"><strong>Compose</strong><span>automatic</span></div><p>The Lens Gradle plugin automatically prepares debug builds so composable values can be edited. You don't add any code.</p></div>
+                        <div class="li-guide-card"><div class="li-guide-card-title"><strong>Views / XML</strong><span>automatic</span></div><p>Lens changes the running View directly: text, visibility, size, padding, margins, colours, alpha, rotation and more.</p></div>
+                    </div>
+                    <div class="li-guide-callout warning"><strong>Temporary by design: </strong>edits never change your source files. Reset, Undo or restarting the app restores the original values.</div>
+                </div>
+                <div class="li-guide-section">
+                    <div class="li-guide-section-title">Accessibility checks</div>
+                    <div class="li-guide-table">
+                        <div class="li-guide-table-row"><strong>🏷️ Missing label</strong><span class="li-guide-table-mode">TalkBack</span><p>A button or input has no text or contentDescription, so screen readers can't describe it.</p></div>
+                        <div class="li-guide-table-row"><strong>👆 Small touch target</strong><span class="li-guide-table-mode">48 × 48dp</span><p>Clickable area is smaller than the recommended minimum.</p></div>
+                        <div class="li-guide-table-row"><strong>🌗 Low contrast</strong><span class="li-guide-table-mode">4.5 : 1</span><p>Text colour is too close to its background (3:1 for large text). Estimated from the screenshot.</p></div>
+                        <div class="li-guide-table-row"><strong>🔤 Small text</strong><span class="li-guide-table-mode">12sp</span><p>Text is likely too small to read comfortably.</p></div>
+                        <div class="li-guide-table-row"><strong>🪆 Nested clickable</strong><span class="li-guide-table-mode">TalkBack</span><p>A clickable element sits inside another clickable element.</p></div>
+                        <div class="li-guide-table-row"><strong>🔖 Duplicate test tag</strong><span class="li-guide-table-mode">UI tests</span><p>Two elements share the same testTag.</p></div>
+                    </div>
+                </div>
+                <div class="li-guide-section">
+                    <div class="li-guide-section-title">Common questions</div>
+                    <div class="li-guide-question"><strong>Why is a composable missing?</strong><p>Lazy lists only compose visible items, and some framework wrappers are hidden. Scroll and Refresh, or enable framework nodes from ⚙.</p></div>
+                    <div class="li-guide-question"><strong>Why is an element read only?</strong><p>Only simple values (text, numbers, colours, dp, booleans) passed in app code can be edited. Objects, lambdas and framework internals stay read only.</p></div>
+                    <div class="li-guide-question"><strong>Why did my edit disappear?</strong><p>The screen may have been recreated, navigated away or the app restarted. Edits are intentionally temporary.</p></div>
+                    <div class="li-guide-question"><strong>Does this affect release builds?</strong><p>No. Inspection and editing only run in debuggable builds.</p></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+</body>
+</html>
