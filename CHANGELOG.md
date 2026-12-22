@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.0.0
 
 - Standalone Android library, browser dashboard and debug demo with a
   Sample Counter feature.
