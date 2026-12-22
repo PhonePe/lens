@@ -44,7 +44,7 @@
                     Android debug library
                 </p>
                 <h1 id="title">Debug your app <em>in your browser.</em></h1>
-                <p class="lead">Lens serves a live dashboard from your Android debug build. Connect over USB or Wi-Fi to inspect state, query databases and simulate API failures.</p>
+                <p class="lead">Lens runs inside your Android debug build and serves a dashboard to your browser. Edit SharedPreferences, browse databases, inspect screens, read logs and fake API errors over USB or Wi-Fi.</p>
                 <div class="actions">
                     <a class="primary" href="#setup">
                         <span>Add Lens<span class="long-label"> to your app</span></span>
@@ -468,26 +468,27 @@
             <p class="eyebrow">First run</p>
             <h2>Try the sample app</h2>
             <p>See how the browser talks to Android before you change your own project. The sample runs a counter on the device and serves the dashboard itself.</p>
-            <p>Open the <a href="https://github.com/PhonePe/lens/tree/c06b7c261028b3a564609a02edbc6b3ccd3543da">Lens source</a> in Android Studio with SDK 35 and JDK 17 or 21. Run <strong>app</strong> on an Android 6.0+ device or emulator. Or install it from the Lens project root:</p>
+            <p>Open the <a href="https://github.com/PhonePe/lens">Lens source</a> in Android Studio with SDK 35 and JDK 17 or 21. Run <strong>app</strong> on an Android 6.0+ device or emulator. Or install it from the Lens project root:</p>
             <pre aria-label="Terminal"><code>./gradlew <b>:app:installDebug</b></code></pre>
             <p>Launch <strong>Lens</strong> and <a href="#connect">connect your browser</a>. Choose <strong>App Features &rarr; Sample Counter</strong>, press <strong>Count a click</strong> and refresh the page.</p>
             <p class="result"><strong>The count survives a refresh.</strong> The value lives in Android, not the browser. Stopping the app process resets it. <a href="images/sample-counter.png">View the sample screen</a></p>
+            <p>Changing Lens itself? <a href="https://github.com/PhonePe/lens/blob/main/CONTRIBUTING.md#test-a-local-build-in-another-project">Publish a local build</a> and try it in your own app before a release.</p>
         </section>
 
         <section id="setup">
             <p class="eyebrow">Integration</p>
             <h2>Add Lens to your Android app</h2>
-            <p>Add the published JitPack 1.0.0 runtime to <code>debugImplementation</code> and call <code>Lens.start(this)</code> in the debug app. No Lens source checkout is required.</p>
+            <p>Three edits: add the JitPack repository, add Lens to debug builds and start it from debug code. You don&rsquo;t need a copy of the Lens source.</p>
             <ul class="requirements" aria-label="Setup requirements">
-                <li>JitPack 1.0.0</li>
-                <li>Minimum SDK 23+</li>
-                <li>Kotlin DSL examples</li>
+                <li>minSdk 23+</li>
+                <li>compileSdk 35+</li>
+                <li>Kotlin 2.2+</li>
             </ul>
             <div class="agent">
                 <div class="agent-row">
                     <div>
                         <h3>Set up with your coding agent</h3>
-                        <p>Paste this prompt into the agent in your Android project. It asks the agent to make the edits below and verify that Lens stays out of release builds.</p>
+                        <p>Paste this prompt into the coding agent in your Android project. The agent makes the three edits below, builds debug and release, and checks that release builds don&rsquo;t contain Lens.</p>
                     </div>
                     <button type="button" class="copy-prompt" data-copy-prompt>
                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 5 7 7-7 7m9-1h8"/></svg>
@@ -497,89 +498,117 @@
                 <details id="prompt">
                     <summary>Read the integration prompt</summary>
                     <p id="manual-copy" role="status" hidden>Clipboard access is unavailable. Use your device&rsquo;s Copy command on the selected prompt.</p>
-                    <pre id="agent-prompt" tabindex="0">Integrate Lens (PhonePe/lens), an Android debugging library, into the current Android app. Implement and verify the changes, not just a plan. The running debug app should serve the Lens browser dashboard. Release builds must not include Lens.
+                    <pre id="agent-prompt" tabindex="0">Add Lens to this Android app. Lens (github.com/PhonePe/lens) is a debug-only library: the running debug app serves a web dashboard where developers can see and edit SharedPreferences, databases, screens, logs and more. Make the changes and verify them. Don't stop at a plan.
 
-1. Inspect this project first.
-Find the Android application module, its Gradle DSL and repository policy, flavors, debug and release variants, minimum SDK, Application class, manifest overlays and existing debug startup hooks. Follow project conventions and preserve unrelated changes. If the target app is ambiguous, minSdk is below 23 or setup would require a toolchain upgrade, ask before proceeding. Do not raise the minimum SDK or change release behavior.
+GOAL
+- The debug build starts Lens and serves the dashboard.
+- The release build contains no Lens code.
 
-2. Use the public release.
-Add maven("https://jitpack.io") to dependencyResolutionManagement.repositories in settings.gradle.kts, preserving existing repositories. Use the verified runtime dependency com.github.PhonePe.lens:lens:1.0.0. Do not add Maven Local, copy Lens sources into my app or upload anything.
+BEFORE YOU START
+Find the application module, its build types and flavors, minSdk, compileSdk, Kotlin version, how repositories are declared, and the Application class if there is one. Lens needs minSdk 23+, compileSdk 35+ and Kotlin 2.2+. If any of these is lower, or it is unclear which module is the app, stop and ask me. Don't upgrade the toolchain or change release behavior on your own.
 
-3. Wire up only the debug variant.
-In the application module's dependencies add:
-debugImplementation("com.github.PhonePe.lens:lens:1.0.0")
+CHANGES
+1. Repository. In settings.gradle.kts (or settings.gradle), add maven("https://jitpack.io") to dependencyResolutionManagement.repositories. Keep the existing repositories. If the project restricts which repository serves which group, allow the group com.github.PhonePe.lens from JitPack.
 
-Reuse equivalent existing configuration. Never add Lens to implementation or release. Skip the optional Compose editing plugin, OkHttp mocks and custom tools unless I request them.
+2. Dependency. In the application module, add:
+   debugImplementation("com.github.PhonePe.lens:lens:1.0.0")
+   Never add Lens with implementation or to a release configuration.
 
-4. Start Lens once in the debug app.
-Use the existing debug Application.onCreate() after super.onCreate():
-com.phonepe.appandroid.lens.core.api.Lens.start(this)
+3. Start Lens from debug-only code. Use the app's own package.
+   app/src/debug/.../LensStarter.kt:
+       object LensStarter {
+           fun start(app: android.app.Application) {
+               com.phonepe.appandroid.lens.core.api.Lens.start(app)
+           }
+       }
+   app/src/release/.../LensStarter.kt, and the same file for every other non-debug build type:
+       object LensStarter {
+           fun start(app: android.app.Application) = Unit
+       }
+   In the existing Application.onCreate(), after super.onCreate(), call LensStarter.start(this). Keep everything else in onCreate() as it is.
+   If there is no Application class, create one in src/main that does this and register it with android:name in the main AndroidManifest.xml.
+   Don't reference Lens from src/main. A BuildConfig.DEBUG check is not enough, because release would still compile against Lens.
 
-Keep Lens imports and calls in src/debug or equivalent debug-only sources. A BuildConfig.DEBUG guard in shared code is not enough. If needed, create a debug Application subclass and register its fully qualified name in src/debug/AndroidManifest.xml. Preserve the real app's initialization, dependency injection, process checks and launcher. If the existing Application cannot be subclassed safely, use a supported debug-only hook or ask me. Do not replace the production Application or add a separate launcher or server.
+Skip the optional extras (Compose editing plugin, OkHttp mocking, custom tools) unless I ask for them.
 
-5. Build and verify in the host project.
-Use its Gradle wrapper and adapt these examples to the real module and variants:
-./gradlew :app:assembleDebug
-./gradlew :app:dependencyInsight --configuration debugRuntimeClasspath --dependency com.github.PhonePe.lens:lens
-./gradlew :app:dependencyInsight --configuration releaseRuntimeClasspath --dependency com.github.PhonePe.lens:lens
+VERIFY
+Use the project's Gradle wrapper. Adapt the module and variant names:
+   ./gradlew :app:assembleDebug :app:assembleRelease
+   ./gradlew :app:dependencyInsight --configuration debugRuntimeClasspath --dependency com.github.PhonePe.lens:lens
+   ./gradlew :app:dependencyInsight --configuration releaseRuntimeClasspath --dependency com.github.PhonePe.lens:lens
+Expect com.github.PhonePe.lens:lens:1.0.0 for debug and "No dependencies matching" for release. If the release APK builds, check that it has no com/phonepe/appandroid/lens classes. If release can't be built locally, for example because of signing, rely on dependencyInsight and say so. Don't change signing or ask for credentials.
 
-Confirm the expected version in debug and no Lens dependency in release. Where possible, assemble release locally and inspect its APK for Lens classes, manifest components and browser assets. Do not alter signing or request credentials.
+If a test device or emulator is available, install and open the debug app. In Logcat, find the latest tag:LensConnect entry for this app and run the adb forward command it prints. The port may not be 8081. Open the localhost URL it prints and check that App Info shows this app's package name. Lens serves plain HTTP, so use only a test device on a trusted network and don't share app data.
 
-6. Test the actual host, not the Lens demo.
-Only on an approved test device or emulator on a trusted network, install and launch the debug variant. Lens listens on all IPv4 interfaces over plain HTTP. Keep the app in the foreground. Find the latest tag:LensConnect Logcat entry for its actual debug application ID. Use its device port, not a hardcoded default. For example, if both ports are 8081:
-adb forward --no-rebind tcp:8081 tcp:8081
-
-If the computer port is occupied, choose a free first port without replacing another forward. Open http://localhost:8081 using the actual computer port. Verify App Info shows my app's package, not just that the server responds. Wi-Fi requires a PIN set on the device. Do not share app data or PINs.
-
-Report changed files, commands, results, the exact connection steps and how to undo the integration. If a device, build or verification step is unavailable, say what remains unverified and give me the command to run. Do not commit, push or publish remotely.</pre>
+REPORT
+List the files you changed, the commands you ran and their results, how to open Lens and how to remove it. Say clearly what you could not verify. Don't commit or push.</pre>
                 </details>
             </div>
 
             <ol id="integrate" class="steps" aria-label="Manual setup">
                 <li>
-                    <h3>Use the public JitPack release</h3>
-                    <p>Lens 1.0.0 is available as a public Android library. You do not need a Lens checkout or a local Maven publish.</p>
+                    <h3>Add the JitPack repository</h3>
+                    <p>In your project&rsquo;s <code>settings.gradle.kts</code>, add JitPack to <code>dependencyResolutionManagement.repositories</code>. Keep your other repositories.</p>
+                    <pre aria-label="settings.gradle.kts"><code>dependencyResolutionManagement {
+    repositories {
+        google()
+        mavenCentral()
+        <b>maven</b>(<span>"https://jitpack.io"</span>)
+    }
+}</code></pre>
                 </li>
                 <li>
-                    <h3>Tell Gradle where to find Lens</h3>
-                    <p>In your Android project&rsquo;s <code>settings.gradle.kts</code>, add this to <code>dependencyResolutionManagement.repositories</code>. Keep your other repositories.</p>
-                    <pre aria-label="settings.gradle.kts"><code><b>maven</b>(<span>"https://jitpack.io"</span>)</code></pre>
-                </li>
-                <li>
-                    <h3>Add the debug dependency</h3>
-                    <p>Use <code>debugImplementation</code> in the application module so release builds do not depend on Lens.</p>
+                    <h3>Add Lens to debug builds</h3>
+                    <p>Use <code>debugImplementation</code> in the application module, so release builds don&rsquo;t include Lens.</p>
                     <pre aria-label="app/build.gradle.kts"><code>dependencies {
     <b>debugImplementation</b>(<span>"com.github.PhonePe.lens:lens:1.0.0"</span>)
 }</code></pre>
                 </li>
                 <li>
-                    <h3>Start Lens when your debug app starts</h3>
-                    <p>Call this once in your debug <code>Application.onCreate()</code>, after <code>super.onCreate()</code>. Keep the call and any Lens imports in <code>src/debug</code>, not shared sources.</p>
-                    <pre aria-label="Debug Application &middot; Kotlin"><code>com.phonepe.appandroid.lens.core.api.<b>Lens.start</b>(<i>this</i>)</code></pre>
-                    <details>
-                        <summary>No debug Application class yet?</summary>
-                        <p>If your app uses Android&rsquo;s default Application, create the class below. Replace <code>com.example</code> with your own package in both files. If you already have a custom Application, preserve its initialization and use a debug subclass or startup hook instead.</p>
-                        <pre aria-label="src/debug/java/com/example/DebugApp.kt"><code>package com.example
+                    <h3>Start Lens from debug code</h3>
+                    <p>Lens exists only in debug builds, so start it from <code>src/debug</code>. Add an empty file with the same name in <code>src/release</code>, so release builds still compile. Use your own package.</p>
+                    <pre aria-label="app/src/debug/java/com/example/app/LensStarter.kt"><code>package com.example.app
 
 import android.app.Application
 import com.phonepe.appandroid.lens.core.api.Lens
 
-class DebugApp : Application() {
-    override fun onCreate() {
-        super.onCreate()
-        Lens.start(this)
+object LensStarter {
+    fun start(app: Application) {
+        <b>Lens.start</b>(app)
     }
 }</code></pre>
-                        <pre aria-label="src/debug/AndroidManifest.xml"><code>&lt;manifest xmlns:android="http://schemas.android.com/apk/res/android"&gt;
-    &lt;application android:name="com.example.DebugApp" /&gt;
-&lt;/manifest&gt;</code></pre>
+                    <pre aria-label="app/src/release/java/com/example/app/LensStarter.kt"><code>package com.example.app
+
+import android.app.Application
+
+object LensStarter {
+    fun start(app: Application) = Unit
+}</code></pre>
+                    <p>Call it from your <code>Application</code> class, after <code>super.onCreate()</code>:</p>
+                    <pre aria-label="app/src/main &middot; your Application"><code>class MyApp : Application() {
+    override fun onCreate() {
+        super.onCreate()
+        <b>LensStarter.start</b>(<i>this</i>)
+    }
+}</code></pre>
+                    <details>
+                        <summary>No Application class or more build types?</summary>
+                        <p>If your app has no <code>Application</code> class, create <code>MyApp</code> above in <code>src/main</code>. Register it in the main manifest:</p>
+                        <pre aria-label="app/src/main/AndroidManifest.xml"><code>&lt;application android:name=<span>".MyApp"</span> ... &gt;</code></pre>
+                        <p>If you have other non-debug build types, such as <code>staging</code>, add the empty <code>LensStarter</code> to each of them, for example <code>src/staging</code>.</p>
                     </details>
                 </li>
                 <li>
-                    <h3>Run the debug variant and check release</h3>
-                    <p>Run your app from Android Studio. Look for <code>tag:LensConnect</code> in Logcat. To check a module named <code>app</code> for release dependencies, run:</p>
+                    <h3>Run the app and open Lens</h3>
+                    <p>Run the debug app on a device or emulator, then forward the port on your computer:</p>
+                    <pre aria-label="Terminal"><code>adb forward <b>tcp:8081 tcp:8081</b></code></pre>
+                    <p>Open <code>http://localhost:8081</code> and choose <strong>App Info</strong>. It should show your app&rsquo;s package. If 8081 is busy, Lens picks another port. Search Logcat for <code>tag:LensConnect</code> to see the exact commands. More options are in <a href="#connect">Connect your browser</a>.</p>
+                </li>
+                <li>
+                    <h3>Check that release builds don&rsquo;t include Lens</h3>
+                    <p>For a module named <code>app</code>, run:</p>
                     <pre aria-label="Terminal &middot; Your project"><code>./gradlew :app:dependencyInsight --configuration releaseRuntimeClasspath --dependency com.github.PhonePe.lens:lens</code></pre>
-                    <p>Expect no matching dependency. Also check the release APK in APK Analyzer for Lens classes, browser assets, activities and services. None should be present.</p>
+                    <p>Expect no matching dependency. You can also open the release APK in APK Analyzer: it should contain no <code>com.phonepe.appandroid.lens</code> classes.</p>
                 </li>
             </ol>
         </section>
@@ -692,51 +721,81 @@ class DebugApp : Application() {
         <section id="advanced">
             <p class="eyebrow">Extending Lens</p>
             <h2>Optional integrations</h2>
-            <p>The dashboard works without these additions. Use them for live Compose edits, request mocking or a page that runs your own Kotlin code.</p>
+            <p>The dashboard works without these. Add only what you need. Each one goes in debug code, next to the <a href="#integrate"><code>LensStarter</code></a> from setup.</p>
+            <details id="mock">
+                <summary>Fake API responses and errors</summary>
+                <p>Add the Lens interceptor to your OkHttp client. Return it from <code>LensStarter</code>, so release builds don&rsquo;t reference Lens. Use <code>addInterceptor</code>, not <code>addNetworkInterceptor</code>.</p>
+                <pre aria-label="LensStarter &middot; debug and release"><code>// src/debug LensStarter: add
+// import com.phonepe.appandroid.lens.feature.interceptor.NetworkMockInterceptor
+fun interceptors(context: Context): List&lt;Interceptor&gt; =
+    listOf(<b>NetworkMockInterceptor</b>(context))
+
+// src/release LensStarter: add
+fun interceptors(context: Context): List&lt;Interceptor&gt; = emptyList()</code></pre>
+                <pre aria-label="Where you build your OkHttp client &middot; Kotlin"><code>val client = OkHttpClient.Builder()
+    .apply { <b>LensStarter.interceptors</b>(context).forEach { addInterceptor(it) } }
+    .build()</code></pre>
+                <p>Rebuild the debug app. <a href="#error">Create a rule in Network Interceptor</a> and turn on Mock Mode.</p>
+            </details>
+            <details id="extend">
+                <summary>Add your own tool</summary>
+                <p>Show your app&rsquo;s own data or actions, such as feature flags or test accounts, as a page in Lens. Put the class in <code>src/debug</code>:</p>
+                <pre aria-label="src/debug &middot; HelloFeature.kt"><code>import android.content.Context
+import com.phonepe.appandroid.lens.core.api.LensFeature
+import io.ktor.server.response.respondText
+import io.ktor.server.routing.Route
+import io.ktor.server.routing.get
+import kotlinx.html.FlowContent
+import kotlinx.html.h1
+import kotlinx.html.p
+
+class HelloFeature : <b>LensFeature</b> {
+    override val id = <span>"hello"</span> // lowercase letters, numbers, - and _
+    override val displayName = <span>"Hello"</span>
+    override val icon = <span>"👋"</span>
+    override val description = <span>"My first Lens tool."</span>
+
+    // Optional endpoints for your page or scripts
+    override fun Route.<b>configureRoutes</b>(context: Context) {
+        get(<span>"/api/hello"</span>) { call.respondText(<span>"Hello from ${context.packageName}"</span>) }
+    }
+
+    // The page shown in Lens
+    override fun FlowContent.<b>renderPage</b>() {
+        h1 { +<span>"Hello"</span> }
+        p { +<span>"This page is served by my app."</span> }
+    }
+}</code></pre>
+                <p>Register it in the debug <code>LensStarter</code>, before <code>Lens.start</code>:</p>
+                <pre aria-label="src/debug &middot; LensStarter"><code><b>LensFeatureRegistry.register</b>(HelloFeature())
+Lens.start(app)</code></pre>
+                <p>Lens adds the page under <strong>App Features</strong>. For a page built with your own HTML, CSS and JavaScript, see <a href="https://github.com/PhonePe/lens/blob/main/lens/README.md#add-your-own-tool">Add your own tool</a>. The demo&rsquo;s <a href="https://github.com/PhonePe/lens/blob/main/app/src/debug/java/com/phonepe/appandroid/lens/demo/SampleCounterFeature.kt">Sample Counter</a> is another example.</p>
+            </details>
+            <details id="hide">
+                <summary>Hide tools you don&rsquo;t need</summary>
+                <p>All built-in tools are on by default. In the debug <code>LensStarter</code>, before <code>Lens.start</code>:</p>
+                <pre aria-label="src/debug &middot; LensStarter"><code><b>LensFeatureRegistry.disableBuiltInFeatures</b>(BuiltInFeatureIds.STRESS_LAB)</code></pre>
+                <p>The IDs are in <code>com.phonepe.appandroid.lens.feature.BuiltInFeatureIds</code>.</p>
+            </details>
             <details id="compose">
-                <summary>Enable live Compose edits</summary>
-                <p>For the published 1.0.0 plugin, merge these entries into the existing plugin and dependency repository blocks in the host&rsquo;s settings file. JitPack does not serve the standard plugin marker, so the resolution mapping is required.</p>
+                <summary>Edit Compose text live</summary>
+                <p>The Lens Gradle plugin lets Layout Inspector change supported Compose values, such as <code>Text</code>, while the app runs. Your source files don&rsquo;t change. JitPack doesn&rsquo;t serve the standard plugin marker, so the settings file maps the plugin ID to its module:</p>
                 <pre aria-label="settings.gradle.kts"><code>pluginManagement {
     repositories {
-        maven(<span>"https://jitpack.io"</span>)
         google()
         mavenCentral()
         gradlePluginPortal()
-    }
-    resolutionStrategy {
-        eachPlugin {
-            if (requested.id.id == <span>"com.phonepe.lens.source"</span>) {
-                useModule(<span>"com.github.PhonePe.lens:lens-plugin:${requested.version}"</span>)
-            }
-        }
-    }
-}
-dependencyResolutionManagement {
-    repositories {
-        google()
-        mavenCentral()
         maven(<span>"https://jitpack.io"</span>)
     }
+    resolutionStrategy.eachPlugin {
+        if (requested.id.id == <span>"com.phonepe.lens.source"</span>) {
+            <b>useModule</b>(<span>"com.github.PhonePe.lens:lens-plugin:1.0.0"</span>)
+        }
+    }
 }</code></pre>
-                <p>Add the matching plugin alongside the Android application plugin.</p>
-                <pre aria-label="app/build.gradle.kts &middot; plugins"><code>id("com.phonepe.lens.source") version "1.0.0"</code></pre>
-                <p>Rebuild the debug app, open a Compose screen and select <strong>Editable only</strong> in Layout Inspector. Change a supported text value, then undo it. These edits do not modify source files.</p>
-            </details>
-            <details id="mock">
-                <summary>Mock an OkHttp response</summary>
-                <p>Add the Lens application interceptor to the OkHttp client that makes the request. Use an Android context and <code>addInterceptor</code>, not <code>addNetworkInterceptor</code>.</p>
-                <pre aria-label="Debug client factory &middot; Kotlin"><code>import com.phonepe.appandroid.lens.feature.interceptor.NetworkMockInterceptor
-
-// In the debug client factory:
-builder.addInterceptor(NetworkMockInterceptor(context))</code></pre>
-                <p>Rebuild the debug app. <a href="#error">Create a rule in Network Interceptor</a> and enable Mock Mode to start mocking.</p>
-            </details>
-            <details id="extend">
-                <summary>Build an app-specific feature</summary>
-                <p>Implement <code>LensFeature</code> in debug sources with a unique ID, display name, icon and description. Define routes with <code>configureRoutes</code> and supply <code>renderPage</code> or a web bundle. Register the feature before startup, as in the demo:</p>
-                <pre aria-label="Demo Application &middot; Kotlin"><code>LensFeatureRegistry.register(SampleCounterFeature())
-Lens.start(this)</code></pre>
-                <p>Lens adds the page under <strong>App Features</strong>. The <a href="https://github.com/PhonePe/lens/blob/c06b7c261028b3a564609a02edbc6b3ccd3543da/app/src/debug/java/com/phonepe/appandroid/lens/demo/SampleCounterFeature.kt">Sample Counter implementation</a> belongs to the demo, not the library.</p>
+                <p>Add the plugin next to your existing plugins. Keep its version the same as the library&rsquo;s.</p>
+                <pre aria-label="app/build.gradle.kts &middot; plugins"><code>id(<span>"com.phonepe.lens.source"</span>) version <span>"1.0.0"</span></code></pre>
+                <p>Rebuild the debug app, open a Compose screen and select <strong>Editable only</strong> in Layout Inspector. Change a supported text value, then undo it.</p>
             </details>
         </section>
 
@@ -766,8 +825,12 @@ curl http://127.0.0.1:9090/api/ping</code></pre>
             </details>
             <details>
                 <summary>Can I require a PIN for ADB too?</summary>
-                <p>Use this instead of the default debug startup call. Set a PIN on the device before connecting.</p>
-                <pre aria-label="Debug Application &middot; Kotlin"><code>Lens.start(this, LensOptions(requirePinForAdb = true))</code></pre>
+                <p>In the debug <code>LensStarter</code>, use this instead of <code>Lens.start(app)</code>. Set a PIN on the device before connecting.</p>
+                <pre aria-label="src/debug &middot; LensStarter"><code>Lens.start(app, LensOptions(requirePinForAdb = true))</code></pre>
+            </details>
+            <details>
+                <summary>How do I remove Lens?</summary>
+                <p>Delete the <code>debugImplementation</code> line and both <code>LensStarter</code> files, then remove the <code>LensStarter.start(this)</code> call. Keep the JitPack repository only if something else uses it.</p>
             </details>
         </section>
         </div>
@@ -776,9 +839,9 @@ curl http://127.0.0.1:9090/api/ping</code></pre>
 
 <footer class="wrap">
     <a class="brand" href="#start"><img src="images/lens.svg" width="30" height="30" alt="">Lens</a>
-    <a href="https://github.com/PhonePe/lens/blob/c06b7c261028b3a564609a02edbc6b3ccd3543da/CONTRIBUTING.md">Contribute</a>
-    <a href="https://github.com/PhonePe/lens/blob/c06b7c261028b3a564609a02edbc6b3ccd3543da/SECURITY.md">Security</a>
-    <a href="https://github.com/PhonePe/lens/blob/c06b7c261028b3a564609a02edbc6b3ccd3543da/LICENSE">Apache 2.0</a>
+    <a href="https://github.com/PhonePe/lens/blob/main/CONTRIBUTING.md">Contribute</a>
+    <a href="https://github.com/PhonePe/lens/blob/main/SECURITY.md">Security</a>
+    <a href="https://github.com/PhonePe/lens/blob/main/LICENSE">Apache 2.0</a>
     <a href="#start">Back to top &uarr;</a>
 </footer>
 

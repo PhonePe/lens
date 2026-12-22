@@ -43,7 +43,7 @@ LENS_URL=http://127.0.0.1:8081 npm test    # against a running Android app
 ```
 
 For the Android run, start a debug app (the
-[demo](../README.md#try-the-demo) or your own host), forward its port with
+[demo](../CONTRIBUTING.md#run-the-demo-app) or your own host), forward its port with
 `adb forward`, and set `LENS_URL` to the URL you open on your computer. A quick
 check for the demo:
 

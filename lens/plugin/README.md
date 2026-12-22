@@ -71,7 +71,7 @@ pluginManagement {
     resolutionStrategy {
         eachPlugin {
             if (requested.id.id == "com.phonepe.lens.source") {
-                useModule("com.github.PhonePe.lens:lens-plugin:${requested.version}")
+                useModule("com.github.PhonePe.lens:lens-plugin:1.0.0")
             }
         }
     }

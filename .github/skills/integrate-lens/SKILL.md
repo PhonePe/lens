@@ -5,26 +5,33 @@ description: Add the published Lens library to another Android app, verify the r
 
 # Integrate Lens into an Android app
 
-If the goal is only to develop Lens, [run the demo](../../../README.md#try-the-demo)
+If the goal is only to develop Lens, [run the demo](../../../CONTRIBUTING.md#run-the-demo-app)
 instead. The demo uses `project(":lens")`. An independent host should use the
 published library, not a copy of the demo, library or web sources.
 
 1. Identify the host application module, build variants, minimum SDK (23+),
-   repository management and existing debug startup hook. Preserve the host's
-   normal application initialization.
+   compileSdk (35+), Kotlin version (2.2+), repository management and
+   existing `Application` class. Preserve the host's normal application
+   initialization.
 2. Use the public JitPack release by default. Add `maven("https://jitpack.io")`
    to the host's `dependencyResolutionManagement.repositories`, preserving its
-   existing repositories. For local Lens source development, follow the
+   existing repositories. If repositories are filtered by group, allow
+   `com.github.PhonePe.lens` from JitPack. For local Lens source development, follow the
    [Maven Local setup](../../../CONTRIBUTING.md#test-a-local-build-in-another-project) instead.
 3. Add `debugImplementation("com.github.PhonePe.lens:lens:1.0.0")`.
    Only apply [the Compose plugin](../../../lens/plugin/README.md) for supported
    live editing; its JitPack plugin mapping is documented there.
-4. Register any [app features](../add-lens-feature/SKILL.md) before calling
-   `com.phonepe.appandroid.lens.core.api.Lens.start(this)` in the debug
-   application's `onCreate()` after `super.onCreate()`. If needed, use a
-   debug manifest overlay. A `BuildConfig.DEBUG` check in shared source does
-   not remove compile-time references from release. No mode selection is needed:
-   the server listens on all IPv4 interfaces. Use only a trusted network.
+4. Start Lens from debug-only code as in the
+   [root README](../../../README.md#3-start-lens-when-the-app-starts): a
+   `LensStarter` object in `src/debug` registers any
+   [app features](../add-lens-feature/SKILL.md) and then calls
+   `com.phonepe.appandroid.lens.core.api.Lens.start(app)`. An empty
+   `LensStarter` with the same signature goes in `src/release` and every other
+   non-debug build type. The existing `Application.onCreate()` calls
+   `LensStarter.start(this)` after `super.onCreate()`. A `BuildConfig.DEBUG`
+   check in shared source does not remove compile-time references from release.
+   No mode selection is needed: the server listens on all IPv4 interfaces. Use
+   only a trusted network.
 
 ## Check the actual host
 

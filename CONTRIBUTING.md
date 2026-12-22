@@ -5,7 +5,7 @@ Please follow the [code of conduct](./CODE_OF_CONDUCT.md). Discuss changes to
 public APIs or access to app data with maintainers before implementation.
 Report security issues [privately](./SECURITY.md), not in a public issue.
 
-[Run the Lens demo](./README.md#try-the-demo) to try changes without publishing.
+[Run the demo app](#run-the-demo-app) to try changes without publishing.
 For a new tool, follow [add-lens-feature](./.github/skills/add-lens-feature/SKILL.md).
 To check the published library in a separate Android project, follow
 [integrate-lens](./.github/skills/integrate-lens/SKILL.md). To check your
@@ -21,6 +21,31 @@ Before submitting a change:
 5. Document new public APIs and capability requirements.
 
 New features should be disabled by default when they read sensitive information, mutate application state, access files, capture network traffic, use reflection, or create resource pressure.
+
+## Run the demo app
+
+You need Android SDK 35 and JDK 17 or 21. Open this project in Android Studio
+and run **app** on an Android 6.0+ device or emulator, or run:
+
+```sh
+./gradlew :app:installDebug
+```
+
+Open **Lens** on the device, forward the port it shows (for example
+`adb forward tcp:8081 tcp:8081`) and open the URL. Under **App Features**, use
+**Sample Counter**. The demo is debug-only and builds Lens from source with
+`project(":lens")`.
+
+| Module | Contents |
+| --- | --- |
+| [`:app`](./app/) | Installable demo app and the Sample Counter tool. |
+| [`:lens`](./lens/README.md) | The Android library: runtime, built-in tools and connection screen. |
+| [`:lens-web`](./lens-web/README.md) | HTML, CSS and JavaScript for the dashboard and tools, plus browser tests. |
+| [`:lens-plugin`](./lens/plugin/README.md) | Gradle plugin that instruments Compose for live editing. |
+
+Lens is built with the Gradle wrapper (9.4.1), Android Gradle Plugin 9.2.1 and
+Kotlin 2.3.21. Browser development needs Node.js 22 LTS and Playwright (see
+[Web client](./lens-web/README.md#develop-and-preview)).
 
 ## Test a local build in another project
 
