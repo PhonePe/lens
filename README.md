@@ -1,131 +1,27 @@
 # <img src="./docs/images/lens.svg" width="40" alt=""> Lens
 
-Inspect a running Android app from your browser. Lens serves its dashboard
-from the **debug app itself**. You don't need a desktop companion or a
-separate web server.
-
-**New to Lens?** Open the [developer guide](./docs/index.html) from your
-checkout. In the [interactive diagram](./docs/index.html#inside), switch Lens
-on or off and try changing a theme, editing a ViewModel field or removing a
-cached image. The diagram uses sample data and never connects to a device.
-Then trace a stale value with real Lens screenshots. Hover to magnify them or
-open **Product tour** and use the arrow keys. The guide includes a sample app
-walkthrough, Gradle steps and a coding agent prompt. It works offline without
-a build step.
+Inspect a running Android app from your browser. Lens runs **inside your debug
+app** and serves its dashboard over HTTP, so there is no desktop companion or
+separate server to install.
 
 ![Lens dashboard showing Android tools and the demo's Sample Counter](./docs/images/dashboard.png)
 
 - Explore UI, Compose state, logs and crashes while the app is running.
-- Inspect databases, preferences, files, cached images and network requests.
-- Try resource changes or add a browser tool that calls your own Kotlin code.
+- Inspect databases, preferences, files, cached images and network traffic.
+- Change resources and supported Compose values live, or add a browser tool
+  that calls your own Kotlin code.
 
-## Quick start
+> **Debug builds only.** Lens refuses to start in a non-debuggable app, listens
+> on all IPv4 interfaces over plain HTTP, and exposes app data. Use it on
+> trusted networks. See [Security](./SECURITY.md).
 
-**Try the demo:** open this project in Android Studio and run **app**.
-Follow the [connection instructions](#run-the-lens-app) on your device.
+## Add Lens to your app
 
-**Use Lens in your app:** [add the public JitPack 1.0.0 dependency](#use-jitpack-100).
-Then call this in your debug application's `onCreate()` after `super.onCreate()`:
+Lens `1.0.0` is published on [JitPack](https://jitpack.io/#PhonePe/lens).
+Your app needs minimum SDK 23.
 
-```kotlin
-Lens.start(this)
-```
-
-The same call provides ADB and Wi-Fi. No connection mode or extra activity
-is required. **Use only on trusted networks:** the server listens on all
-IPv4 interfaces over HTTP. Wi-Fi clients need a PIN; loopback clients
-(including ADB) don't by default. See [security](./SECURITY.md).
-
-### Compatibility
-
-| Component | Requirements or versions used here |
-| --- | --- |
-| Android | Minimum API 23; compile SDK 35. Set `ANDROID_HOME` or `sdk.dir` in an untracked `local.properties`. |
-| Build | JDK 17 or 21, Gradle wrapper 9.4.1, Android Gradle Plugin 9.2.1, Kotlin 2.3.21 |
-| Browser development only | Node.js 22 LTS recommended and the [Playwright browser](./lens-web/README.md#develop-and-test) |
-| Compose live editing | Optional [Gradle plugin](./lens/plugin/README.md) matching the runtime version |
-
-## Find the command and URL in Logcat
-
-When Lens starts, one in-app banner shows the port and Logcat filter for
-about 6-7 seconds. In **Android Studio > Logcat**, search for `tag:LensConnect`.
-You don't need to open the Lens activity first. Each successful server start
-prints one multi-line entry containing the app-specific activity deep link,
-ADB forward command and browser URL:
-
-```text
-Lens connection instructions for com.phonepe.appandroid.lens.demo
-1. Open the Lens activity on the device:
-adb shell am start -a android.intent.action.VIEW -d "lens://com.phonepe.appandroid.lens.demo/connect"
-2. Forward the device port to your computer:
-adb forward tcp:8081 tcp:8081
-3. Open this URL on your computer:
-http://localhost:8081
-Wi-Fi (PIN required): http://192.168.1.42:8081
-```
-
-Run both ADB commands in your computer's terminal, then open the URL in its
-browser. The first command is optional; it opens the connection screen on the
-device. Ports and the deep-link package are filled in for the
-current host. From a terminal, `adb logcat -s LensConnect:I` follows these entries.
-
-## Run the Lens app
-
-1. Start an emulator or connect an Android device (API 23+).
-2. Open this checkout in Android Studio, select **app** and press **Run**.
-   Or run `./gradlew :app:installDebug` from the repository root and tap **Lens**.
-3. Keep Lens open. Run the ADB command shown on its screen or in [Logcat](#find-the-command-and-url-in-logcat), then open the
-   displayed address **on your computer**. For the default port:
-
-   ```sh
-   adb forward --no-rebind tcp:8081 tcp:8081
-   ```
-
-   Open [http://localhost:8081](http://localhost:8081/). If the port is busy,
-   see [port selection](./lens/README.md#port-selection).
-4. In **App Features**, open **Sample Counter** and press **Count a click**.
-   Refresh the page. The new count stays because it lives in Android, not in
-   the browser. Stopping the app process resets it.
-
-The demo opens the library's [shared connection screen](./lens/README.md#on-device-screen).
-To use **Wi-Fi instead of ADB**, connect both devices to
-the same trusted network. On the Android device, go to **Browser security**
-and tap **Set PIN**. Scan the QR code or open the displayed Wi-Fi URL on the
-other device, then enter the PIN. For an emulator, use ADB if its network
-address isn't reachable from your computer.
-
-The demo is debug-only. It builds Lens directly from source, so just rerun the
-app after changing Kotlin, HTML, CSS or JavaScript. No Maven publish or separate
-web server is needed. The demo does not apply the optional Compose editing plugin.
-
-## Add a tool
-
-For an app-specific tool, start with [SampleCounterFeature](./app/src/debug/java/com/phonepe/appandroid/lens/demo/SampleCounterFeature.kt).
-It defines a page and a POST route. [LensApplication](./app/src/debug/java/com/phonepe/appandroid/lens/demo/LensApplication.kt)
-registers it **before** starting Lens. Lens adds the card and sidebar link for
-you. The sample belongs to the app and is not shipped in the library.
-
-<details>
-<summary>See Sample Counter in the browser</summary>
-
-![Sample Counter with a button that updates Android state](./docs/images/sample-counter.png)
-
-</details>
-
-For a richer page, [package HTML, CSS and JavaScript in your app](./lens-web/README.md#bundle-and-android-integration).
-Only tools meant for every host belong in the library under **Android Tools**.
-
-These repository skills also work as step-by-step guides. Example prompts:
-
-- [integrate-lens](./.github/skills/integrate-lens/SKILL.md): "Add Lens 1.0.0
-  from JitPack to my Android debug build. Verify App Info and keep it out of release."
-- [add-lens-feature](./.github/skills/add-lens-feature/SKILL.md): "Add a read-only
-  Build Info page to my app's Lens tools. Show the version and test it in the browser."
-
-## Use JitPack 1.0.0
-
-Add JitPack to the host project's `dependencyResolutionManagement.repositories`
-in `settings.gradle.kts`, keeping its existing repositories:
+**1. Add JitPack** to `dependencyResolutionManagement.repositories` in
+`settings.gradle.kts`, keeping your existing repositories:
 
 ```kotlin
 dependencyResolutionManagement {
@@ -137,7 +33,7 @@ dependencyResolutionManagement {
 }
 ```
 
-In the host application's Gradle module, add Lens only to debug builds:
+**2. Add the library to debug builds only** in your application module:
 
 ```kotlin
 dependencies {
@@ -145,120 +41,140 @@ dependencies {
 }
 ```
 
-The optional [Compose editing plugin](./lens/plugin/README.md) is published
-alongside the runtime. Its setup includes a plugin-resolution mapping for
-JitPack. Keep both versions at `1.0.0`.
-
-## Build and publish locally
-
-For local development in another project, run from the root of this checkout:
-
-```sh
-./gradlew :lens:testDebugUnitTest :lens:lintDebug :lens-plugin:validatePlugins
-./gradlew publishToMavenLocal
-```
-
-This publishes `com.phonepe.app-android:lens:0.0.1-local` (AAR with browser
-assets), `com.phonepe.app-android:lens-plugin:0.0.1-local` and the Gradle plugin
-marker for `com.phonepe.lens.source` to your local Maven repository. It does not
-upload a release. Re-run the publish command after changing Lens, then rebuild
-the host app. No Node.js installation is needed to package the AAR.
-
-## Use the local artifacts
-
-Add these Maven Local entries to the corresponding repositories in the **host**
-`settings.gradle.kts`. Keep the host's existing repositories. The plugin entry
-is only needed for Compose instrumentation.
-
-```kotlin
-pluginManagement {
-    repositories {
-        mavenLocal {
-            content {
-                includeModule("com.phonepe.lens.source", "com.phonepe.lens.source.gradle.plugin")
-                includeModule("com.phonepe.app-android", "lens-plugin")
-            }
-        }
-        google()
-        mavenCentral()
-        gradlePluginPortal()
-    }
-}
-
-dependencyResolutionManagement {
-    repositories {
-        mavenLocal {
-            content { includeModule("com.phonepe.app-android", "lens") }
-            metadataSources { gradleMetadata() }
-        }
-        google()
-        mavenCentral()
-    }
-}
-```
-
-In the host's Android application module (minimum SDK 23):
-
-```kotlin
-plugins {
-    id("com.android.application")
-    id("com.phonepe.lens.source") version "0.0.1-local" // Optional Compose editing
-}
-
-dependencies {
-    debugImplementation("com.phonepe.app-android:lens:0.0.1-local")
-}
-```
-
-In the host's **debug** `Application.onCreate()`, after `super.onCreate()`, call:
+**3. Start Lens from a debug source set.** Call this in `onCreate()` after
+`super.onCreate()`:
 
 ```kotlin
 com.phonepe.appandroid.lens.core.api.Lens.start(this)
 ```
 
-Use the host's existing debug startup hook or select the debug application in
-`src/debug/AndroidManifest.xml`. Keep Lens imports and calls out of `src/main`.
-Start the host app and use its [Logcat instructions](#find-the-command-and-url-in-logcat).
-For example, with port 8081:
+The same call enables ADB and PIN-protected Wi-Fi. No connection mode or extra
+activity is needed.
+
+<details>
+<summary>My Application class is in <code>src/main</code></summary>
+
+`src/main` must not reference Lens, because release builds don't have it. Put a
+tiny helper in each build type and call it from your Application:
+
+```kotlin
+// src/debug/kotlin/com/example/LensInit.kt
+object LensInit {
+    fun start(app: android.app.Application) =
+        com.phonepe.appandroid.lens.core.api.Lens.start(app)
+}
+```
+
+```kotlin
+// src/release/kotlin/com/example/LensInit.kt
+object LensInit {
+    fun start(@Suppress("UNUSED_PARAMETER") app: android.app.Application) = Unit
+}
+```
+
+```kotlin
+// src/main: your existing Application
+override fun onCreate() {
+    super.onCreate()
+    LensInit.start(this)
+}
+```
+
+</details>
+
+**4. Connect.** Run the debug app, then on your computer:
 
 ```sh
-adb forward --no-rebind tcp:8081 tcp:8081
-curl http://127.0.0.1:8081/api/ping
+adb forward tcp:8081 tcp:8081
 ```
 
-Open [Lens](http://127.0.0.1:8081/) and check that **App Info** shows your
-host's package, not the Lens demo. If the app shows
-a different port, use that as the second port in `adb forward`. The first port
-is the one to open in the browser.
+Open <http://localhost:8081>. If Lens picked another port, or you want the
+Wi-Fi address, copy the exact commands from Logcat (`tag:LensConnect`). See
+[Connect to Lens](./lens/README.md#connect-to-lens).
 
-Keep the debug app in the foreground during testing. Android can freeze a
-cached app, which also pauses its Lens server. If requests time out after
-switching apps, bring the debug app back to the foreground and reload Lens.
+**5. Check it.** **App Info** should show *your* package. Then confirm release
+builds are clean: the release APK must contain no Lens classes and no
+`INTERNET` permission added by Lens.
 
-## Architecture
+### Optional: edit Compose live
+
+The `com.phonepe.lens.source` Gradle plugin lets Layout Inspector edit
+supported Compose values at runtime. It needs a plugin-resolution mapping for
+JitPack, so follow the [plugin guide](./lens/plugin/README.md#1-enable-the-plugin-and-layout-inspector).
+Keep the plugin and runtime on the same version.
+
+## What you get
+
+Everything below is registered by default and can be disabled per app.
+
+| Tool | Use it to |
+| --- | --- |
+| App Info | Check app version, device, permissions and memory. |
+| State Watcher | Inspect live Activities, Fragments and ViewModels and change supported values. |
+| Layout Inspector | Inspect the UI tree and try layout, style and Compose text edits. |
+| SharedPreferences, DataStore | Browse and edit persisted settings. |
+| Database | Browse Room/SQLite files, edit rows and run confirmed SQL. |
+| Crash Logs, Log Viewer | Review captured crashes and follow logcat live. |
+| Export Info | Package databases, preferences and logs into a debug ZIP. |
+| Resources | Override strings, colors and dimensions in the running app. |
+| Network Interceptor, Network Traffic | Mock responses and inspect captured traffic. |
+| File Browser, Cache Browser, Cached Images | Explore app files, caches and cached images. |
+| Screen Mirror | View the device screen and take screenshots. |
+| Stress Lab | Test process death, memory pressure and back-stack changes. |
+| JSON Tools | Format, validate and minify JSON in the browser. |
+
+Apps can add their own tools next to these. See
+[Add your own tool](./lens/README.md#add-your-own-tool).
+
+## Documentation
+
+Each topic has one home. Start here and follow the link.
+
+| I want to… | Read |
+| --- | --- |
+| Learn how Lens works with an interactive tour | [Developer guide](https://phonepe.github.io/lens/) (source: [docs/](./docs/index.html)) |
+| Connect over ADB or Wi-Fi, change ports, set a PIN | [Connect to Lens](./lens/README.md#connect-to-lens) |
+| Configure Lens, hide tools or stop the server | [Configuration](./lens/README.md#configuration) |
+| Add my own tool to the dashboard | [Add your own tool](./lens/README.md#add-your-own-tool) |
+| Edit Compose values live | [Compose plugin](./lens/plugin/README.md) |
+| Understand the security model | [Security](./SECURITY.md) |
+| Work on the browser UI or run browser tests | [Web client](./lens-web/README.md) |
+| Build, test or release Lens itself | [Contributing](./CONTRIBUTING.md) |
+| Use a locally built Lens in another project | [Test a local build](./CONTRIBUTING.md#test-a-local-build-in-another-project) |
+| Let a coding agent do the integration | [integrate-lens](./.github/skills/integrate-lens/SKILL.md), [add-lens-feature](./.github/skills/add-lens-feature/SKILL.md) |
+
+## Try the demo
+
+Open this project in Android Studio and run **app**, or run
+`./gradlew :app:installDebug` and open **Lens** on the device. Forward the port
+shown on its screen, open the URL, then use **Sample Counter** under **App
+Features**. The demo is debug-only and builds Lens from source.
+
+## Repository layout
+
+| Module | Contents |
+| --- | --- |
+| [`:app`](./app/) | Installable demo app and the Sample Counter tool. |
+| [`:lens`](./lens/README.md) | The Android library: runtime, built-in tools and connection screen. |
+| [`:lens-web`](./lens-web/README.md) | HTML, CSS and JavaScript for the dashboard and tools, plus browser tests. |
+| [`:lens-plugin`](./lens/plugin/README.md) | Gradle plugin that instruments Compose for live editing. |
 
 ```text
-Debug Application -> feature registry -> embedded HTTP server
-                                           |
-Browser via ADB or Wi-Fi -> PIN/session check -> feature routes -> Android state
-                                           |
-                                    packaged HTML, CSS and JS
+Debug app -> Lens.start() -> embedded HTTP server -> tool routes -> Android state
+Browser (ADB or Wi-Fi + PIN) -> packaged HTML, CSS and JS served by the app
 ```
 
-The runtime serves `/api/lens/features` from the registry. The dashboard
-and sidebar use that list, so adding a tool doesn't require editing either.
-The [connection activity](./lens/README.md#on-device-screen) shows how to reach
-the server; it doesn't have to stay open. See the [source map](./lens/README.md#source-layout)
-for the runtime, routing, authentication and feature packages.
+## Compatibility
 
-- [Developer app](./app/) (`:app`): installable debug app and Sample Counter.
-- [Android library](./lens/README.md) (`:lens`): runtime, configuration, built-in features and host extensions.
-- [Web client](./lens-web/README.md) (`:lens-web`): HTML, CSS, JavaScript, local preview and Playwright tests.
-- [Compose plugin](./lens/plugin/README.md) (`:lens-plugin`): debug-only bytecode instrumentation for live editing and State Watcher.
+| Component | Version |
+| --- | --- |
+| Android | Minimum API 23, compile SDK 35 |
+| Build | JDK 17 or 21, Gradle wrapper 9.4.1, Android Gradle Plugin 9.2.1, Kotlin 2.3.21 |
+| Browser development | Node.js 22 LTS and Playwright (see [Web client](./lens-web/README.md#develop-and-preview)) |
 
 ## Project information
 
-The PhonePe Lens maintainers review contributions in this repository.
-See [Contributing](./CONTRIBUTING.md), [Code of conduct](./CODE_OF_CONDUCT.md),
+The PhonePe Lens maintainers review contributions in this repository. See
+[Contributing](./CONTRIBUTING.md), [Code of conduct](./CODE_OF_CONDUCT.md),
 [Security](./SECURITY.md) and [Changelog](./CHANGELOG.md). Lens is licensed
 under [Apache 2.0](./LICENSE). See [third-party dependencies](./THIRD_PARTY.md).

@@ -5,7 +5,7 @@ description: Add the published Lens library to another Android app, verify the r
 
 # Integrate Lens into an Android app
 
-If the goal is only to develop Lens, [run the demo](../../../README.md#run-the-lens-app)
+If the goal is only to develop Lens, [run the demo](../../../README.md#try-the-demo)
 instead. The demo uses `project(":lens")`. An independent host should use the
 published library, not a copy of the demo, library or web sources.
 
@@ -15,7 +15,7 @@ published library, not a copy of the demo, library or web sources.
 2. Use the public JitPack release by default. Add `maven("https://jitpack.io")`
    to the host's `dependencyResolutionManagement.repositories`, preserving its
    existing repositories. For local Lens source development, follow the
-   [Maven Local setup](../../../README.md#use-the-local-artifacts) instead.
+   [Maven Local setup](../../../CONTRIBUTING.md#test-a-local-build-in-another-project) instead.
 3. Add `debugImplementation("com.github.PhonePe.lens:lens:1.0.0")`.
    Only apply [the Compose plugin](../../../lens/plugin/README.md) for supported
    live editing; its JitPack plugin mapping is documented there.
