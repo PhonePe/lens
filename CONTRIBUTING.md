@@ -36,3 +36,18 @@ distribution against [Gradle's checksums](https://gradle.org/release-checksums/)
 Check the exact files to be published, including previously untracked
 files, screenshots and fixtures. Test a fresh checkout without local build
 outputs or IDE settings. Record user-facing changes in the [changelog](./CHANGELOG.md).
+
+## Publishing a release
+
+[JitPack](https://jitpack.io/#PhonePe/lens) builds releases from Git tags. It
+runs the build with `-Pgroup=com.github.PhonePe -Pversion=<tag>`, so keep the
+defaults in `gradle.properties` and do not hard-code a version elsewhere.
+
+1. Reproduce the JitPack build from a clean checkout of `main`:
+   `./gradlew clean -Pgroup=com.github.PhonePe -Pversion=1.0.0 -xtest -xlint assemble publishToMavenLocal`
+2. Move the changelog notes under the new version and merge to `main`.
+3. Create a GitHub release on `main` with a plain tag such as `1.0.0` (no `v`).
+4. Open [jitpack.io/#PhonePe/lens](https://jitpack.io/#PhonePe/lens), select
+   **Get it** for the tag and check that the log lists `lens` and `lens-plugin`.
+5. Add `com.github.PhonePe.lens:lens:<tag>` with the `https://jitpack.io`
+   repository to a separate app and confirm it works before updating the README.
