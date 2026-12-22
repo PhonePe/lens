@@ -127,28 +127,58 @@ address. Wi-Fi needs a PIN that you set on the device. See
 
 ## Optional extras
 
-Lens works without these. Add only the ones you need.
+Lens works without these. Add only the ones you need. The examples show the whole
+`LensStarter` file from [step 3](#3-start-lens-when-the-app-starts). If you add
+more than one, combine them in that file.
 
 ### Fake API responses and errors
 
-Add the Lens interceptor to your OkHttp client. Return it from `LensStarter`, so
-release builds don't reference Lens:
+Add the Lens interceptor to your OkHttp client. Add an `interceptors` function to
+both `LensStarter` files, so release builds don't reference Lens:
 
 ```kotlin
-// src/debug LensStarter: add
-fun interceptors(context: Context): List<Interceptor> =
-    listOf(NetworkMockInterceptor(context))
+// app/src/debug/java/com/example/app/LensStarter.kt
+package com.example.app
 
-// src/release LensStarter: add
-fun interceptors(context: Context): List<Interceptor> = emptyList()
+import android.app.Application
+import android.content.Context
+import com.phonepe.appandroid.lens.core.api.Lens
+import com.phonepe.appandroid.lens.feature.interceptor.NetworkMockInterceptor
+import okhttp3.Interceptor
 
-// Where you build your OkHttp client
+object LensStarter {
+    fun start(app: Application) {
+        Lens.start(app)
+    }
+
+    fun interceptors(context: Context): List<Interceptor> =
+        listOf(NetworkMockInterceptor(context))
+}
+```
+
+```kotlin
+// app/src/release/java/com/example/app/LensStarter.kt
+package com.example.app
+
+import android.app.Application
+import android.content.Context
+import okhttp3.Interceptor
+
+object LensStarter {
+    fun start(app: Application) = Unit
+
+    fun interceptors(context: Context): List<Interceptor> = emptyList()
+}
+```
+
+Then add them where you build your OkHttp client:
+
+```kotlin
 val client = OkHttpClient.Builder()
     .apply { LensStarter.interceptors(context).forEach { addInterceptor(it) } }
     .build()
 ```
 
-`NetworkMockInterceptor` is in `com.phonepe.appandroid.lens.feature.interceptor`.
 Use `addInterceptor`, not `addNetworkInterceptor`. In Lens, open **Network
 Interceptor**, add a rule and turn on **Mock Mode**.
 
@@ -158,6 +188,9 @@ Show your app's own data or actions as a page in Lens. Put the class in
 `src/debug`:
 
 ```kotlin
+// app/src/debug/java/com/example/app/HelloFeature.kt
+package com.example.app
+
 import android.content.Context
 import com.phonepe.appandroid.lens.core.api.LensFeature
 import io.ktor.server.response.respondText
@@ -189,8 +222,19 @@ class HelloFeature : LensFeature {
 Register it in the debug `LensStarter`, before `Lens.start`:
 
 ```kotlin
-LensFeatureRegistry.register(HelloFeature())
-Lens.start(app)
+// app/src/debug/java/com/example/app/LensStarter.kt
+package com.example.app
+
+import android.app.Application
+import com.phonepe.appandroid.lens.core.api.Lens
+import com.phonepe.appandroid.lens.core.api.LensFeatureRegistry
+
+object LensStarter {
+    fun start(app: Application) {
+        LensFeatureRegistry.register(HelloFeature())
+        Lens.start(app)
+    }
+}
 ```
 
 It appears under **App Features**. To build the page with your own HTML, CSS
@@ -198,13 +242,27 @@ and JavaScript instead, see [Add your own tool](./lens/README.md#add-your-own-to
 
 ### Hide tools you don't need
 
-In the debug `LensStarter`, before `Lens.start`:
+All built-in tools are on by default. To hide one, disable it in the debug
+`LensStarter`, before `Lens.start`:
 
 ```kotlin
-LensFeatureRegistry.disableBuiltInFeatures(BuiltInFeatureIds.STRESS_LAB)
+// app/src/debug/java/com/example/app/LensStarter.kt
+package com.example.app
+
+import android.app.Application
+import com.phonepe.appandroid.lens.core.api.Lens
+import com.phonepe.appandroid.lens.core.api.LensFeatureRegistry
+import com.phonepe.appandroid.lens.feature.BuiltInFeatureIds
+
+object LensStarter {
+    fun start(app: Application) {
+        LensFeatureRegistry.disableBuiltInFeatures(BuiltInFeatureIds.STRESS_LAB)
+        Lens.start(app)
+    }
+}
 ```
 
-The IDs are in `com.phonepe.appandroid.lens.feature.BuiltInFeatureIds`.
+`BuiltInFeatureIds` has an ID for every built-in tool.
 
 ### Edit Compose text live
 

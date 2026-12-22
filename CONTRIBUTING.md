@@ -15,7 +15,7 @@ own changes in another project before a release, see
 Before submitting a change:
 
 1. Add or update tests for behavior changes.
-2. Run `./gradlew :app:assembleDebug :app:lintDebug :lens:testDebugUnitTest :lens:lintDebug :lens-plugin:validatePlugins`. For browser changes, also run the [web tests](./lens-web/README.md#test).
+2. Run `./gradlew :app:assembleDebug :app:lintDebug :lens:testDebugUnitTest :lens:lintDebug :lens-plugin:validatePlugins`. For browser changes, also run the [web tests](./lens-web/README.md#test). [CI](./.github/workflows/ci.yml) runs both on every pull request.
 3. For server or authentication changes, check both connection paths from a single `Lens.start(this)`. Verify ADB works, Wi-Fi requires a PIN, and no QR code is shown without a local address.
 4. Do not commit credentials, keystores, local properties, generated output, captured traffic, application data, or source bundles.
 5. Document new public APIs and capability requirements.
@@ -150,7 +150,12 @@ arguments override the local defaults in `gradle.properties`.
    Local, verify the hosted `lens` and `lens-plugin` artifacts using the
    [multi-module coordinates](https://docs.jitpack.io/building/#multi-module-projects)
    shown for the tag. Repeat the debug and release checks above.
-5. Update the README and [developer guide](./docs/index.html) with the verified
-   install instructions. For GitHub Pages, select **Deploy from a branch**,
-   `main`, `/docs` in **Settings > Pages** after publication approval. Check
+5. Update the version in the [README](./README.md), the
+   [developer guide](./docs/index.html), the [plugin guide](./lens/plugin/README.md)
+   and the [integrate-lens skill](./.github/skills/integrate-lens/SKILL.md).
+   To list every place, run this with the previous version:
+   `git grep -nF '1.0.0' -- README.md docs lens/plugin/README.md .github/skills`.
+   Merge to `main`. The [Pages workflow](./.github/workflows/pages.yml)
+   republishes the guide when `docs/` changes, so **Settings > Pages > Source**
+   must stay **GitHub Actions**. Check
    [the deployed guide](https://phonepe.github.io/lens/) while signed out.

@@ -721,17 +721,38 @@ object LensStarter {
         <section id="advanced">
             <p class="eyebrow">Extending Lens</p>
             <h2>Optional integrations</h2>
-            <p>The dashboard works without these. Add only what you need. Each one goes in debug code, next to the <a href="#integrate"><code>LensStarter</code></a> from setup.</p>
+            <p>The dashboard works without these. Add only what you need. The examples show the whole <a href="#integrate"><code>LensStarter</code></a> file from setup. If you add more than one, combine them in that file.</p>
             <details id="mock">
                 <summary>Fake API responses and errors</summary>
-                <p>Add the Lens interceptor to your OkHttp client. Return it from <code>LensStarter</code>, so release builds don&rsquo;t reference Lens. Use <code>addInterceptor</code>, not <code>addNetworkInterceptor</code>.</p>
-                <pre aria-label="LensStarter &middot; debug and release"><code>// src/debug LensStarter: add
-// import com.phonepe.appandroid.lens.feature.interceptor.NetworkMockInterceptor
-fun interceptors(context: Context): List&lt;Interceptor&gt; =
-    listOf(<b>NetworkMockInterceptor</b>(context))
+                <p>Add the Lens interceptor to your OkHttp client. Add an <code>interceptors</code> function to both <code>LensStarter</code> files, so release builds don&rsquo;t reference Lens.</p>
+                <pre aria-label="app/src/debug/java/com/example/app/LensStarter.kt"><code>package com.example.app
 
-// src/release LensStarter: add
-fun interceptors(context: Context): List&lt;Interceptor&gt; = emptyList()</code></pre>
+import android.app.Application
+import android.content.Context
+import com.phonepe.appandroid.lens.core.api.Lens
+import com.phonepe.appandroid.lens.feature.interceptor.NetworkMockInterceptor
+import okhttp3.Interceptor
+
+object LensStarter {
+    fun start(app: Application) {
+        <b>Lens.start</b>(app)
+    }
+
+    fun interceptors(context: Context): List&lt;Interceptor&gt; =
+        listOf(<b>NetworkMockInterceptor</b>(context))
+}</code></pre>
+                <pre aria-label="app/src/release/java/com/example/app/LensStarter.kt"><code>package com.example.app
+
+import android.app.Application
+import android.content.Context
+import okhttp3.Interceptor
+
+object LensStarter {
+    fun start(app: Application) = Unit
+
+    fun interceptors(context: Context): List&lt;Interceptor&gt; = emptyList()
+}</code></pre>
+                <p>Then add them where you build your OkHttp client. Use <code>addInterceptor</code>, not <code>addNetworkInterceptor</code>.</p>
                 <pre aria-label="Where you build your OkHttp client &middot; Kotlin"><code>val client = OkHttpClient.Builder()
     .apply { <b>LensStarter.interceptors</b>(context).forEach { addInterceptor(it) } }
     .build()</code></pre>
@@ -740,7 +761,9 @@ fun interceptors(context: Context): List&lt;Interceptor&gt; = emptyList()</code>
             <details id="extend">
                 <summary>Add your own tool</summary>
                 <p>Show your app&rsquo;s own data or actions, such as feature flags or test accounts, as a page in Lens. Put the class in <code>src/debug</code>:</p>
-                <pre aria-label="src/debug &middot; HelloFeature.kt"><code>import android.content.Context
+                <pre aria-label="app/src/debug/java/com/example/app/HelloFeature.kt"><code>package com.example.app
+
+import android.content.Context
 import com.phonepe.appandroid.lens.core.api.LensFeature
 import io.ktor.server.response.respondText
 import io.ktor.server.routing.Route
@@ -767,15 +790,37 @@ class HelloFeature : <b>LensFeature</b> {
     }
 }</code></pre>
                 <p>Register it in the debug <code>LensStarter</code>, before <code>Lens.start</code>:</p>
-                <pre aria-label="src/debug &middot; LensStarter"><code><b>LensFeatureRegistry.register</b>(HelloFeature())
-Lens.start(app)</code></pre>
+                <pre aria-label="app/src/debug/java/com/example/app/LensStarter.kt"><code>package com.example.app
+
+import android.app.Application
+import com.phonepe.appandroid.lens.core.api.Lens
+import com.phonepe.appandroid.lens.core.api.LensFeatureRegistry
+
+object LensStarter {
+    fun start(app: Application) {
+        <b>LensFeatureRegistry.register</b>(HelloFeature())
+        <b>Lens.start</b>(app)
+    }
+}</code></pre>
                 <p>Lens adds the page under <strong>App Features</strong>. For a page built with your own HTML, CSS and JavaScript, see <a href="https://github.com/PhonePe/lens/blob/main/lens/README.md#add-your-own-tool">Add your own tool</a>. The demo&rsquo;s <a href="https://github.com/PhonePe/lens/blob/main/app/src/debug/java/com/phonepe/appandroid/lens/demo/SampleCounterFeature.kt">Sample Counter</a> is another example.</p>
             </details>
             <details id="hide">
                 <summary>Hide tools you don&rsquo;t need</summary>
-                <p>All built-in tools are on by default. In the debug <code>LensStarter</code>, before <code>Lens.start</code>:</p>
-                <pre aria-label="src/debug &middot; LensStarter"><code><b>LensFeatureRegistry.disableBuiltInFeatures</b>(BuiltInFeatureIds.STRESS_LAB)</code></pre>
-                <p>The IDs are in <code>com.phonepe.appandroid.lens.feature.BuiltInFeatureIds</code>.</p>
+                <p>All built-in tools are on by default. To hide one, disable it in the debug <code>LensStarter</code>, before <code>Lens.start</code>:</p>
+                <pre aria-label="app/src/debug/java/com/example/app/LensStarter.kt"><code>package com.example.app
+
+import android.app.Application
+import com.phonepe.appandroid.lens.core.api.Lens
+import com.phonepe.appandroid.lens.core.api.LensFeatureRegistry
+import com.phonepe.appandroid.lens.feature.BuiltInFeatureIds
+
+object LensStarter {
+    fun start(app: Application) {
+        <b>LensFeatureRegistry.disableBuiltInFeatures</b>(BuiltInFeatureIds.STRESS_LAB)
+        <b>Lens.start</b>(app)
+    }
+}</code></pre>
+                <p><code>BuiltInFeatureIds</code> has an ID for every built-in tool.</p>
             </details>
             <details id="compose">
                 <summary>Edit Compose text live</summary>
