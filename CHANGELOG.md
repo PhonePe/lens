@@ -13,5 +13,7 @@
 - Section and preference analytics events use the `lens_` prefix. Existing
   local history storage keys are retained so updates preserve history.
 
-The documented `0.0.1-local` artifacts are for Maven Local testing, not
-a public binary release.
+Published on [JitPack](https://jitpack.io/#PhonePe/lens/1.0.0) as
+`com.github.PhonePe.lens:lens:1.0.0`, with the optional Gradle plugin as
+`com.github.PhonePe.lens:lens-plugin:1.0.0`. The `0.0.1-local` version is only
+for local Maven builds and is not published.

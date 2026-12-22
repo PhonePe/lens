@@ -56,7 +56,7 @@ in the app.
   and its result after refresh. Use disposable data and restore any changes.
 - Add a focused [browser test](../../../lens-web/test/samples.spec.js) that
   skips when the host doesn't register the feature. Follow the
-  [web test setup](../../../lens-web/README.md#develop-and-test). For example,
+  [web test setup](../../../lens-web/README.md#test). For example,
   from `lens-web` with the demo running:
 
   ```sh

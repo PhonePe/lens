@@ -54,8 +54,8 @@ RUNTIME
 
 ## 1. Enable the plugin and Layout Inspector
 
-The plugin is the `:lens-plugin` subproject in
-[`settings.gradle.kts`](../../settings.gradle.kts). Add JitPack to both
+This is the single place that documents plugin setup. The plugin is published
+with the runtime as `com.github.PhonePe.lens:lens-plugin`. Add JitPack to both
 `pluginManagement.repositories` and `dependencyResolutionManagement.repositories`
 in the host's `settings.gradle.kts`. JitPack serves the plugin module but not
 its standard plugin marker, so map the plugin ID to the module:
@@ -71,7 +71,7 @@ pluginManagement {
     resolutionStrategy {
         eachPlugin {
             if (requested.id.id == "com.phonepe.lens.source") {
-                useModule("com.github.PhonePe.lens:lens-plugin:${requested.version}")
+                useModule("com.github.PhonePe.lens:lens-plugin:1.0.0")
             }
         }
     }
@@ -104,19 +104,10 @@ application plugin and instruments variants whose `debuggable` flag is true.
 The usual non-debuggable release variant is not instrumented; a release variant
 explicitly marked debuggable would be.
 
-All built-in features, including Layout Inspector, are registered by default.
-Start Lens in the debug application on a trusted network. Both ADB and
-PIN-protected Wi-Fi are available:
-
-```kotlin
-import com.phonepe.appandroid.lens.core.api.Lens
-
-// For example, in the debug application's onCreate():
-Lens.start(this)
-```
-
-Start the debug app, connect to Lens, and open **Layout Inspector** while the activity
-containing the Compose UI is in the foreground.
+Layout Inspector is registered by default. Start Lens in your debug build as
+described in the [root README](../../README.md#add-lens-to-your-app), connect
+(see [Connect to Lens](../README.md#connect-to-lens)) and open **Layout
+Inspector** while the activity containing the Compose UI is in the foreground.
 
 ## 2. Intercept the compiled Text call
 
@@ -323,5 +314,5 @@ npm --prefix lens-web test -- test/layoutinspector.spec.js --grep 'edits the sam
 ```
 
 Use a disposable app session with no live edits you need to keep: Undo/Redo
-reset and replay edits. See the [web test instructions](../../lens-web/README.md)
+reset and replay edits. See the [web test instructions](../../lens-web/README.md#test)
 for browser setup and fixture details.
