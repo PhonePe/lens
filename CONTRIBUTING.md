@@ -39,15 +39,25 @@ outputs or IDE settings. Record user-facing changes in the [changelog](./CHANGEL
 
 ## Publishing a release
 
-[JitPack](https://jitpack.io/#PhonePe/lens) builds releases from Git tags. It
-runs the build with `-Pgroup=com.github.PhonePe -Pversion=<tag>`, so keep the
-defaults in `gradle.properties` and do not hard-code a version elsewhere.
+[JitPack](https://docs.jitpack.io/android/) builds the Android library with
+JDK 17 (see [jitpack.yml](./jitpack.yml)). Its `-Pgroup` and `-Pversion`
+arguments override the local defaults in `gradle.properties`.
 
-1. Reproduce the JitPack build from a clean checkout of `main`:
-   `./gradlew clean -Pgroup=com.github.PhonePe -Pversion=1.0.0 -xtest -xlint assemble publishToMavenLocal`
-2. Move the changelog notes under the new version and merge to `main`.
-3. Create a GitHub release on `main` with a plain tag such as `1.0.0` (no `v`).
-4. Open [jitpack.io/#PhonePe/lens](https://jitpack.io/#PhonePe/lens), select
-   **Get it** for the tag and check that the log lists `lens` and `lens-plugin`.
-5. Add `com.github.PhonePe.lens:lens:<tag>` with the `https://jitpack.io`
-   repository to a separate app and confirm it works before updating the README.
+1. Review the release changes, including the changelog, and merge to `main`.
+2. From a clean checkout of the intended commit, test the release locally
+   with JDK 17, substituting the planned version:
+   `./gradlew clean -Pgroup=com.github.PhonePe -Pversion=1.0.0 -xtest -xlint assemble publishToMavenLocal`.
+   Check the AAR, plugin JAR and publication metadata for the same version.
+   This does not upload anything or replace the checks above.
+3. After approval for public distribution and once the repository is public,
+   create a GitHub release at that tested commit with a plain tag such as
+   `1.0.0` (no `v`).
+4. Open [JitPack](https://jitpack.io/#PhonePe/lens), select **Get it** for
+   the tag and check the build log. In a separate Android app without Maven
+   Local, verify the hosted `lens` and `lens-plugin` artifacts using the
+   [multi-module coordinates](https://docs.jitpack.io/building/#multi-module-projects)
+   shown for the tag. Repeat the debug and release checks above.
+5. Update the README and [developer guide](./docs/index.html) with the verified
+   install instructions. For GitHub Pages, select **Deploy from a branch**,
+   `main`, `/docs` in **Settings > Pages** after publication approval. Check
+   [the deployed guide](https://phonepe.github.io/lens/) while signed out.
