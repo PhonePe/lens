@@ -1,6 +1,6 @@
 ---
 name: integrate-lens
-description: Add Lens to another Android app through Maven Local, verify the running debug host over ADB, and keep Lens out of release builds.
+description: Add the published Lens library to another Android app, verify the running debug host over ADB, and keep Lens out of release builds.
 ---
 
 # Integrate Lens into an Android app
@@ -12,13 +12,13 @@ published library, not a copy of the demo, library or web sources.
 1. Identify the host application module, build variants, minimum SDK (23+),
    repository management and existing debug startup hook. Preserve the host's
    normal application initialization.
-2. From the Lens root run `./gradlew publishToMavenLocal`. Follow the
-   [repository and dependency example](../../../README.md#use-the-local-artifacts)
-   in the host project. Scope Maven Local to Lens coordinates and keep Gradle
-   metadata enabled. Use the same version for the runtime and optional plugin.
-3. Add `debugImplementation("com.phonepe.app-android:lens:0.0.1-local")`.
+2. Use the public JitPack release by default. Add `maven("https://jitpack.io")`
+   to the host's `dependencyResolutionManagement.repositories`, preserving its
+   existing repositories. For local Lens source development, follow the
+   [Maven Local setup](../../../README.md#use-the-local-artifacts) instead.
+3. Add `debugImplementation("com.github.PhonePe.lens:lens:1.0.0")`.
    Only apply [the Compose plugin](../../../lens/plugin/README.md) for supported
-   live editing. It is not required to open Lens.
+   live editing; its JitPack plugin mapping is documented there.
 4. Register any [app features](../add-lens-feature/SKILL.md) before calling
    `com.phonepe.appandroid.lens.core.api.Lens.start(this)` in the debug
    application's `onCreate()` after `super.onCreate()`. If needed, use a
@@ -31,7 +31,7 @@ published library, not a copy of the demo, library or web sources.
 For a host module named `app` (adapt names for flavors), run in the host:
 
 ```sh
-./gradlew :app:dependencyInsight --configuration debugRuntimeClasspath --dependency com.phonepe.app-android:lens
+./gradlew :app:dependencyInsight --configuration debugRuntimeClasspath --dependency com.github.PhonePe.lens:lens
 ./gradlew :app:installDebug
 ```
 

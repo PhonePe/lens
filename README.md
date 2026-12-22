@@ -24,7 +24,7 @@ a build step.
 **Try the demo:** open this project in Android Studio and run **app**.
 Follow the [connection instructions](#run-the-lens-app) on your device.
 
-**Use Lens in your app:** [publish and add the local debug dependency](#build-and-publish-locally).
+**Use Lens in your app:** [add the public JitPack 1.0.0 dependency](#use-jitpack-100).
 Then call this in your debug application's `onCreate()` after `super.onCreate()`:
 
 ```kotlin
@@ -117,14 +117,41 @@ Only tools meant for every host belong in the library under **Android Tools**.
 
 These repository skills also work as step-by-step guides. Example prompts:
 
-- [integrate-lens](./.github/skills/integrate-lens/SKILL.md): "Add Lens to my
-  Android debug build using Maven Local. Verify App Info and keep it out of release."
+- [integrate-lens](./.github/skills/integrate-lens/SKILL.md): "Add Lens 1.0.0
+  from JitPack to my Android debug build. Verify App Info and keep it out of release."
 - [add-lens-feature](./.github/skills/add-lens-feature/SKILL.md): "Add a read-only
   Build Info page to my app's Lens tools. Show the version and test it in the browser."
 
+## Use JitPack 1.0.0
+
+Add JitPack to the host project's `dependencyResolutionManagement.repositories`
+in `settings.gradle.kts`, keeping its existing repositories:
+
+```kotlin
+dependencyResolutionManagement {
+    repositories {
+        google()
+        mavenCentral()
+        maven("https://jitpack.io")
+    }
+}
+```
+
+In the host application's Gradle module, add Lens only to debug builds:
+
+```kotlin
+dependencies {
+    debugImplementation("com.github.PhonePe.lens:lens:1.0.0")
+}
+```
+
+The optional [Compose editing plugin](./lens/plugin/README.md) is published
+alongside the runtime. Its setup includes a plugin-resolution mapping for
+JitPack. Keep both versions at `1.0.0`.
+
 ## Build and publish locally
 
-For use in another project, run from the root of this checkout:
+For local development in another project, run from the root of this checkout:
 
 ```sh
 ./gradlew :lens:testDebugUnitTest :lens:lintDebug :lens-plugin:validatePlugins

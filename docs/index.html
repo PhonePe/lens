@@ -477,9 +477,9 @@
         <section id="setup">
             <p class="eyebrow">Integration</p>
             <h2>Add Lens to your Android app</h2>
-            <p>Build Lens locally, add it to <code>debugImplementation</code> and call <code>Lens.start(this)</code> in the debug app. Keep the <a href="https://github.com/PhonePe/lens/tree/c06b7c261028b3a564609a02edbc6b3ccd3543da">Lens source</a> and your Android project on the same computer.</p>
+            <p>Add the published JitPack 1.0.0 runtime to <code>debugImplementation</code> and call <code>Lens.start(this)</code> in the debug app. No Lens source checkout is required.</p>
             <ul class="requirements" aria-label="Setup requirements">
-                <li>Maven Local</li>
+                <li>JitPack 1.0.0</li>
                 <li>Minimum SDK 23+</li>
                 <li>Kotlin DSL examples</li>
             </ul>
@@ -502,19 +502,12 @@
 1. Inspect this project first.
 Find the Android application module, its Gradle DSL and repository policy, flavors, debug and release variants, minimum SDK, Application class, manifest overlays and existing debug startup hooks. Follow project conventions and preserve unrelated changes. If the target app is ambiguous, minSdk is below 23 or setup would require a toolchain upgrade, ask before proceeding. Do not raise the minimum SDK or change release behavior.
 
-2. Obtain the local library.
-Use com.phonepe.app-android:lens:0.0.1-local from Maven Local. If it is not already there, use my approved checkout of https://github.com/PhonePe/lens on this computer. Ask for its path if needed. From the Lens root, check the README and run ./gradlew publishToMavenLocal (JDK 17 or 21, Android SDK 35). If the version differs, confirm it before continuing. Do not guess a public dependency, upload anything or copy Lens sources into my app.
+2. Use the public release.
+Add maven("https://jitpack.io") to dependencyResolutionManagement.repositories in settings.gradle.kts, preserving existing repositories. Use the verified runtime dependency com.github.PhonePe.lens:lens:1.0.0. Do not add Maven Local, copy Lens sources into my app or upload anything.
 
 3. Wire up only the debug variant.
-In the host project's dependencyResolutionManagement.repositories, merge this scoped repository before remote repositories, adapting Kotlin DSL to Groovy if needed. Preserve the existing repositories and their policies:
-
-mavenLocal {
-    content { includeModule("com.phonepe.app-android", "lens") }
-    metadataSources { gradleMetadata() }
-}
-
 In the application module's dependencies add:
-debugImplementation("com.phonepe.app-android:lens:0.0.1-local")
+debugImplementation("com.github.PhonePe.lens:lens:1.0.0")
 
 Reuse equivalent existing configuration. Never add Lens to implementation or release. Skip the optional Compose editing plugin, OkHttp mocks and custom tools unless I request them.
 
@@ -527,8 +520,8 @@ Keep Lens imports and calls in src/debug or equivalent debug-only sources. A Bui
 5. Build and verify in the host project.
 Use its Gradle wrapper and adapt these examples to the real module and variants:
 ./gradlew :app:assembleDebug
-./gradlew :app:dependencyInsight --configuration debugRuntimeClasspath --dependency com.phonepe.app-android:lens
-./gradlew :app:dependencyInsight --configuration releaseRuntimeClasspath --dependency com.phonepe.app-android:lens
+./gradlew :app:dependencyInsight --configuration debugRuntimeClasspath --dependency com.github.PhonePe.lens:lens
+./gradlew :app:dependencyInsight --configuration releaseRuntimeClasspath --dependency com.github.PhonePe.lens:lens
 
 Confirm the expected version in debug and no Lens dependency in release. Where possible, assemble release locally and inspect its APK for Lens classes, manifest components and browser assets. Do not alter signing or request credentials.
 
@@ -544,30 +537,19 @@ Report changed files, commands, results, the exact connection steps and how to u
 
             <ol id="integrate" class="steps" aria-label="Manual setup">
                 <li>
-                    <h3>Build the library locally</h3>
-                    <p>Run this in the <strong>Lens checkout</strong>. It creates the Android library, including the browser interface, on your computer. Nothing is uploaded.</p>
-                    <pre aria-label="Terminal &middot; Lens project"><code>./gradlew <b>publishToMavenLocal</b></code></pre>
+                    <h3>Use the public JitPack release</h3>
+                    <p>Lens 1.0.0 is available as a public Android library. You do not need a Lens checkout or a local Maven publish.</p>
                 </li>
                 <li>
                     <h3>Tell Gradle where to find Lens</h3>
-                    <p>Switch to <strong>your Android project</strong>. In <code>settings.gradle.kts</code>, find <code>dependencyResolutionManagement</code>. Add this entry at the top of its <code>repositories</code> block. Keep your other repositories.</p>
-                    <pre aria-label="settings.gradle.kts"><code><b>mavenLocal</b> {
-    content {
-        includeModule(
-            <span>"com.phonepe.app-android"</span>,
-            <span>"lens"</span>
-        )
-    }
-    metadataSources {
-        gradleMetadata()
-    }
-}</code></pre>
+                    <p>In your Android project&rsquo;s <code>settings.gradle.kts</code>, add this to <code>dependencyResolutionManagement.repositories</code>. Keep your other repositories.</p>
+                    <pre aria-label="settings.gradle.kts"><code><b>maven</b>(<span>"https://jitpack.io"</span>)</code></pre>
                 </li>
                 <li>
                     <h3>Add the debug dependency</h3>
                     <p>Use <code>debugImplementation</code> in the application module so release builds do not depend on Lens.</p>
                     <pre aria-label="app/build.gradle.kts"><code>dependencies {
-    <b>debugImplementation</b>(<span>"com.phonepe.app-android:lens:0.0.1-local"</span>)
+    <b>debugImplementation</b>(<span>"com.github.PhonePe.lens:lens:1.0.0"</span>)
 }</code></pre>
                 </li>
                 <li>
@@ -596,7 +578,7 @@ class DebugApp : Application() {
                 <li>
                     <h3>Run the debug variant and check release</h3>
                     <p>Run your app from Android Studio. Look for <code>tag:LensConnect</code> in Logcat. To check a module named <code>app</code> for release dependencies, run:</p>
-                    <pre aria-label="Terminal &middot; Your project"><code>./gradlew :app:dependencyInsight --configuration releaseRuntimeClasspath --dependency com.phonepe.app-android:lens</code></pre>
+                    <pre aria-label="Terminal &middot; Your project"><code>./gradlew :app:dependencyInsight --configuration releaseRuntimeClasspath --dependency com.github.PhonePe.lens:lens</code></pre>
                     <p>Expect no matching dependency. Also check the release APK in APK Analyzer for Lens classes, browser assets, activities and services. None should be present.</p>
                 </li>
             </ol>
@@ -713,22 +695,31 @@ class DebugApp : Application() {
             <p>The dashboard works without these additions. Use them for live Compose edits, request mocking or a page that runs your own Kotlin code.</p>
             <details id="compose">
                 <summary>Enable live Compose edits</summary>
-                <p>After local publication, merge these entries into the existing <code>pluginManagement</code> block at the top of the host&rsquo;s settings file.</p>
+                <p>For the published 1.0.0 plugin, merge these entries into the existing plugin and dependency repository blocks in the host&rsquo;s settings file. JitPack does not serve the standard plugin marker, so the resolution mapping is required.</p>
                 <pre aria-label="settings.gradle.kts"><code>pluginManagement {
     repositories {
-        mavenLocal {
-            content {
-                includeModule("com.phonepe.lens.source", "com.phonepe.lens.source.gradle.plugin")
-                includeModule("com.phonepe.app-android", "lens-plugin")
-            }
-        }
+        maven(<span>"https://jitpack.io"</span>)
         google()
         mavenCentral()
         gradlePluginPortal()
     }
+    resolutionStrategy {
+        eachPlugin {
+            if (requested.id.id == <span>"com.phonepe.lens.source"</span>) {
+                useModule(<span>"com.github.PhonePe.lens:lens-plugin:${requested.version}"</span>)
+            }
+        }
+    }
+}
+dependencyResolutionManagement {
+    repositories {
+        google()
+        mavenCentral()
+        maven(<span>"https://jitpack.io"</span>)
+    }
 }</code></pre>
                 <p>Add the matching plugin alongside the Android application plugin.</p>
-                <pre aria-label="app/build.gradle.kts &middot; plugins"><code>id("com.phonepe.lens.source") version "0.0.1-local"</code></pre>
+                <pre aria-label="app/build.gradle.kts &middot; plugins"><code>id("com.phonepe.lens.source") version "1.0.0"</code></pre>
                 <p>Rebuild the debug app, open a Compose screen and select <strong>Editable only</strong> in Layout Inspector. Change a supported text value, then undo it. These edits do not modify source files.</p>
             </details>
             <details id="mock">

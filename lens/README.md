@@ -7,12 +7,26 @@ The setup below is for a separate Android project.
 
 ## Debug setup
 
-[Publish to Maven Local and configure the host repositories](../README.md#build-and-publish-locally).
-Add the library only to debug builds:
+Add JitPack to the host project's `dependencyResolutionManagement.repositories`
+in `settings.gradle.kts`, keeping its existing repositories:
 
 ```kotlin
-debugImplementation("com.phonepe.app-android:lens:0.0.1-local")
+dependencyResolutionManagement {
+    repositories {
+        google()
+        mavenCentral()
+        maven("https://jitpack.io")
+    }
+}
 ```
+
+Add the published library only to debug builds:
+
+```kotlin
+debugImplementation("com.github.PhonePe.lens:lens:1.0.0")
+```
+
+For local source development, see [Build and publish locally](../README.md#build-and-publish-locally).
 
 Start Lens in your debug application. This registers every built-in feature and
 provides both ADB and [PIN-protected network access](#local-network-access):

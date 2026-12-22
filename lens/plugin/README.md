@@ -55,18 +55,47 @@ RUNTIME
 ## 1. Enable the plugin and Layout Inspector
 
 The plugin is the `:lens-plugin` subproject in
-[`settings.gradle.kts`](../../settings.gradle.kts). [Publish it alongside the
-runtime and configure the host repositories](../../README.md#build-and-publish-locally),
-then apply it in the host's application module:
+[`settings.gradle.kts`](../../settings.gradle.kts). Add JitPack to both
+`pluginManagement.repositories` and `dependencyResolutionManagement.repositories`
+in the host's `settings.gradle.kts`. JitPack serves the plugin module but not
+its standard plugin marker, so map the plugin ID to the module:
+
+```kotlin
+pluginManagement {
+    repositories {
+        maven("https://jitpack.io")
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+    resolutionStrategy {
+        eachPlugin {
+            if (requested.id.id == "com.phonepe.lens.source") {
+                useModule("com.github.PhonePe.lens:lens-plugin:${requested.version}")
+            }
+        }
+    }
+}
+
+dependencyResolutionManagement {
+    repositories {
+        google()
+        mavenCentral()
+        maven("https://jitpack.io")
+    }
+}
+```
+
+Apply the plugin and add the runtime in the host's application module:
 
 ```kotlin
 plugins {
     id("com.android.application")
-    id("com.phonepe.lens.source") version "0.0.1-local"
+    id("com.phonepe.lens.source") version "1.0.0"
 }
 
 dependencies {
-    debugImplementation("com.phonepe.app-android:lens:0.0.1-local")
+    debugImplementation("com.github.PhonePe.lens:lens:1.0.0")
 }
 ```
 
